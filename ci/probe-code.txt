@@ -1,3 +1,0 @@
-net.minecraft.world.inventory.AnvilMenu createResult
-net.minecraft.world.entity.player.Player dropEquipment
-net.minecraft.world.entity.player.Player getBaseExperienceReward

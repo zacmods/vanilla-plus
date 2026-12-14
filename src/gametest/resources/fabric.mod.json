@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "zacs_vanillaplus_test",
+	"version": "1.0.0",
+	"name": "Vanilla Plus Game Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.zacmods.vanillaplus.test.VanillaPlusGameTests"
+		]
+	},
+	"depends": {
+		"zacs_vanillaplus": "*"
+	}
+}

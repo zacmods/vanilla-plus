@@ -20,6 +20,18 @@ loom {
 	}
 }
 
+fabricApi {
+	// Server game tests: src/gametest. They run in a real (headless) server as part of every build,
+	// and are not included in the mod's jar.
+	configureTests {
+		createSourceSet = true
+		modId = "zacs_vanillaplus_test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

@@ -1,0 +1,209 @@
+package com.zacmods.vanillaplus.test;
+
+import java.util.UUID;
+
+import com.mojang.authlib.GameProfile;
+import com.zacmods.vanillaplus.ModEnchantments;
+import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.Pets;
+
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.spider.Spider;
+import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** In-game checks of the features, run on a headless server during every build. */
+public class VanillaPlusGameTests {
+	private static ItemStack enchanted(GameTestHelper helper, Item item, ResourceKey<Enchantment> key, int level) {
+		ItemStack stack = new ItemStack(item);
+		stack.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key), level);
+		return stack;
+	}
+
+	private static ServerPlayer player(GameTestHelper helper, String name) {
+		return FakePlayer.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), name));
+	}
+
+	private static void floor(GameTestHelper helper, int size) {
+		for (int x = 0; x < size; x++) {
+			for (int z = 0; z < size; z++) {
+				helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+			}
+		}
+	}
+
+	private static void check(GameTestHelper helper, boolean condition, String message) {
+		helper.assertTrue(condition, Component.literal(message));
+	}
+
+	@GameTest
+	public void veinMinerMinesTheWholeVein(GameTestHelper helper) {
+		BlockPos[] vein = {new BlockPos(1, 1, 1), new BlockPos(2, 1, 1), new BlockPos(2, 2, 1), new BlockPos(3, 2, 2)};
+		for (BlockPos pos : vein) {
+			helper.setBlock(pos, Blocks.IRON_ORE);
+		}
+		helper.setBlock(new BlockPos(1, 1, 2), Blocks.COAL_ORE); // touching, but a different ore: stays
+		ServerPlayer player = player(helper, "VeinTest");
+		player.setPos(Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 1, 0))));
+		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.VEIN_MINER, 1));
+		player.gameMode.destroyBlock(helper.absolutePos(vein[0]));
+		helper.succeedWhen(() -> {
+			for (BlockPos pos : vein) {
+				helper.assertBlockNotPresent(Blocks.IRON_ORE, pos);
+			}
+			helper.assertBlockPresent(Blocks.COAL_ORE, new BlockPos(1, 1, 2));
+		});
+	}
+
+	@GameTest
+	public void areaMinerMinesThreeByThree(GameTestHelper helper) {
+		for (int x = 0; x < 3; x++) {
+			for (int y = 1; y < 4; y++) {
+				helper.setBlock(new BlockPos(x, y, 3), Blocks.STONE);
+			}
+		}
+		helper.setBlock(new BlockPos(1, 2, 4), Blocks.STONE); // behind the wall: stays
+		ServerPlayer player = player(helper, "AreaTest");
+		BlockPos center = helper.absolutePos(new BlockPos(1, 2, 3));
+		Vec3 standAt = Vec3.atBottomCenterOf(center).add(0, 0.5 - player.getEyeHeight(), -2.0);
+		player.setPos(standAt);
+		player.setYRot(0.0F); // facing south (+Z), at the wall
+		player.setXRot(0.0F);
+		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.AREA_MINER, 1));
+		player.gameMode.destroyBlock(center);
+		helper.succeedWhen(() -> {
+			for (int x = 0; x < 3; x++) {
+				for (int y = 1; y < 4; y++) {
+					helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(x, y, 3));
+				}
+			}
+			helper.assertBlockPresent(Blocks.STONE, new BlockPos(1, 2, 4));
+		});
+	}
+
+	@GameTest
+	public void anvilIsNeverTooExpensive(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "AnvilTest");
+		AnvilMenu menu = new AnvilMenu(0, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(BlockPos.ZERO)));
+		ItemStack sword = enchanted(helper, Items.DIAMOND_SWORD, Enchantments.SHARPNESS, 3);
+		sword.set(DataComponents.REPAIR_COST, 63);
+		ItemStack other = enchanted(helper, Items.DIAMOND_SWORD, Enchantments.UNBREAKING, 3);
+		other.set(DataComponents.REPAIR_COST, 63);
+		menu.getSlot(AnvilMenu.INPUT_SLOT).set(sword);
+		menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(other);
+		menu.createResult();
+		check(helper, !menu.getSlot(AnvilMenu.RESULT_SLOT).getItem().isEmpty(), "anvil gave no result (Too Expensive)");
+		check(helper, menu.getCost() <= 39, "anvil cost " + menu.getCost() + " is over 39");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void boomShieldCutsSonicBoomDamage(GameTestHelper helper) {
+		floor(helper, 5);
+		Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+		zombie.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, ModEnchantments.BOOM_SHIELD, 4));
+		Warden warden = helper.spawnWithNoFreeWill(EntityTypes.WARDEN, new BlockPos(3, 1, 3));
+		ServerLevel level = helper.getLevel();
+		float before = zombie.getHealth();
+		zombie.hurtServer(level, level.damageSources().sonicBoom(warden), 10.0F);
+		float taken = before - zombie.getHealth();
+		check(helper, Math.abs(taken - 2.0F) < 0.01F, "Boom Shield IV should cut a 10 damage sonic boom to 2, took " + taken);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void wardenDropsANetherStar(GameTestHelper helper) {
+		floor(helper, 5);
+		Warden warden = helper.spawnWithNoFreeWill(EntityTypes.WARDEN, new BlockPos(2, 1, 2));
+		warden.kill(helper.getLevel());
+		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.NETHER_STAR));
+	}
+
+	@GameTest(maxTicks = 100)
+	public void deathBoxKeepsItemsUntilTheOwnerOpensIt(GameTestHelper helper) {
+		floor(helper, 3);
+		ServerPlayer player = player(helper, "BoxTest");
+		BlockPos spot = new BlockPos(1, 1, 1);
+		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(spot)));
+		player.getInventory().add(new ItemStack(Items.DIAMOND, 5));
+		player.experienceLevel = 10;
+		player.kill(helper.getLevel());
+		helper.runAfterDelay(5, () -> {
+			helper.assertBlockPresent(DeathBoxes.BLOCK, spot);
+			helper.assertItemEntityNotPresent(Items.DIAMOND);
+			BlockPos abs = helper.absolutePos(spot);
+			helper.getLevel().getBlockState(abs).useWithoutItem(helper.getLevel(), player,
+					new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
+		});
+		helper.runAfterDelay(15, () -> {
+			helper.assertBlockNotPresent(DeathBoxes.BLOCK, spot);
+			helper.assertItemEntityPresent(Items.DIAMOND);
+			helper.succeed();
+		});
+	}
+
+	@GameTest
+	public void sneakRightClickPutsADogOnStay(GameTestHelper helper) {
+		floor(helper, 3);
+		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
+		ServerPlayer owner = player(helper, "PetTest");
+		dog.tame(owner);
+		owner.setShiftKeyDown(true);
+		Pets.onInteract(owner, helper.getLevel(), InteractionHand.MAIN_HAND, dog);
+		check(helper, Pets.isStaying(dog) && dog.isOrderedToSit(), "dog should be on Stay");
+		owner.setShiftKeyDown(false);
+		Pets.onInteract(owner, helper.getLevel(), InteractionHand.MAIN_HAND, dog);
+		check(helper, !Pets.isStaying(dog), "a plain right-click should end Stay");
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 300)
+	public void sittingDogGuardsItsSpot(GameTestHelper helper) {
+		floor(helper, 9);
+		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
+		dog.tame(player(helper, "GuardTest"));
+		dog.setOrderedToSit(true);
+		dog.setInSittingPose(true);
+		Spider spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(5, 1, 5));
+		helper.succeedWhen(() -> check(helper, spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the sitting dog hasn't attacked the spider yet"));
+	}
+
+	@GameTest(maxTicks = 200)
+	public void catChasesCreepers(GameTestHelper helper) {
+		floor(helper, 9);
+		Cat cat = helper.spawn(EntityTypes.CAT, new BlockPos(1, 1, 1));
+		cat.tame(player(helper, "CatTest"));
+		cat.setOrderedToSit(true);
+		cat.setInSittingPose(true);
+		Vec3 start = cat.position();
+		helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(6, 1, 6));
+		helper.succeedWhen(() -> check(helper, cat.position().distanceTo(start) > 1.5, "the cat hasn't gone after the creeper"));
+	}
+}

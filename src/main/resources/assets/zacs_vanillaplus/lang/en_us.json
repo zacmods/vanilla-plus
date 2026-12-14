@@ -45,5 +45,7 @@
 	"setting.zacs_vanillaplus.mob_health_panel": "Mob Health",
 	"setting.zacs_vanillaplus.mob_health_panel.tooltip": "The health of the mob you're looking at, on the left side of the screen.",
 	"setting.zacs_vanillaplus.pause_menu_deaths": "Death Count",
-	"setting.zacs_vanillaplus.pause_menu_deaths.tooltip": "How many times you've died, on the pause menu."
+	"setting.zacs_vanillaplus.pause_menu_deaths.tooltip": "How many times you've died, on the pause menu.",
+	"tag.item.zacs_vanillaplus.enchantable.vein_miner": "Vein Miner Enchantable",
+	"tag.item.zacs_vanillaplus.enchantable.area_miner": "Area Miner Enchantable"
 }

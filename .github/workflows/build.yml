@@ -72,6 +72,8 @@ jobs:
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: build ${{ steps.build.outcome }}"
             grep -E "error:|warning: \[|What went wrong|FAILURE" -A4 build.log | head -600 || true
+            echo "---- game tests ----"
+            grep -iE "gametest|game test|test.*(passed|failed)|zacs_vanillaplus_test|AssertionException|GameTestAssert" build.log | head -200 || true
           } > out/build.txt
           tail -200 build.log > out/build-tail.txt || true
           ls -la build/libs > out/libs.txt 2>&1 || true
