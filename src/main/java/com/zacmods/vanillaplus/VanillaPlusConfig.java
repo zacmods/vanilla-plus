@@ -1,0 +1,102 @@
+package com.zacmods.vanillaplus;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import net.fabricmc.loader.api.FabricLoader;
+
+/**
+ * Every toggle and number the player can change. Stored in config/zacs_vanillaplus.json.
+ * <p>
+ * Gameplay settings are read by the server side of the game. In single player that is the same game, so the
+ * in-game settings screen changes them directly. On a multiplayer server, the server's own file decides them,
+ * and the settings screen only changes the display settings.
+ */
+public final class VanillaPlusConfig {
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve(VanillaPlus.MOD_ID + ".json");
+
+	private static VanillaPlusConfig instance = new VanillaPlusConfig();
+
+	// --- Enchantments ---
+	public boolean pegasus = true;
+	public boolean helmetLight = true;
+	public boolean boomShield = true;
+	public boolean veinMiner = true;
+	public boolean areaMiner = true;
+	/** Most blocks Vein Miner breaks in one go, counting the one you mined. */
+	public int veinMinerMaxBlocks = 64;
+	/** Remove the anvil's "Too Expensive!" limit. */
+	public boolean noTooExpensive = true;
+	/** With noTooExpensive on, the most levels the anvil ever charges. */
+	public int anvilMaxCost = 39;
+
+	// --- Visuals ---
+	public boolean bloodParticles = true;
+
+	// --- Pets ---
+	public boolean petCommands = true;
+	/** How far (in blocks) a sitting pet guards around its spot, and how close a creeper has to be for a cat to chase it. */
+	public int petGuardRadius = 12;
+
+	// --- Death and recovery ---
+	public boolean deathBox = true;
+	/** Share of the player's experience points the death box keeps (vanilla keeps at most 100 points). */
+	public int deathBoxXpPercent = 50;
+	/** Tell the player in chat where their death box is. */
+	public boolean deathBoxMessage = true;
+
+	// --- Drops ---
+	public boolean wardenNetherStar = true;
+
+	// --- Display (client) ---
+	public boolean showClock = true;
+	public boolean clock24Hour = false;
+	public boolean showGameTime = true;
+	public boolean mobHealthPanel = true;
+	public boolean pauseMenuDeathCount = true;
+
+	public static VanillaPlusConfig get() {
+		return instance;
+	}
+
+	public static void load() {
+		if (Files.exists(FILE)) {
+			try (Reader reader = Files.newBufferedReader(FILE)) {
+				VanillaPlusConfig loaded = GSON.fromJson(reader, VanillaPlusConfig.class);
+				if (loaded != null) {
+					instance = loaded;
+				}
+			} catch (IOException | RuntimeException e) {
+				VanillaPlus.LOGGER.warn("Couldn't read {}, using the defaults", FILE, e);
+			}
+		}
+		instance.clamp();
+		// Writes back any settings added since the file was made.
+		save();
+	}
+
+	public static void save() {
+		try {
+			Files.createDirectories(FILE.getParent());
+			try (Writer writer = Files.newBufferedWriter(FILE)) {
+				GSON.toJson(instance, writer);
+			}
+		} catch (IOException e) {
+			VanillaPlus.LOGGER.warn("Couldn't save {}", FILE, e);
+		}
+	}
+
+	private void clamp() {
+		veinMinerMaxBlocks = Math.clamp(veinMinerMaxBlocks, 1, 512);
+		anvilMaxCost = Math.clamp(anvilMaxCost, 1, 39);
+		petGuardRadius = Math.clamp(petGuardRadius, 4, 32);
+		deathBoxXpPercent = Math.clamp(deathBoxXpPercent, 0, 100);
+	}
+}

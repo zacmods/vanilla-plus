@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "zacs_vanillaplus",
+	"version": "${version}",
+	"name": "Vanilla Plus",
+	"description": "Lots of small quality-of-life tweaks, each one a toggle: new enchantments (Pegasus, Lumen, Boom Shield, Vein Miner, Area Miner), no more \"Too Expensive!\" at the anvil, pets that guard and stay, a death box that keeps your items safe, a clock and mob health on screen, and more.",
+	"authors": [
+		"ZacMods"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/zacs_vanillaplus/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zacmods.vanillaplus.VanillaPlus"
+		],
+		"client": [
+			"com.zacmods.vanillaplus.client.VanillaPlusClient"
+		]
+	},
+	"mixins": [
+		"zacs_vanillaplus.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

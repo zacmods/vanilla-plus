@@ -46,6 +46,7 @@ jobs:
         run: |
           mkdir -p out
           : > out/probe.txt
+          CP=""
           if [ -s ci/probe.txt ]; then
             ./gradlew -q --no-configuration-cache printClasspath > cp.txt 2>/dev/null || true
             CP="$(tail -1 cp.txt)"
@@ -54,6 +55,16 @@ jobs:
               echo "=== $c" >> out/probe.txt
               javap -cp "$CP" -p "$c" >> out/probe.txt 2>&1 || true
             done < ci/probe.txt
+          fi
+          # ci/probe-code.txt lines are "Class method": prints just that method's bytecode.
+          : > out/probe-code.txt
+          if [ -s ci/probe-code.txt ]; then
+            [ -n "$CP" ] || { ./gradlew -q --no-configuration-cache printClasspath > cp.txt 2>/dev/null || true; CP="$(tail -1 cp.txt)"; }
+            while read -r c m; do
+              [ -z "$c" ] && continue
+              echo "=== $c $m" >> out/probe-code.txt
+              javap -cp "$CP" -c -p "$c" 2>&1 | awk -v m=" $m(" 'index($0, m) && /\(/ {f=1} f {print} f && /^$/ {f=0}' >> out/probe-code.txt || true
+            done < ci/probe-code.txt
           fi
       - name: publish report to the ci/build branch
         if: always()

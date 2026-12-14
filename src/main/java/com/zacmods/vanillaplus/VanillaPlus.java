@@ -1,0 +1,70 @@
+package com.zacmods.vanillaplus;
+
+import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.DeathDrops;
+import com.zacmods.vanillaplus.feature.HelmetLight;
+import com.zacmods.vanillaplus.feature.MiningEnchantments;
+import com.zacmods.vanillaplus.feature.Pegasus;
+import com.zacmods.vanillaplus.feature.Pets;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.spongepowered.asm.mixin.MixinEnvironment;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+
+public class VanillaPlus implements ModInitializer {
+	public static final String MOD_ID = "zacs_vanillaplus";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	@Override
+	public void onInitialize() {
+		VanillaPlusConfig.load();
+		DeathBoxes.register();
+
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			boolean lightTick = server.getTickCount() % 4 == 0;
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				Pegasus.tick(player);
+				if (lightTick) {
+					HelmetLight.tick(player);
+				}
+			}
+		});
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> HelmetLight.remove(server, handler.getPlayer().getUUID()));
+		ServerLifecycleEvents.SERVER_STOPPING.register(HelmetLight::removeAll);
+
+		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
+			MiningEnchantments.beforeBreak(level, player, pos);
+			return true;
+		});
+		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> MiningEnchantments.afterBreak(level, player, pos, state));
+
+		ServerLivingEntityEvents.AFTER_DEATH.register(DeathDrops::afterDeath);
+
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> Pets.onInteract(player, level, hand, entity));
+		ServerEntityEvents.ENTITY_LOAD.register(Pets::onLoad);
+
+		if (Boolean.getBoolean(MOD_ID + ".audit")) {
+			// Development only (the boot test sets this): apply every mixin now, so a broken one fails the test.
+			ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+				MixinEnvironment.getCurrentEnvironment().audit();
+				LOGGER.info("Mixin audit finished");
+			});
+		}
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"anvil_cost": 8,
+	"description": {
+		"translate": "enchantment.zacs_vanillaplus.area_miner"
+	},
+	"max_cost": {
+		"base": 60,
+		"per_level_above_first": 15
+	},
+	"max_level": 2,
+	"min_cost": {
+		"base": 20,
+		"per_level_above_first": 15
+	},
+	"slots": [
+		"mainhand"
+	],
+	"supported_items": "#zacs_vanillaplus:enchantable/area_miner",
+	"weight": 1,
+	"exclusive_set": "#zacs_vanillaplus:exclusive_set/mining"
+}

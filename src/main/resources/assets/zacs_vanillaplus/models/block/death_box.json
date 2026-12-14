@@ -1,0 +1,9 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"top": "zacs_vanillaplus:block/death_box_top",
+		"bottom": "zacs_vanillaplus:block/death_box_bottom",
+		"side": "zacs_vanillaplus:block/death_box_side",
+		"particle": "zacs_vanillaplus:block/death_box_side"
+	}
+}

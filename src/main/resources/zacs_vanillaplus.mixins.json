@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.zacmods.vanillaplus.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AnvilMenuMixin",
+		"LivingEntityMixin",
+		"MobAccessor",
+		"PlayerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

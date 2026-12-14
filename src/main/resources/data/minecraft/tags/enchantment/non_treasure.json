@@ -1,0 +1,10 @@
+{
+	"replace": false,
+	"values": [
+		"zacs_vanillaplus:pegasus",
+		"zacs_vanillaplus:lumen",
+		"zacs_vanillaplus:boom_shield",
+		"zacs_vanillaplus:vein_miner",
+		"zacs_vanillaplus:area_miner"
+	]
+}
