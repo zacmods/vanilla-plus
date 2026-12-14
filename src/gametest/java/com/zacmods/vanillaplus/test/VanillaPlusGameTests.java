@@ -43,6 +43,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** In-game checks of the features, run on a headless server during every build. */
 public class VanillaPlusGameTests {
+	/** An empty 12x8x12 area with a stone floor, so tests don't spill into each other. */
+	private static final String ARENA = "zacs_vanillaplus_test:arena";
+
 	private static ItemStack enchanted(GameTestHelper helper, Item item, ResourceKey<Enchantment> key, int level) {
 		ItemStack stack = new ItemStack(item);
 		stack.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key), level);
@@ -65,7 +68,7 @@ public class VanillaPlusGameTests {
 		helper.assertTrue(condition, Component.literal(message));
 	}
 
-	@GameTest
+	@GameTest(structure = ARENA)
 	public void veinMinerMinesTheWholeVein(GameTestHelper helper) {
 		BlockPos[] vein = {new BlockPos(1, 1, 1), new BlockPos(2, 1, 1), new BlockPos(2, 2, 1), new BlockPos(3, 2, 2)};
 		for (BlockPos pos : vein) {
@@ -84,7 +87,7 @@ public class VanillaPlusGameTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(structure = ARENA)
 	public void areaMinerMinesThreeByThree(GameTestHelper helper) {
 		for (int x = 0; x < 3; x++) {
 			for (int y = 1; y < 4; y++) {
@@ -110,7 +113,7 @@ public class VanillaPlusGameTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(structure = ARENA)
 	public void anvilIsNeverTooExpensive(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "AnvilTest");
 		AnvilMenu menu = new AnvilMenu(0, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(BlockPos.ZERO)));
@@ -126,7 +129,7 @@ public class VanillaPlusGameTests {
 		helper.succeed();
 	}
 
-	@GameTest
+	@GameTest(structure = ARENA)
 	public void boomShieldCutsSonicBoomDamage(GameTestHelper helper) {
 		floor(helper, 5);
 		Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
@@ -140,7 +143,7 @@ public class VanillaPlusGameTests {
 		helper.succeed();
 	}
 
-	@GameTest
+	@GameTest(structure = ARENA)
 	public void wardenDropsANetherStar(GameTestHelper helper) {
 		floor(helper, 5);
 		Warden warden = helper.spawnWithNoFreeWill(EntityTypes.WARDEN, new BlockPos(2, 1, 2));
@@ -148,7 +151,7 @@ public class VanillaPlusGameTests {
 		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.NETHER_STAR));
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(structure = ARENA, maxTicks = 100)
 	public void deathBoxKeepsItemsUntilTheOwnerOpensIt(GameTestHelper helper) {
 		floor(helper, 3);
 		ServerPlayer player = player(helper, "BoxTest");
@@ -172,7 +175,7 @@ public class VanillaPlusGameTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(structure = ARENA)
 	public void sneakRightClickPutsADogOnStay(GameTestHelper helper) {
 		floor(helper, 3);
 		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
@@ -187,7 +190,7 @@ public class VanillaPlusGameTests {
 		helper.succeed();
 	}
 
-	@GameTest(maxTicks = 300)
+	@GameTest(structure = ARENA, maxTicks = 300)
 	public void sittingDogGuardsItsSpot(GameTestHelper helper) {
 		floor(helper, 9);
 		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
@@ -198,7 +201,7 @@ public class VanillaPlusGameTests {
 		helper.succeedWhen(() -> check(helper, spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the sitting dog hasn't attacked the spider yet"));
 	}
 
-	@GameTest(maxTicks = 200)
+	@GameTest(structure = ARENA, maxTicks = 200)
 	public void catChasesCreepers(GameTestHelper helper) {
 		floor(helper, 9);
 		Cat cat = helper.spawn(EntityTypes.CAT, new BlockPos(1, 1, 1));
@@ -210,7 +213,7 @@ public class VanillaPlusGameTests {
 		helper.succeedWhen(() -> check(helper, cat.position().distanceTo(start) > 1.5, "the cat hasn't gone after the creeper"));
 	}
 
-	@GameTest(maxTicks = 1800)
+	@GameTest(structure = ARENA, maxTicks = 1800)
 	public void copperGolemUsesItemFrameFilters(GameTestHelper helper) {
 		floor(helper, 9);
 		BlockPos source = new BlockPos(4, 1, 1);
