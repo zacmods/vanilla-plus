@@ -30,7 +30,7 @@ final class InfoHud {
 
 	static void extract(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || mc.level == null || mc.options.hideGui) {
+		if (mc.player == null || mc.level == null) {
 			return;
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
