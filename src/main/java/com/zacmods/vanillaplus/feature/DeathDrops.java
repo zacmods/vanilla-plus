@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -29,10 +30,10 @@ public final class DeathDrops {
 			return;
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
-		if (config.wardenNetherStar && entity.getType() == EntityType.WARDEN) {
+		if (config.wardenNetherStar && entity.getType() == EntityTypes.WARDEN) {
 			entity.spawnAtLocation(level, Items.NETHER_STAR);
 		}
-		if (config.bloodParticles && (entity instanceof Mob || entity instanceof Player) && !entity.getType().is(NO_BLOOD)) {
+		if (config.bloodParticles && (entity instanceof Mob || entity instanceof Player) && !entity.getType().builtInRegistryHolder().is(NO_BLOOD)) {
 			double w = entity.getBbWidth() / 3.0;
 			double h = entity.getBbHeight() / 3.0;
 			int count = Math.clamp((int) (entity.getBbWidth() * entity.getBbHeight() * 25), 12, 60);

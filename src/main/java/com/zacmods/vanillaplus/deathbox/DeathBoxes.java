@@ -24,7 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +34,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Death box: when a player dies (and keepInventory is off), their items and part of their experience go into
@@ -49,8 +48,7 @@ public final class DeathBoxes {
 			.setId(KEY)
 			.mapColor(MapColor.COLOR_RED)
 			.strength(-1.0F, 3600000.0F)
-			.noLootTable()
-			.pushReaction(PushReaction.BLOCK));
+			.noLootTable()); // unbreakable blocks can't be pushed by pistons either
 	public static BlockEntityType<DeathBoxBlockEntity> BLOCK_ENTITY;
 
 	private static final String LABEL_TAG = "zacs_vanillaplus.death_box_label";
@@ -100,7 +98,7 @@ public final class DeathBoxes {
 				|| !(level.getBlockEntity(pos) instanceof DeathBoxBlockEntity box)) {
 			return false;
 		}
-		Display.TextDisplay label = EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
+		Display.TextDisplay label = EntityTypes.TEXT_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
 		UUID labelId = null;
 		if (label != null) {
 			label.setText(Component.literal(player.getGameProfile().name()));
