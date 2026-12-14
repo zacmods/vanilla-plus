@@ -216,7 +216,7 @@ public class VanillaPlusGameTests {
 		BlockPos source = new BlockPos(4, 1, 1);
 		BlockPos plain = new BlockPos(2, 1, 5);   // empty, no frame, closer
 		BlockPos framed = new BlockPos(7, 1, 7);  // empty, framed with stone, farther
-		helper.setBlock(source, Blocks.COPPER_CHEST.unaffected());
+		helper.setBlock(source, Blocks.COPPER_CHEST.asList().getFirst());
 		helper.setBlock(plain, Blocks.CHEST);
 		helper.setBlock(framed, Blocks.CHEST);
 		ServerLevel level = helper.getLevel();
