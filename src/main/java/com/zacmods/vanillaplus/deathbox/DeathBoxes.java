@@ -72,6 +72,7 @@ public final class DeathBoxes {
 	 * there's nothing to keep, or no spot was found; vanilla then drops everything as usual.
 	 */
 	public static boolean store(ServerPlayer player) {
+		XP_STORED.remove(player.getUUID()); // never carry an old "XP is in a box" over to this death
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		if (!config.deathBox || player.isSpectator()) {
 			return false;
