@@ -30,7 +30,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			world.getServer().runCommand("gamerule doDaylightCycle false");
 
 			// A pig to look at, for the mob health panel.
-			BlockPos pigPos = context.computeOnClient(client -> BlockPos.containing(client.player.position()).south(2));
+			BlockPos pigPos = context.computeOnClient(client -> BlockPos.containing(client.player.position()).south(3));
 			world.getServer().runOnServer(_ -> {
 				ServerLevel level = world.getConnection().getServerLevel();
 				Pig pig = new Pig(EntityTypes.PIG, level);
@@ -40,7 +40,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 				level.addFreshEntity(pig);
 			});
 			world.getConnection().waitForClientboundEntityUpdates(EntityTypes.PIG);
-			context.getInput().lookAt(pigPos.above());
+			context.getInput().lookAt(pigPos);
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_hud");
 
