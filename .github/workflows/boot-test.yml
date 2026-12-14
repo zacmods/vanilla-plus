@@ -124,3 +124,40 @@ jobs:
       - name: Fail if the client did not boot cleanly
         if: steps.boot.outcome != 'success'
         run: exit 1
+
+  client-screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+      - name: Run the client game test (takes screenshots)
+        id: shots
+        continue-on-error: true
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+        run: |
+          chmod +x gradlew
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          set -o pipefail
+          timeout -k 30 1500 ./gradlew runClientGameTest --console=plain 2>&1 | tee clienttest.log
+      - name: Publish screenshots to the ci/screens branch
+        if: always()
+        run: |
+          mkdir -p out
+          echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: client game test ${{ steps.shots.outcome }}" > out/result.txt
+          grep -E '/(ERROR|WARN)\]|Exception|Caused by|AssertionError|at com\.zacmods|zacs_vanillaplus' clienttest.log | grep -vE 'narrator|flite|Realms|SignedJWT|OpenAL|SoundSystem' | head -150 >> out/result.txt || true
+          tail -80 clienttest.log > out/clienttest-tail.txt || true
+          find . -path ./out -prune -o -name '*.png' -path '*screenshots*' -newer build.gradle -print -exec cp {} out/ \; || true
+          cd out && git init -q && git checkout -q -b ci/screens && git add . \
+            && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "client screenshots for $GITHUB_SHA" \
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/screens

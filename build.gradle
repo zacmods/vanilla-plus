@@ -27,7 +27,7 @@ fabricApi {
 		createSourceSet = true
 		modId = "zacs_vanillaplus_test"
 		enableGameTests = true
-		enableClientGameTests = false
+		enableClientGameTests = true
 		eula = true
 	}
 }
