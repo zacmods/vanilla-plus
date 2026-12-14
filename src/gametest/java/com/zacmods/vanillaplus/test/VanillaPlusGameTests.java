@@ -154,7 +154,8 @@ public class VanillaPlusGameTests {
 		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(spot)));
 		player.getInventory().add(new ItemStack(Items.DIAMOND, 5));
 		player.experienceLevel = 10;
-		player.kill(helper.getLevel());
+		// Fabric's FakePlayer ignores damage, so run the death itself.
+		player.die(helper.getLevel().damageSources().generic());
 		helper.runAfterDelay(5, () -> {
 			helper.assertBlockPresent(DeathBoxes.BLOCK, spot);
 			helper.assertItemEntityNotPresent(Items.DIAMOND);
