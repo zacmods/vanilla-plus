@@ -1,3 +1,7 @@
 net.minecraft.gametest.framework.GameTestHelper
 net.minecraft.world.damagesource.DamageSources
-net.minecraft.world.entity.player.Player
+net.minecraft.world.CompoundContainer
+net.minecraft.world.entity.decoration.ItemFrame
+net.minecraft.world.entity.decoration.HangingEntity
+net.minecraft.world.entity.decoration.BlockAttachedEntity
+net.minecraft.world.entity.animal.golem.CopperGolem
