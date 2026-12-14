@@ -1,0 +1,81 @@
+# Builds the mod on every push (or manually from the Actions tab).
+# The finished jar is attached to the run as the "vanilla-plus-jar" artifact.
+# A short report (compile errors, if any) is also pushed to the "ci/build" branch.
+
+name: build
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle (with dependency cache)
+        uses: gradle/actions/setup-gradle@v6
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      # Retries if a download server is busy instead of failing outright. A code error stops right away.
+      - name: build
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew build --console=plain 2>&1 | tee build.log; then exit 0; fi
+            if grep -q "Compilation failed" build.log; then
+              echo "Code error - not retrying. Look for the 'error:' lines above."
+              exit 1
+            fi
+            echo "Build attempt $attempt failed; waiting 90 seconds before retrying..."
+            sleep 90
+          done
+          exit 1
+      - name: look up signatures listed in ci/probe.txt
+        if: always()
+        run: |
+          mkdir -p out
+          : > out/probe.txt
+          if [ -s ci/probe.txt ]; then
+            ./gradlew -q --no-configuration-cache printClasspath > cp.txt 2>/dev/null || true
+            CP="$(tail -1 cp.txt)"
+            while read -r c; do
+              [ -z "$c" ] && continue
+              echo "=== $c" >> out/probe.txt
+              javap -cp "$CP" -p "$c" >> out/probe.txt 2>&1 || true
+            done < ci/probe.txt
+          fi
+      - name: publish report to the ci/build branch
+        if: always()
+        run: |
+          {
+            echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: build ${{ steps.build.outcome }}"
+            grep -E "error:|warning: \[|What went wrong|FAILURE" -A4 build.log | head -600 || true
+          } > out/build.txt
+          tail -200 build.log > out/build-tail.txt || true
+          ls -la build/libs > out/libs.txt 2>&1 || true
+          cd out
+          git init -q
+          git checkout -q -b ci/build
+          git add .
+          git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "build report for $GITHUB_SHA"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/build
+      - name: capture build artifacts
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: vanilla-plus-jar
+          path: build/libs/
+      - name: fail if the build failed
+        if: steps.build.outcome != 'success'
+        run: exit 1
