@@ -23,6 +23,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -36,6 +37,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -206,5 +208,28 @@ public class VanillaPlusGameTests {
 		Vec3 start = cat.position();
 		helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(6, 1, 6));
 		helper.succeedWhen(() -> check(helper, cat.position().distanceTo(start) > 1.5, "the cat hasn't gone after the creeper"));
+	}
+
+	@GameTest(maxTicks = 1800)
+	public void copperGolemUsesItemFrameFilters(GameTestHelper helper) {
+		floor(helper, 9);
+		BlockPos source = new BlockPos(4, 1, 1);
+		BlockPos plain = new BlockPos(2, 1, 5);   // empty, no frame, closer
+		BlockPos framed = new BlockPos(7, 1, 7);  // empty, framed with stone, farther
+		helper.setBlock(source, Blocks.COPPER_CHEST);
+		helper.setBlock(plain, Blocks.CHEST);
+		helper.setBlock(framed, Blocks.CHEST);
+		ServerLevel level = helper.getLevel();
+		if (level.getBlockEntity(helper.absolutePos(source)) instanceof ChestBlockEntity chest) {
+			chest.setItem(0, new ItemStack(Items.STONE, 1));
+		}
+		ItemFrame frame = new ItemFrame(level, helper.absolutePos(framed.north()), Direction.NORTH);
+		frame.setItem(new ItemStack(Items.STONE));
+		level.addFreshEntity(frame);
+		helper.spawn(EntityTypes.COPPER_GOLEM, new BlockPos(4, 1, 3));
+		helper.succeedWhen(() -> {
+			check(helper, level.getBlockEntity(helper.absolutePos(framed)) instanceof ChestBlockEntity c && !c.isEmpty(), "the golem hasn't filled the framed chest yet");
+			check(helper, level.getBlockEntity(helper.absolutePos(plain)) instanceof ChestBlockEntity c && c.isEmpty(), "the golem used the plain chest");
+		});
 	}
 }

@@ -32,6 +32,7 @@ public class SettingsScreen extends Screen {
 				new Toggle("vein_miner", true, () -> c.veinMiner, v -> c.veinMiner = v),
 				new Toggle("area_miner", true, () -> c.areaMiner, v -> c.areaMiner = v),
 				new Toggle("no_too_expensive", true, () -> c.noTooExpensive, v -> c.noTooExpensive = v),
+				new Toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
 				new Toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
 				new Toggle("death_box", true, () -> c.deathBox, v -> c.deathBox = v),
 				new Toggle("death_box_message", true, () -> c.deathBoxMessage, v -> c.deathBoxMessage = v),

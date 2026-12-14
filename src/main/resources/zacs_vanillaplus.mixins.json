@@ -4,9 +4,11 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"AnvilMenuMixin",
+		"CompoundContainerAccessor",
 		"LivingEntityMixin",
 		"MobAccessor",
-		"PlayerMixin"
+		"PlayerMixin",
+		"TransportItemsBetweenContainersMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

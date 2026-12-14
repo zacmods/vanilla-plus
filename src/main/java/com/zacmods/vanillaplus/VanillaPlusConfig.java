@@ -40,6 +40,10 @@ public final class VanillaPlusConfig {
 	// --- Visuals ---
 	public boolean bloodParticles = true;
 
+	// --- Mobs ---
+	/** Copper golems treat item frames on chests as filters. */
+	public boolean copperGolemFilters = true;
+
 	// --- Pets ---
 	public boolean petCommands = true;
 	/** How far (in blocks) a sitting pet guards around its spot, and how close a creeper has to be for a cat to chase it. */

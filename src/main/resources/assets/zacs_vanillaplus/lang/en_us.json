@@ -47,5 +47,7 @@
 	"setting.zacs_vanillaplus.pause_menu_deaths": "Death Count",
 	"setting.zacs_vanillaplus.pause_menu_deaths.tooltip": "How many times you've died, on the pause menu.",
 	"tag.item.zacs_vanillaplus.enchantable.vein_miner": "Vein Miner Enchantable",
-	"tag.item.zacs_vanillaplus.enchantable.area_miner": "Area Miner Enchantable"
+	"tag.item.zacs_vanillaplus.enchantable.area_miner": "Area Miner Enchantable",
+	"setting.zacs_vanillaplus.golem_filters": "Golem Filters",
+	"setting.zacs_vanillaplus.golem_filters.tooltip": "Copper golems only put items in a chest if they match its item frames."
 }
