@@ -1,4 +1,0 @@
-net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers matchesLeavingItemsRequirement
-net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers hasItemMatchingHandItem
-net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers isTargetValidToPick
-net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers putDownItem
