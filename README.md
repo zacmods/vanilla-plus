@@ -1,7 +1,7 @@
-# Vanilla Plus (Fabric, Minecraft 26.4)
+# Zac's Vanilla+ (Fabric, Minecraft 26.4)
 
 Lots of small quality-of-life tweaks. Nearly everything is a toggle: press **Esc** and click
-**Vanilla Plus** (bottom left of the pause menu). Numbers such as the pet guard radius live in
+**Zac's Vanilla+** (bottom left of the pause menu). Numbers such as the pet guard radius live in
 `config/zacs_vanillaplus.json`.
 
 The name is a placeholder; the mod ID is `zacs_vanillaplus`.
@@ -13,10 +13,11 @@ The name is a placeholder; the mod ID is `zacs_vanillaplus`.
 | Pegasus I–III | Boots | Sprint 15% faster per level. |
 | Lumen | Helmets | You glow like a torch (an invisible light block follows your head). |
 | Boom Shield I–IV | Chestplates | 20% less damage from the Warden's sonic boom per level. |
-| Vein Miner | Pickaxes, axes | Pickaxe: mines the whole ore vein. Axe: fells the whole tree. Up to 64 blocks. |
-| Area Miner I–II | Pickaxes, shovels | Mines 3x3 (I) or 5x5 (II), flat against the face you hit. |
+| Vein Miner | Pickaxes | Mines the whole ore vein, up to 64 blocks. |
+| Lumberjack | Axes | Fells the whole tree, up to 128 logs. |
+| Area Miner I–III | Pickaxes, shovels | Mines 3x3 (I), 3 tall by 5 wide (II) or 5x5 (III), flat against the face you hit. |
 
-Sneak to mine a single block with Vein Miner or Area Miner. They can't go on the same tool.
+Sneak to mine a single block with Vein Miner, Lumberjack or Area Miner. Vein Miner and Area Miner can't go on the same pickaxe.
 All five turn up in the enchanting table, in loot and from librarians.
 
 ## Everything else
@@ -25,7 +26,8 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
   name above it. It never despawns, nobody can break it, and only you can open it (click it).
   Died in lava or the void? The box goes to the nearest spot with ground under it. Chat tells you where.
-- **Pets** (cats and dogs): right-click switches Follow/Sit, sneak + right-click puts them on Stay.
+- **Blast furnaces smelt sand into glass**, twice as fast as a furnace.
+- **Pets** (cats and dogs): right-click switches Follow/Sit, sneak + right-click puts them on Stay (they lie down).
   On Sit, a dog guards the area around its spot. Tamed cats always chase creepers off, unless on Stay.
 - **Copper golems** treat item frames on chests as filters.
 - **The Warden drops a Nether Star.**
