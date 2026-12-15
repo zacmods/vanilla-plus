@@ -103,7 +103,17 @@ public class VanillaPlusGameTests {
 		player.setYRot(0.0F); // facing south (+Z), at the wall
 		player.setXRot(0.0F);
 		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.AREA_MINER, 1));
-		player.gameMode.destroyBlock(center);
+		boolean broke = player.gameMode.destroyBlock(center);
+		StringBuilder left = new StringBuilder();
+		for (int x = 0; x < 3; x++) {
+			for (int y = 1; y < 4; y++) {
+				if (helper.getBlockState(new BlockPos(x, y, 3)).is(Blocks.STONE)) {
+					left.append(" ").append(x).append(",").append(y);
+				}
+			}
+		}
+		check(helper, left.isEmpty(), "center broke=" + broke + ", player at " + player.position() + " yRot=" + player.getYRot()
+				+ " xRot=" + player.getXRot() + ", stone left at" + left + ", hand=" + player.getMainHandItem());
 		helper.succeedWhen(() -> {
 			for (int x = 0; x < 3; x++) {
 				for (int y = 1; y < 4; y++) {

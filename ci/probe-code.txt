@@ -1,4 +1,0 @@
-net.minecraft.client.renderer.entity.WolfRenderer net.minecraft.client.renderer.entity.WolfRenderer
-net.minecraft.client.model.animal.wolf.AdultWolfModel setupAnim
-net.minecraft.client.model.animal.wolf.AdultWolfModel setSittingPose
-net.minecraft.client.model.animal.wolf.WolfModel setSittingPose

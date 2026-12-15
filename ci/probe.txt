@@ -1,4 +1,0 @@
-net.minecraft.client.model.animal.wolf.AdultWolfModel
-net.minecraft.client.model.animal.wolf.BabyWolfModel
-net.minecraft.client.renderer.entity.AgeableMobRenderer
-net.minecraft.client.renderer.entity.LivingEntityRenderer

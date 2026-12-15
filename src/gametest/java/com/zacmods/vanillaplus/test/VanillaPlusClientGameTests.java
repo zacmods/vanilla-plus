@@ -101,6 +101,14 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			});
 			world.getConnection().waitForClientboundEntityUpdates(EntityTypes.WOLF);
 			context.waitTicks(30);
+			context.runOnClient(client -> {
+				for (net.minecraft.world.entity.Entity e : client.level.entitiesForRendering()) {
+					if (e instanceof TamableAnimal pet) {
+						com.zacmods.vanillaplus.VanillaPlus.LOGGER.info("[pet-check] {} at {} sittingPose={} orderedToSit={} stayFlag={}",
+								e.getType(), e.blockPosition(), pet.isInSittingPose(), pet.isOrderedToSit(), Pets.isStayingForDisplay(pet));
+					}
+				}
+			});
 			context.takeScreenshot("vanillaplus_pets_sit_stay");
 		}
 	}
