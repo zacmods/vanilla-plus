@@ -54,7 +54,7 @@ abstract class WolfModelMixin {
 		leftHindLeg.xRot = -HALF_PI + 0.15F;
 		rightHindLeg.yRot = 0.25F;
 		leftHindLeg.yRot = -0.25F;
-		head.xRot += 0.25F;
+		head.xRot += 0.1F;
 		tail.xRot = 1.35F;
 	}
 }

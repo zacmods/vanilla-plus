@@ -110,6 +110,17 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 				}
 			});
 			context.takeScreenshot("vanillaplus_pets_sit_stay");
+
+			// Side view of a dog on Stay next to a dog on Sit.
+			BlockPos sideRow = petRow.south(8);
+			world.getServer().runOnServer(_ -> {
+				ServerLevel level = world.getConnection().getServerLevel();
+				spawnPet(level, EntityTypes.WOLF, sideRow, world.getConnection().getServerPlayer(), true);
+				spawnPet(level, EntityTypes.WOLF, sideRow.south(2), world.getConnection().getServerPlayer(), false);
+			});
+			world.getServer().runCommand("tp @a %d %d %d -90 20".formatted(sideRow.getX() - 3, sideRow.getY(), sideRow.getZ() + 1));
+			context.waitTicks(30);
+			context.takeScreenshot("vanillaplus_pets_side_view");
 		}
 	}
 
