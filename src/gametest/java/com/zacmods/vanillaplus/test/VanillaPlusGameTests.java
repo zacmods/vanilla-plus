@@ -11,6 +11,7 @@ import com.zacmods.vanillaplus.feature.Pets;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -57,6 +58,16 @@ public class VanillaPlusGameTests {
 		return FakePlayer.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), name));
 	}
 
+	/**
+	 * Puts the player a few blocks in front of (towards -Z of) a wall block, eyes level with it, looking at it.
+	 * Works however the test area is rotated.
+	 */
+	private static void standFacing(GameTestHelper helper, ServerPlayer player, BlockPos wallBlock, double distance) {
+		Vec3 eyes = helper.absoluteVec(new Vec3(wallBlock.getX() + 0.5, wallBlock.getY() + 0.5, wallBlock.getZ() + 0.5 - distance));
+		player.setPos(eyes.subtract(0, player.getEyeHeight(), 0));
+		player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(helper.absolutePos(wallBlock)));
+	}
+
 	private static void floor(GameTestHelper helper, int size) {
 		for (int x = 0; x < size; x++) {
 			for (int z = 0; z < size; z++) {
@@ -98,10 +109,7 @@ public class VanillaPlusGameTests {
 		helper.setBlock(new BlockPos(1, 2, 4), Blocks.STONE); // behind the wall: stays
 		ServerPlayer player = player(helper, "AreaTest");
 		BlockPos center = helper.absolutePos(new BlockPos(1, 2, 3));
-		Vec3 standAt = Vec3.atBottomCenterOf(center).add(0, 0.5 - player.getEyeHeight(), -2.0);
-		player.setPos(standAt);
-		player.setYRot(0.0F); // facing south (+Z), at the wall
-		player.setXRot(0.0F);
+		standFacing(helper, player, new BlockPos(1, 2, 3), 2.0);
 		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.AREA_MINER, 1));
 		boolean broke = player.gameMode.destroyBlock(center);
 		StringBuilder left = new StringBuilder();
@@ -273,9 +281,7 @@ public class VanillaPlusGameTests {
 		}
 		ServerPlayer player = player(helper, "AreaTwoTest");
 		BlockPos center = helper.absolutePos(new BlockPos(3, 3, 5));
-		player.setPos(Vec3.atBottomCenterOf(center).add(0, 0.5 - player.getEyeHeight(), -2.0));
-		player.setYRot(0.0F);
-		player.setXRot(0.0F);
+		standFacing(helper, player, new BlockPos(3, 3, 5), 2.0);
 		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.AREA_MINER, 2));
 		player.gameMode.destroyBlock(center);
 		helper.succeedWhen(() -> {
