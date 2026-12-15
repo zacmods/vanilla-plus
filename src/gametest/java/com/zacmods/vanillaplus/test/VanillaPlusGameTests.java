@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
 import com.zacmods.vanillaplus.ModEnchantments;
+import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.Pets;
 
@@ -234,5 +235,69 @@ public class VanillaPlusGameTests {
 			check(helper, level.getBlockEntity(helper.absolutePos(framed)) instanceof ChestBlockEntity c && !c.isEmpty(), "the golem hasn't filled the framed chest yet");
 			check(helper, level.getBlockEntity(helper.absolutePos(plain)) instanceof ChestBlockEntity c && c.isEmpty(), "the golem used the plain chest");
 		});
+	}
+
+	@GameTest(structure = ARENA)
+	public void lumberjackFellsTheWholeTree(GameTestHelper helper) {
+		BlockPos[] logs = {new BlockPos(5, 1, 5), new BlockPos(5, 2, 5), new BlockPos(5, 3, 5), new BlockPos(6, 4, 5), new BlockPos(5, 4, 6)};
+		for (BlockPos pos : logs) {
+			helper.setBlock(pos, Blocks.OAK_LOG);
+		}
+		ServerPlayer player = player(helper, "LumberTest");
+		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(5, 1, 3))));
+		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.IRON_AXE, ModEnchantments.LUMBERJACK, 1));
+		player.gameMode.destroyBlock(helper.absolutePos(logs[0]));
+		helper.succeedWhen(() -> {
+			for (BlockPos pos : logs) {
+				helper.assertBlockNotPresent(Blocks.OAK_LOG, pos);
+			}
+		});
+	}
+
+	@GameTest(structure = ARENA)
+	public void areaMinerTwoIsThreeTallFiveWide(GameTestHelper helper) {
+		for (int x = 0; x < 7; x++) {
+			for (int y = 1; y < 6; y++) {
+				helper.setBlock(new BlockPos(x, y, 5), Blocks.STONE);
+			}
+		}
+		ServerPlayer player = player(helper, "AreaTwoTest");
+		BlockPos center = helper.absolutePos(new BlockPos(3, 3, 5));
+		player.setPos(Vec3.atBottomCenterOf(center).add(0, 0.5 - player.getEyeHeight(), -2.0));
+		player.setYRot(0.0F);
+		player.setXRot(0.0F);
+		player.setItemInHand(InteractionHand.MAIN_HAND, enchanted(helper, Items.DIAMOND_PICKAXE, ModEnchantments.AREA_MINER, 2));
+		player.gameMode.destroyBlock(center);
+		helper.succeedWhen(() -> {
+			for (int x = 0; x < 7; x++) {
+				for (int y = 1; y < 6; y++) {
+					boolean inArea = x >= 1 && x <= 5 && y >= 2 && y <= 4; // 5 wide (x 1-5), 3 tall (y 2-4)
+					if (inArea) {
+						helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(x, y, 5));
+					} else {
+						helper.assertBlockPresent(Blocks.STONE, new BlockPos(x, y, 5));
+					}
+				}
+			}
+		});
+	}
+
+	@GameTest(structure = ARENA)
+	public void blastFurnaceMakesGlass(GameTestHelper helper) {
+		ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = ResourceKey.create(Registries.RECIPE, VanillaPlus.id("glass_from_blasting"));
+		check(helper, helper.getLevel().getServer().getRecipeManager().byKey(key).isPresent(), "the blast furnace glass recipe didn't load");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void stayIsSentToPlayers(GameTestHelper helper) {
+		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
+		ServerPlayer owner = player(helper, "StaySyncTest");
+		dog.tame(owner);
+		Pets.setStay(dog, true);
+		check(helper, Pets.isStayingForDisplay(dog), "the Stay pose flag wasn't set");
+		Pets.setStay(dog, false);
+		check(helper, !Pets.isStayingForDisplay(dog), "the Stay pose flag wasn't cleared");
+		helper.succeed();
 	}
 }

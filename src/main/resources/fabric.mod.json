@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "zacs_vanillaplus",
 	"version": "${version}",
-	"name": "Vanilla Plus",
-	"description": "Lots of small quality-of-life tweaks, each one a toggle: new enchantments (Pegasus, Lumen, Boom Shield, Vein Miner, Area Miner), no more \"Too Expensive!\" at the anvil, pets that guard and stay, a death box that keeps your items safe, a clock and mob health on screen, and more.",
+	"name": "Zac's Vanilla+",
+	"description": "Lots of small quality-of-life tweaks, each one a toggle: new enchantments (Pegasus, Lumen, Boom Shield, Vein Miner, Lumberjack, Area Miner), no more \"Too Expensive!\" at the anvil, pets that guard and stay, a death box that keeps your items safe, glass from the blast furnace, a clock and mob health on screen, and more.",
 	"authors": [
 		"ZacMods"
 	],

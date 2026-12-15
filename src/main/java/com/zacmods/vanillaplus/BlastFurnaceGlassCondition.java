@@ -1,0 +1,38 @@
+package com.zacmods.vanillaplus;
+
+import com.mojang.serialization.MapCodec;
+
+import org.jspecify.annotations.Nullable;
+
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+
+import net.minecraft.core.HolderGetter;
+
+/**
+ * Data condition "zacs_vanillaplus:blast_furnace_glass": true when the Blast Glass setting is on. The blast
+ * furnace glass recipe only loads when it is, so switching the setting takes effect after /reload.
+ */
+public final class BlastFurnaceGlassCondition implements ResourceCondition {
+	private static final BlastFurnaceGlassCondition INSTANCE = new BlastFurnaceGlassCondition();
+	public static final ResourceConditionType<BlastFurnaceGlassCondition> TYPE =
+			ResourceConditionType.create(VanillaPlus.id("blast_furnace_glass"), MapCodec.unit(INSTANCE));
+
+	private BlastFurnaceGlassCondition() {
+	}
+
+	public static void register() {
+		ResourceConditions.register(TYPE);
+	}
+
+	@Override
+	public ResourceConditionType<?> getType() {
+		return TYPE;
+	}
+
+	@Override
+	public boolean test(HolderGetter.@Nullable Provider registryInfo) {
+		return VanillaPlusConfig.get().blastFurnaceGlass;
+	}
+}

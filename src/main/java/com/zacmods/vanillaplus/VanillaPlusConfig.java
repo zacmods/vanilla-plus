@@ -29,13 +29,20 @@ public final class VanillaPlusConfig {
 	public boolean helmetLight = true;
 	public boolean boomShield = true;
 	public boolean veinMiner = true;
+	public boolean lumberjack = true;
 	public boolean areaMiner = true;
 	/** Most blocks Vein Miner breaks in one go, counting the one you mined. */
 	public int veinMinerMaxBlocks = 64;
+	/** Most logs Lumberjack breaks in one go, counting the one you chopped. */
+	public int lumberjackMaxBlocks = 128;
 	/** Remove the anvil's "Too Expensive!" limit. */
 	public boolean noTooExpensive = true;
 	/** With noTooExpensive on, the most levels the anvil ever charges. */
 	public int anvilMaxCost = 39;
+
+	// --- Smelting ---
+	/** Blast furnaces smelt sand into glass. Takes effect after /reload or reopening the world. */
+	public boolean blastFurnaceGlass = true;
 
 	// --- Visuals ---
 	public boolean bloodParticles = true;
@@ -99,6 +106,7 @@ public final class VanillaPlusConfig {
 
 	private void clamp() {
 		veinMinerMaxBlocks = Math.clamp(veinMinerMaxBlocks, 1, 512);
+		lumberjackMaxBlocks = Math.clamp(lumberjackMaxBlocks, 1, 512);
 		anvilMaxCost = Math.clamp(anvilMaxCost, 1, 39);
 		petGuardRadius = Math.clamp(petGuardRadius, 4, 32);
 		deathBoxXpPercent = Math.clamp(deathBoxXpPercent, 0, 100);

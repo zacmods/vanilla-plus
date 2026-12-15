@@ -35,6 +35,7 @@ public class VanillaPlus implements ModInitializer {
 	public void onInitialize() {
 		VanillaPlusConfig.load();
 		DeathBoxes.register();
+		BlastFurnaceGlassCondition.register();
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			boolean lightTick = server.getTickCount() % 4 == 0;

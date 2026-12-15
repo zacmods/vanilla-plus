@@ -30,8 +30,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 /**
- * Vein Miner (pickaxe: the whole ore vein; axe: the whole tree) and Area Miner (pickaxe and shovel: a square
- * of blocks around the one you mine, 3x3 at level I and 5x5 at level II).
+ * Vein Miner (pickaxe: the whole ore vein), Lumberjack (axe: the whole tree) and Area Miner (pickaxe and
+ * shovel: a block of the wall or floor around the one you mine: 3x3 at level I, 3 tall by 5 wide at level II,
+ * 5x5 at level III).
  * <p>
  * Extra blocks are broken as if the player broke each one: drops, Fortune and Silk Touch, tool wear,
  * hunger and other mods' protection all apply. Mining stops before the tool would break.
@@ -77,17 +78,15 @@ public final class MiningEnchantments {
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		List<BlockPos> extra = List.of();
-		if (config.veinMiner && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
-			boolean pickaxeOre = tool.is(ItemTags.PICKAXES) && state.is(ConventionalBlockTags.ORES);
-			boolean axeLog = tool.is(ItemTags.AXES) && state.is(BlockTags.LOGS);
-			if (pickaxeOre || axeLog) {
-				extra = vein(level, pos, state.getBlock(), config.veinMinerMaxBlocks - 1);
-			}
+		if (config.veinMiner && state.is(ConventionalBlockTags.ORES) && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
+			extra = vein(level, pos, state.getBlock(), config.veinMinerMaxBlocks - 1);
+		} else if (config.lumberjack && state.is(BlockTags.LOGS) && ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK) > 0) {
+			extra = vein(level, pos, state.getBlock(), config.lumberjackMaxBlocks - 1);
 		}
 		if (extra.isEmpty() && config.areaMiner && face != null) {
 			int areaLevel = ModEnchantments.level(level, tool, ModEnchantments.AREA_MINER);
 			if (areaLevel > 0) {
-				extra = area(level, pos, state, face, Math.min(areaLevel, 2), tool);
+				extra = area(level, pos, state, face, player.getDirection(), Math.min(areaLevel, 3), tool);
 			}
 		}
 		if (extra.isEmpty()) {
@@ -134,8 +133,14 @@ public final class MiningEnchantments {
 		return found;
 	}
 
-	/** The square around the mined block, flat against the face that was mined. */
-	private static List<BlockPos> area(Level level, BlockPos center, BlockState centerState, Direction face, int radius, ItemStack tool) {
+	/**
+	 * The area around the mined block, flat against the face that was mined. Level I: 3x3. Level II: 3 tall,
+	 * 5 wide. Level III: 5x5. On a wall, "wide" runs along the wall. On a floor or ceiling, "wide" runs to the
+	 * player's left and right, and "tall" runs the way they're facing.
+	 */
+	private static List<BlockPos> area(Level level, BlockPos center, BlockState centerState, Direction face, Direction facing, int areaLevel, ItemStack tool) {
+		int halfWide = areaLevel >= 2 ? 2 : 1;
+		int halfTall = areaLevel >= 3 ? 2 : 1;
 		boolean pickaxe = tool.is(ItemTags.PICKAXES);
 		boolean shovel = tool.is(ItemTags.SHOVELS);
 		if (!pickaxe && !shovel) {
@@ -143,15 +148,16 @@ public final class MiningEnchantments {
 		}
 		float centerHardness = centerState.getDestroySpeed(level, center);
 		List<BlockPos> found = new ArrayList<>();
-		for (int a = -radius; a <= radius; a++) {
-			for (int b = -radius; b <= radius; b++) {
-				if (a == 0 && b == 0) {
+		boolean facingAlongX = facing.getAxis() == Direction.Axis.X;
+		for (int w = -halfWide; w <= halfWide; w++) {
+			for (int t = -halfTall; t <= halfTall; t++) {
+				if (w == 0 && t == 0) {
 					continue;
 				}
 				BlockPos pos = switch (face.getAxis()) {
-					case X -> center.offset(0, a, b);
-					case Y -> center.offset(a, 0, b);
-					case Z -> center.offset(a, b, 0);
+					case X -> center.offset(0, t, w); // wall facing east or west: wide along Z
+					case Z -> center.offset(w, t, 0); // wall facing north or south: wide along X
+					case Y -> facingAlongX ? center.offset(t, 0, w) : center.offset(w, 0, t); // floor or ceiling
 				};
 				if (!level.isLoaded(pos)) {
 					continue;

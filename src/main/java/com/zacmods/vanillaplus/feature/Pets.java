@@ -1,9 +1,15 @@
 package com.zacmods.vanillaplus.feature;
 
+import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.mixin.MobAccessor;
 
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -32,6 +38,13 @@ public final class Pets {
 	public static final String STAY_TAG = "zacs_vanillaplus.stay";
 	private static final String HOME_TAG_PREFIX = "zacs_vanillaplus.home:";
 
+	/**
+	 * Sent to players so the dog can be drawn lying down on Stay. Not saved: the Stay tag above is what's
+	 * saved, and this is set from it whenever the pet loads.
+	 */
+	public static final AttachmentType<Boolean> STAY_POSE = AttachmentRegistry.create(VanillaPlus.id("stay_pose"),
+			builder -> builder.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all()));
+
 	private Pets() {
 	}
 
@@ -41,6 +54,9 @@ public final class Pets {
 
 	/** Adds the mod's AI goals to a cat or dog when it loads into the world. */
 	public static void onLoad(Entity entity, ServerLevel level) {
+		if (entity instanceof TamableAnimal pet && isPet(pet) && isStaying(pet)) {
+			pet.setAttached(STAY_POSE, true);
+		}
 		if (entity instanceof Wolf wolf) {
 			((MobAccessor) wolf).zacs_vanillaplus$goalSelector().addGoal(1, new PetGuardGoal(wolf));
 		} else if (entity instanceof Cat cat) {
@@ -80,9 +96,15 @@ public final class Pets {
 		return pet.entityTags().contains(STAY_TAG);
 	}
 
+	/** Whether the pet should be drawn lying down. Works on both the server and the player's game. */
+	public static boolean isStayingForDisplay(Entity pet) {
+		return Boolean.TRUE.equals(pet.getAttached(STAY_POSE));
+	}
+
 	/** Stay on: lie down and don't move. Stay off: back to Sit (guarding). */
 	public static void setStay(TamableAnimal pet, boolean stay) {
 		if (stay) {
+			pet.setAttached(STAY_POSE, true);
 			pet.addTag(STAY_TAG);
 			clearHome(pet);
 			pet.getNavigation().stop();
@@ -90,6 +112,7 @@ public final class Pets {
 			pet.setOrderedToSit(true);
 			pet.setInSittingPose(true);
 		} else {
+			pet.removeAttached(STAY_POSE);
 			pet.removeTag(STAY_TAG);
 		}
 		if (pet instanceof Cat cat) {

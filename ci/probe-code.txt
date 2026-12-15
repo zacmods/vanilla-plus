@@ -1,0 +1,4 @@
+net.minecraft.client.model.animal.wolf.WolfModel setupAnim
+net.minecraft.client.model.WolfModel setupAnim
+net.minecraft.client.model.animal.wolf.WolfModel createMeshDefinition
+net.minecraft.client.model.animal.wolf.WolfModel createBodyLayer

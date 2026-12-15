@@ -15,7 +15,7 @@
 	"slots": [
 		"mainhand"
 	],
-	"supported_items": "#zacs_vanillaplus:enchantable/vein_miner",
+	"supported_items": "#minecraft:pickaxes",
 	"weight": 1,
 	"exclusive_set": "#zacs_vanillaplus:exclusive_set/mining"
 }

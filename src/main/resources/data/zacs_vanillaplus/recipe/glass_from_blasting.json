@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:blasting",
+	"category": "blocks",
+	"cookingtime": 100,
+	"experience": 0.1,
+	"ingredient": "#minecraft:smelts_to_glass",
+	"result": {
+		"id": "minecraft:glass"
+	},
+	"fabric:load_conditions": [
+		{
+			"condition": "zacs_vanillaplus:blast_furnace_glass"
+		}
+	]
+}

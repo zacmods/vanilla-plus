@@ -19,6 +19,7 @@ public final class ModEnchantments {
 	public static final ResourceKey<Enchantment> BOOM_SHIELD = key("boom_shield");
 	public static final ResourceKey<Enchantment> VEIN_MINER = key("vein_miner");
 	public static final ResourceKey<Enchantment> AREA_MINER = key("area_miner");
+	public static final ResourceKey<Enchantment> LUMBERJACK = key("lumberjack");
 
 	private ModEnchantments() {
 	}

@@ -1,0 +1,7 @@
+net.minecraft.client.model.WolfModel
+net.minecraft.client.model.animal.wolf.WolfModel
+net.minecraft.client.renderer.entity.state.WolfRenderState
+net.minecraft.client.renderer.entity.WolfRenderer
+net.minecraft.client.model.geom.ModelPart
+net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+net.minecraft.world.item.crafting.RecipeManager
