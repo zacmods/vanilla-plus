@@ -48,6 +48,11 @@ public final class Pets {
 	private Pets() {
 	}
 
+	/** Called at startup, so the Stay pose flag is registered before any player connects. */
+	public static void register() {
+		// Loading this class registers STAY_POSE.
+	}
+
 	public static boolean isPet(Entity entity) {
 		return entity instanceof Wolf || entity instanceof Cat;
 	}
