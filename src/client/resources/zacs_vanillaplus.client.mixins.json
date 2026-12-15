@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.zacmods.vanillaplus.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"WolfModelMixin",
+		"WolfRenderStateMixin",
+		"WolfRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

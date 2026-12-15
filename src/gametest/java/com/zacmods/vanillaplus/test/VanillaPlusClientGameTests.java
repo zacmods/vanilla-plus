@@ -14,6 +14,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.feline.Cat;
+import com.zacmods.vanillaplus.feature.Pets;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.EntityType;
 
 /**
  * Opens a world in a real client and takes screenshots of the mod's on-screen parts, so they can be looked at:
@@ -83,6 +88,34 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.getInput().lookAt(box);
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_death_box");
+
+			// Pets: a dog on Sit, a dog on Stay (lying down) and a cat on Stay, side by side.
+			BlockPos petRow = box.east(8);
+			world.getServer().runCommand("tp @a %d %d %d 0 25".formatted(petRow.getX(), petRow.getY(), petRow.getZ() - 4));
+			context.waitTicks(20);
+			world.getServer().runOnServer(_ -> {
+				ServerLevel level = world.getConnection().getServerLevel();
+				spawnPet(level, EntityTypes.WOLF, petRow.west(2), world.getConnection().getServerPlayer(), false);
+				spawnPet(level, EntityTypes.WOLF, petRow, world.getConnection().getServerPlayer(), true);
+				spawnPet(level, EntityTypes.CAT, petRow.east(2), world.getConnection().getServerPlayer(), true);
+			});
+			world.getConnection().waitForClientboundEntityUpdates(EntityTypes.WOLF);
+			context.waitTicks(30);
+			context.takeScreenshot("vanillaplus_pets_sit_stay");
+		}
+	}
+
+	private static <T extends TamableAnimal> void spawnPet(ServerLevel level, EntityType<T> type, BlockPos pos, net.minecraft.world.entity.player.Player owner, boolean stay) {
+		T pet = type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		pet.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 180.0F, 0.0F);
+		pet.setYHeadRot(180.0F);
+		pet.setYBodyRot(180.0F);
+		pet.tame(owner);
+		level.addFreshEntity(pet);
+		pet.setOrderedToSit(true);
+		pet.setInSittingPose(true);
+		if (stay) {
+			Pets.setStay(pet, true);
 		}
 	}
 }

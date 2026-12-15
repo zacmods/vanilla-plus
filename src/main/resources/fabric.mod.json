@@ -20,7 +20,11 @@
 		]
 	},
 	"mixins": [
-		"zacs_vanillaplus.mixins.json"
+		"zacs_vanillaplus.mixins.json",
+		{
+			"config": "zacs_vanillaplus.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
