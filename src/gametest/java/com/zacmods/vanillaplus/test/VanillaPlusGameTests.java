@@ -6,7 +6,9 @@ import com.mojang.authlib.GameProfile;
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.FrogLegs;
 import com.zacmods.vanillaplus.feature.Pets;
+import com.zacmods.vanillaplus.feature.XpRepair;
 
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -314,6 +316,65 @@ public class VanillaPlusGameTests {
 		check(helper, Pets.isStayingForDisplay(dog), "the Stay pose flag wasn't set");
 		Pets.setStay(dog, false);
 		check(helper, !Pets.isStayingForDisplay(dog), "the Stay pose flag wasn't cleared");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void frogLegsAddsJumpBoost(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "FrogTest");
+		double before = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
+		player.setItemSlot(EquipmentSlot.LEGS, enchanted(helper, Items.IRON_LEGGINGS, ModEnchantments.FROG_LEGS, 2));
+		FrogLegs.tick(player);
+		double after = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
+		check(helper, Math.abs(after - before - 0.2) < 0.001, "Frog Legs II should add 0.2 jump strength, added " + (after - before));
+		player.setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
+		FrogLegs.tick(player);
+		check(helper, Math.abs(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH) - before) < 0.001, "jump boost should go when the leggings come off");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void xpRepairFixesMendingItems(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "RepairTest");
+		ItemStack pick = enchanted(helper, Items.DIAMOND_PICKAXE, Enchantments.MENDING, 1);
+		pick.setDamageValue(100);
+		ItemStack plain = new ItemStack(Items.IRON_SWORD); // no Mending: left alone
+		plain.setDamageValue(50);
+		player.setItemInHand(InteractionHand.MAIN_HAND, pick);
+		player.setItemInHand(InteractionHand.OFF_HAND, plain);
+		player.giveExperienceLevels(10); // 160 points
+		int spent = XpRepair.repair(player);
+		check(helper, pick.getDamageValue() == 0, "pickaxe should be fully repaired, damage left " + pick.getDamageValue());
+		check(helper, spent == 50, "100 durability should cost 50 points, cost " + spent);
+		check(helper, plain.getDamageValue() == 50, "the sword without Mending should be untouched");
+		check(helper, com.zacmods.vanillaplus.Experience.total(player) == 110, "player should have 110 points left, has " + com.zacmods.vanillaplus.Experience.total(player));
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void bucketsAndSoupsStack(GameTestHelper helper) {
+		for (Item item : new Item[] {Items.WATER_BUCKET, Items.LAVA_BUCKET, Items.MUSHROOM_STEW, Items.RABBIT_STEW, Items.BEETROOT_SOUP, Items.SUSPICIOUS_STEW}) {
+			check(helper, new ItemStack(item).getMaxStackSize() == 16, item + " should stack to 16");
+		}
+		ServerPlayer player = player(helper, "BucketTest");
+		ItemStack water = new ItemStack(Items.WATER_BUCKET, 3);
+		ItemStack left = net.minecraft.world.item.BucketItem.getEmptySuccessItem(water, player);
+		check(helper, left.is(Items.WATER_BUCKET) && left.getCount() == 2, "pouring one from a stack of 3 should leave 2 water buckets, left " + left);
+		check(helper, player.getInventory().countItem(Items.BUCKET) == 1, "pouring should give back one empty bucket");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void furnaceTakesOneLavaBucketAtATime(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(1, 1, 1);
+		helper.setBlock(pos, Blocks.FURNACE);
+		if (!(helper.getLevel().getBlockEntity(helper.absolutePos(pos)) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace)) {
+			throw helper.assertionException(Component.literal("no furnace"));
+		}
+		int fuel = net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.SLOT_FUEL;
+		check(helper, furnace.canPlaceItem(fuel, new ItemStack(Items.LAVA_BUCKET)), "an empty fuel slot should take a lava bucket");
+		furnace.setItem(fuel, new ItemStack(Items.LAVA_BUCKET));
+		check(helper, !furnace.canPlaceItem(fuel, new ItemStack(Items.LAVA_BUCKET)), "a second lava bucket should be refused");
 		helper.succeed();
 	}
 }

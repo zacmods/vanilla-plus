@@ -3,11 +3,18 @@ package com.zacmods.vanillaplus.client;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import com.zacmods.vanillaplus.feature.XpRepair;
+
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
@@ -18,8 +25,19 @@ import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.stats.Stats;
 
 public class VanillaPlusClient implements ClientModInitializer {
+	/** Repair with XP: fixes Mending items in hand and worn. R by default; change it in Controls. */
+	private static final KeyMapping XP_REPAIR = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_R, KeyMapping.Category.MISC));
+
 	@Override
 	public void onInitializeClient() {
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (XP_REPAIR.consumeClick()) {
+				if (client.player != null && ClientPlayNetworking.canSend(XpRepair.Request.TYPE)) {
+					ClientPlayNetworking.send(XpRepair.Request.INSTANCE);
+				}
+			}
+		});
 		HudElementRegistry.addLast(VanillaPlus.id("info"), InfoHud::extract);
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (screen instanceof PauseScreen) {

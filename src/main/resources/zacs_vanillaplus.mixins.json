@@ -3,8 +3,11 @@
 	"package": "com.zacmods.vanillaplus.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"AbstractFurnaceBlockEntityMixin",
 		"AnvilMenuMixin",
+		"BucketItemMixin",
 		"CompoundContainerAccessor",
+		"FurnaceFuelSlotMixin",
 		"LivingEntityMixin",
 		"MobAccessor",
 		"PlayerMixin",

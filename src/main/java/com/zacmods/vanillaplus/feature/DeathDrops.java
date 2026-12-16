@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-/** Things that happen when a mob dies: the Warden's Nether Star and blood particles. */
+/** Things that happen when a mob dies: the Warden's extra drop and blood particles. */
 public final class DeathDrops {
 	/** Mobs that don't bleed (skeletons, golems, slimes, blazes...). data/zacs_vanillaplus/tags/entity_type/no_blood.json */
 	public static final TagKey<EntityType<?>> NO_BLOOD = TagKey.create(Registries.ENTITY_TYPE, VanillaPlus.id("no_blood"));
@@ -30,13 +30,20 @@ public final class DeathDrops {
 			return;
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
-		if (config.wardenNetherStar && entity.getType() == EntityTypes.WARDEN) {
-			entity.spawnAtLocation(level, Items.NETHER_STAR);
+		if (entity.getType() == EntityTypes.WARDEN) {
+			switch (config.wardenDrop) {
+				case NETHER_STAR -> entity.spawnAtLocation(level, Items.NETHER_STAR);
+				case NETHERITE_UPGRADE -> entity.spawnAtLocation(level, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+				case NONE -> {
+				}
+			}
 		}
-		if (config.bloodParticles && (entity instanceof Mob || entity instanceof Player) && !entity.getType().builtInRegistryHolder().is(NO_BLOOD)) {
+		int multiplier = config.blood.multiplier;
+		if (multiplier > 0 && (entity instanceof Mob || entity instanceof Player) && !entity.getType().builtInRegistryHolder().is(NO_BLOOD)) {
 			double w = entity.getBbWidth() / 3.0;
 			double h = entity.getBbHeight() / 3.0;
-			int count = Math.clamp((int) (entity.getBbWidth() * entity.getBbHeight() * 25), 12, 60);
+			// Low is the original amount; Medium doubles it, High quadruples it.
+			int count = Math.clamp((int) (entity.getBbWidth() * entity.getBbHeight() * 25), 12, 60) * multiplier;
 			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()),
 					entity.getX(), entity.getY() + entity.getBbHeight() / 2.0, entity.getZ(), count, w, h, w, 0.15);
 		}

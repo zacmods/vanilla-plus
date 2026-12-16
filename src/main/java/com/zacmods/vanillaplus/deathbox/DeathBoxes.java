@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import com.zacmods.vanillaplus.Experience;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
@@ -86,7 +87,7 @@ public final class DeathBoxes {
 			}
 		}
 		int vanillaXp = Math.min(player.experienceLevel * 7, 100);
-		int xp = Math.max(vanillaXp, (int) ((long) totalExperience(player) * config.deathBoxXpPercent / 100));
+		int xp = Math.max(vanillaXp, (int) ((long) Experience.total(player) * config.deathBoxXpPercent / 100));
 		if (items.isEmpty() && xp == 0) {
 			return false;
 		}
@@ -125,20 +126,6 @@ public final class DeathBoxes {
 		return XP_STORED.remove(player.getUUID());
 	}
 
-	/** All the experience points the player has, worked out from their level and progress bar. */
-	private static int totalExperience(Player player) {
-		int level = player.experienceLevel;
-		long points;
-		if (level <= 16) {
-			points = (long) level * level + 6L * level;
-		} else if (level <= 31) {
-			points = (long) (2.5 * level * level - 40.5 * level + 360);
-		} else {
-			points = (long) (4.5 * level * level - 162.5 * level + 2220);
-		}
-		points += (long) (player.experienceProgress * player.getXpNeededForNextLevel());
-		return (int) Math.min(Integer.MAX_VALUE, Math.max(0, points));
-	}
 
 	/** Where the box goes: where the player died if possible, else the nearest spot with ground under it. */
 	static BlockPos findSpot(ServerLevel level, BlockPos died) {

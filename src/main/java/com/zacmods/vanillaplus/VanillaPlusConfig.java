@@ -26,6 +26,9 @@ public final class VanillaPlusConfig {
 
 	// --- Enchantments ---
 	public boolean pegasus = true;
+	public boolean frogLegs = true;
+	/** Press the "Repair with XP" key (R by default) to fix Mending items with your experience. */
+	public boolean xpRepair = true;
 	public boolean helmetLight = true;
 	public boolean boomShield = true;
 	public boolean veinMiner = true;
@@ -40,12 +43,19 @@ public final class VanillaPlusConfig {
 	/** With noTooExpensive on, the most levels the anvil ever charges. */
 	public int anvilMaxCost = 39;
 
+	// --- Stacking (needs a restart; the server and players should match) ---
+	/** Water and lava buckets stack (to 16). */
+	public boolean stackableBuckets = true;
+	/** Mushroom stew, rabbit stew, beetroot soup and suspicious stew stack (to 16). */
+	public boolean stackableSoups = true;
+
 	// --- Smelting ---
 	/** Blast furnaces smelt sand into glass. Takes effect after /reload or reopening the world. */
 	public boolean blastFurnaceGlass = true;
 
 	// --- Visuals ---
-	public boolean bloodParticles = true;
+	/** How much blood when a mob dies. */
+	public BloodLevel blood = BloodLevel.LOW;
 
 	// --- Mobs ---
 	/** Copper golems treat item frames on chests as filters. */
@@ -64,7 +74,8 @@ public final class VanillaPlusConfig {
 	public boolean deathBoxMessage = true;
 
 	// --- Drops ---
-	public boolean wardenNetherStar = true;
+	/** What the Warden drops on top of its usual loot. */
+	public WardenDrop wardenDrop = WardenDrop.NETHER_STAR;
 
 	// --- Display (client) ---
 	public boolean showClock = true;
@@ -72,6 +83,21 @@ public final class VanillaPlusConfig {
 	public boolean showGameTime = true;
 	public boolean mobHealthPanel = true;
 	public boolean pauseMenuDeathCount = true;
+
+	public enum BloodLevel {
+		OFF(0), LOW(1), MEDIUM(2), HIGH(4);
+
+		/** Particles compared with Low. */
+		public final int multiplier;
+
+		BloodLevel(int multiplier) {
+			this.multiplier = multiplier;
+		}
+	}
+
+	public enum WardenDrop {
+		NETHER_STAR, NETHERITE_UPGRADE, NONE
+	}
 
 	public static VanillaPlusConfig get() {
 		return instance;
@@ -87,6 +113,12 @@ public final class VanillaPlusConfig {
 			} catch (IOException | RuntimeException e) {
 				VanillaPlus.LOGGER.warn("Couldn't read {}, using the defaults", FILE, e);
 			}
+		}
+		if (instance.blood == null) {
+			instance.blood = BloodLevel.LOW;
+		}
+		if (instance.wardenDrop == null) {
+			instance.wardenDrop = WardenDrop.NETHER_STAR;
 		}
 		instance.clamp();
 		// Writes back any settings added since the file was made.

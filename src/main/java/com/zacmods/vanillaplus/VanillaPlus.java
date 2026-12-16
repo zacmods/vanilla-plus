@@ -2,6 +2,9 @@ package com.zacmods.vanillaplus;
 
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.DeathDrops;
+import com.zacmods.vanillaplus.feature.FrogLegs;
+import com.zacmods.vanillaplus.feature.Stacking;
+import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.MiningEnchantments;
 import com.zacmods.vanillaplus.feature.Pegasus;
@@ -18,7 +21,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,17 +42,24 @@ public class VanillaPlus implements ModInitializer {
 		DeathBoxes.register();
 		BlastFurnaceGlassCondition.register();
 		Pets.register();
+		Stacking.register();
+		PayloadTypeRegistry.serverboundPlay().register(XpRepair.Request.TYPE, XpRepair.Request.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(XpRepair.Request.TYPE, (payload, context) -> XpRepair.onRequest(context.player()));
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			boolean lightTick = server.getTickCount() % 4 == 0;
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				Pegasus.tick(player);
+				FrogLegs.tick(player);
 				if (lightTick) {
 					HelmetLight.tick(player);
 				}
 			}
 		});
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> HelmetLight.remove(server, handler.getPlayer().getUUID()));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			HelmetLight.remove(server, handler.getPlayer().getUUID());
+			XpRepair.forget(handler.getPlayer().getUUID());
+		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(HelmetLight::removeAll);
 
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
