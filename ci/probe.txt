@@ -1,7 +1,6 @@
-net.minecraft.client.renderer.GameRenderer
-net.minecraft.client.renderer.item.ItemInHandRenderer
-net.minecraft.client.renderer.entity.ItemInHandRenderer
-net.minecraft.client.renderer.ItemInHandRenderer
-net.minecraft.client.renderer.entity.player.ItemInHandRenderer
-net.minecraft.client.renderer.HandRenderer
-net.minecraft.client.renderer.ItemInHandLayerRenderer
+net.minecraft.world.entity.npc.villager.AbstractVillager
+net.minecraft.world.entity.npc.AbstractVillager
+net.minecraft.world.item.trading.MerchantOffer
+net.minecraft.world.level.block.LeavesBlock
+net.minecraft.world.item.enchantment.ItemEnchantments$Mutable
+net.minecraft.tags.EnchantmentTags
