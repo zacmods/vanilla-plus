@@ -377,4 +377,21 @@ public class VanillaPlusGameTests {
 		check(helper, !furnace.canPlaceItem(fuel, new ItemStack(Items.LAVA_BUCKET)), "a second lava bucket should be refused");
 		helper.succeed();
 	}
+
+	@GameTest(structure = ARENA)
+	public void switchedOffEnchantmentDoesNothing(GameTestHelper helper) {
+		ItemStack boots = enchanted(helper, Items.IRON_BOOTS, Enchantments.FROST_WALKER, 2);
+		var frostWalker = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FROST_WALKER);
+		java.util.List<String> off = com.zacmods.vanillaplus.VanillaPlusConfig.get().disabledEnchantments;
+		off.add("minecraft:frost_walker");
+		int whileOff;
+		try {
+			whileOff = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(frostWalker, boots);
+		} finally {
+			off.remove("minecraft:frost_walker");
+		}
+		check(helper, whileOff == 0, "a switched-off enchantment should count as level 0, was " + whileOff);
+		check(helper, net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(frostWalker, boots) == 2, "switching it back on should restore level II");
+		helper.succeed();
+	}
 }

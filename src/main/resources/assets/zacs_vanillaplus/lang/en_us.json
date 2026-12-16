@@ -38,8 +38,6 @@
 	"setting.zacs_vanillaplus.clock_24_hour.tooltip": "Show times as 14:30 instead of 2:30 PM.",
 	"setting.zacs_vanillaplus.show_game_time": "Game Time",
 	"setting.zacs_vanillaplus.show_game_time.tooltip": "The in-game day and time, top left.",
-	"setting.zacs_vanillaplus.mob_health_panel": "Mob Health",
-	"setting.zacs_vanillaplus.mob_health_panel.tooltip": "The health of the mob you're looking at, on the left side of the screen.",
 	"setting.zacs_vanillaplus.pause_menu_deaths": "Death Count",
 	"setting.zacs_vanillaplus.pause_menu_deaths.tooltip": "How many times you've died, on the pause menu.",
 	"tag.item.zacs_vanillaplus.enchantable.area_miner": "Area Miner Enchantable",
@@ -74,5 +72,13 @@
 	"key.category.zacs_vanillaplus.main": "Zac's Vanilla+",
 	"message.zacs_vanillaplus.xp_repair.done": "Repaired with %s XP",
 	"message.zacs_vanillaplus.xp_repair.no_xp": "No experience to repair with",
-	"message.zacs_vanillaplus.xp_repair.nothing": "Nothing to repair (needs Mending and damage)"
+	"message.zacs_vanillaplus.xp_repair.nothing": "Nothing to repair (needs Mending and damage)",
+	"setting.zacs_vanillaplus.mob_health": "Mob Health",
+	"setting.zacs_vanillaplus.mob_health.tooltip": "Health of mobs: a panel on the left of the screen (the mob you look at), a bar above hurt mobs, both, or off.",
+	"setting.zacs_vanillaplus.mob_health.off": "Off",
+	"setting.zacs_vanillaplus.mob_health.panel": "Panel",
+	"setting.zacs_vanillaplus.mob_health.above": "Above Mob",
+	"setting.zacs_vanillaplus.mob_health.both": "Both",
+	"screen.zacs_vanillaplus.enchantments.button": "Enchantments...",
+	"screen.zacs_vanillaplus.enchantments.title": "Enchantments On/Off"
 }

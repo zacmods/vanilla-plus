@@ -55,7 +55,7 @@ final class InfoHud {
 			y += 12;
 		}
 
-		if (config.mobHealthPanel && mc.crosshairPickEntity instanceof LivingEntity mob && !(mob instanceof ArmorStand) && mob.isAlive()) {
+		if (config.mobHealth.panel() && mc.crosshairPickEntity instanceof LivingEntity mob && !(mob instanceof ArmorStand) && mob.isAlive()) {
 			Component name = mob.getDisplayName();
 			float health = mob.getHealth();
 			float max = mob.getMaxHealth();

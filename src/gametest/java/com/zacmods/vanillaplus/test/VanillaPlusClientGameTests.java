@@ -56,6 +56,10 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.waitForScreen(SettingsScreen.class);
 			context.waitTicks(2);
 			context.takeScreenshot("vanillaplus_settings");
+			context.clickScreenButton("screen.zacs_vanillaplus.enchantments.button");
+			context.waitForScreen(com.zacmods.vanillaplus.client.EnchantmentSwitchesScreen.class);
+			context.waitTicks(2);
+			context.takeScreenshot("vanillaplus_enchantment_switches");
 			context.setScreen(() -> null);
 
 			// Death box: die with some items, respawn, and look at the box.

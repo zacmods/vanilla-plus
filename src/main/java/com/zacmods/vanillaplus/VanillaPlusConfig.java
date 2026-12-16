@@ -40,6 +40,8 @@ public final class VanillaPlusConfig {
 	public int lumberjackMaxBlocks = 128;
 	/** Remove the anvil's "Too Expensive!" limit. */
 	public boolean noTooExpensive = true;
+	/** Enchantments switched off, by ID (for example "minecraft:thorns"). */
+	public java.util.List<String> disabledEnchantments = new java.util.ArrayList<>();
 	/** With noTooExpensive on, the most levels the anvil ever charges. */
 	public int anvilMaxCost = 39;
 
@@ -81,7 +83,8 @@ public final class VanillaPlusConfig {
 	public boolean showClock = true;
 	public boolean clock24Hour = false;
 	public boolean showGameTime = true;
-	public boolean mobHealthPanel = true;
+	/** Where to show mob health: a panel on the side, a bar above the mob, both, or neither. */
+	public MobHealthDisplay mobHealth = MobHealthDisplay.BOTH;
 	public boolean pauseMenuDeathCount = true;
 
 	public enum BloodLevel {
@@ -92,6 +95,18 @@ public final class VanillaPlusConfig {
 
 		BloodLevel(int multiplier) {
 			this.multiplier = multiplier;
+		}
+	}
+
+	public enum MobHealthDisplay {
+		OFF, PANEL, ABOVE, BOTH;
+
+		public boolean panel() {
+			return this == PANEL || this == BOTH;
+		}
+
+		public boolean above() {
+			return this == ABOVE || this == BOTH;
 		}
 	}
 
@@ -116,6 +131,12 @@ public final class VanillaPlusConfig {
 		}
 		if (instance.blood == null) {
 			instance.blood = BloodLevel.LOW;
+		}
+		if (instance.disabledEnchantments == null) {
+			instance.disabledEnchantments = new java.util.ArrayList<>();
+		}
+		if (instance.mobHealth == null) {
+			instance.mobHealth = MobHealthDisplay.BOTH;
 		}
 		if (instance.wardenDrop == null) {
 			instance.wardenDrop = WardenDrop.NETHER_STAR;

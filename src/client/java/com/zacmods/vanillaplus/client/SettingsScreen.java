@@ -55,7 +55,7 @@ public class SettingsScreen extends Screen {
 				toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),
 				toggle("clock_24_hour", false, () -> c.clock24Hour, v -> c.clock24Hour = v),
 				toggle("show_game_time", false, () -> c.showGameTime, v -> c.showGameTime = v),
-				toggle("mob_health_panel", false, () -> c.mobHealthPanel, v -> c.mobHealthPanel = v),
+				new Setting<>("mob_health", false, VanillaPlusConfig.MobHealthDisplay.values(), () -> c.mobHealth, v -> c.mobHealth = v),
 				toggle("pause_menu_deaths", false, () -> c.pauseMenuDeathCount, v -> c.pauseMenuDeathCount = v));
 	}
 
@@ -89,6 +89,9 @@ public class SettingsScreen extends Screen {
 			}
 			addRenderableWidget(button);
 		}
+		Button enchantments = Button.builder(Component.translatable("screen.zacs_vanillaplus.enchantments.button"),
+				b -> minecraft.setScreenAndShow(new EnchantmentSwitchesScreen(this))).bounds(left + 2 * (buttonWidth + gap), top + 7 * 22, buttonWidth, 20).build();
+		addRenderableWidget(enchantments);
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 26, 200, 20).build());
 	}
 

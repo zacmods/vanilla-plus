@@ -1,3 +1,0 @@
-net.minecraft.client.renderer.ItemInHandRenderer renderArmWithItem
-net.minecraft.client.renderer.special.ShieldSpecialRenderer submit
-net.minecraft.client.renderer.entity.EntityRenderer extractRenderState
