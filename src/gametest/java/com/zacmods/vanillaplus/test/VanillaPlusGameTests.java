@@ -394,4 +394,41 @@ public class VanillaPlusGameTests {
 		check(helper, net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(frostWalker, boots) == 2, "switching it back on should restore level II");
 		helper.succeed();
 	}
+
+	@GameTest(structure = ARENA)
+	public void switchedOffEnchantmentLeavesLootAndTrades(GameTestHelper helper) {
+		var registries = helper.getLevel().registryAccess();
+		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+		var mending = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.MENDING);
+		net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(book, e -> e.set(mending, 1));
+		java.util.List<String> off = com.zacmods.vanillaplus.VanillaPlusConfig.get().disabledEnchantments;
+		off.add("minecraft:mending");
+		ItemStack cleaned;
+		try {
+			cleaned = com.zacmods.vanillaplus.feature.EnchantmentSwitches.clean(book, registries, helper.getLevel().getRandom(), net.minecraft.tags.EnchantmentTags.TRADEABLE);
+		} finally {
+			off.remove("minecraft:mending");
+		}
+		var stored = cleaned.get(DataComponents.STORED_ENCHANTMENTS);
+		check(helper, stored != null && !stored.isEmpty() && !stored.keySet().contains(mending), "the Mending book should have been given another enchantment, got " + stored);
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA, maxTicks = 400)
+	public void leavesFallFastOnceTheLogIsGone(GameTestHelper helper) {
+		BlockPos log = new BlockPos(5, 1, 5);
+		helper.setBlock(log, Blocks.OAK_LOG);
+		BlockPos[] leaves = {log.above(), log.north(), log.south(), log.east(), log.west(), log.above().north(), log.above(2)};
+		for (BlockPos pos : leaves) {
+			helper.setBlock(pos, Blocks.OAK_LEAVES);
+		}
+		helper.runAfterDelay(10, () -> helper.setBlock(log, Blocks.AIR));
+		// Vanilla would take minutes; allow 10 seconds after the log goes.
+		helper.succeedWhen(() -> {
+			check(helper, helper.getTick() > 10, "log not removed yet");
+			for (BlockPos pos : leaves) {
+				helper.assertBlockNotPresent(Blocks.OAK_LEAVES, pos);
+			}
+		});
+	}
 }

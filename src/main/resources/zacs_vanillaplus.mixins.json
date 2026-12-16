@@ -4,11 +4,13 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"AbstractFurnaceBlockEntityMixin",
+		"AbstractVillagerMixin",
 		"AnvilMenuMixin",
 		"BucketItemMixin",
 		"CompoundContainerAccessor",
 		"EnchantmentHelperMixin",
 		"FurnaceFuelSlotMixin",
+		"LeavesBlockMixin",
 		"LivingEntityMixin",
 		"MobAccessor",
 		"PlayerMixin",

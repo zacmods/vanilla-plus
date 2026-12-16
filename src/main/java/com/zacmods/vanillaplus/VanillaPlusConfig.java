@@ -51,6 +51,10 @@ public final class VanillaPlusConfig {
 	/** Mushroom stew, rabbit stew, beetroot soup and suspicious stew stack (to 16). */
 	public boolean stackableSoups = true;
 
+	// --- World ---
+	/** Leaves cut off from their tree fall within a couple of seconds. */
+	public boolean fastLeafDecay = true;
+
 	// --- Smelting ---
 	/** Blast furnaces smelt sand into glass. Takes effect after /reload or reopening the world. */
 	public boolean blastFurnaceGlass = true;

@@ -46,6 +46,7 @@ public class SettingsScreen extends Screen {
 				toggle("blast_furnace_glass", true, () -> c.blastFurnaceGlass, v -> c.blastFurnaceGlass = v),
 				toggle("stackable_buckets", true, () -> c.stackableBuckets, v -> c.stackableBuckets = v),
 				toggle("stackable_soups", true, () -> c.stackableSoups, v -> c.stackableSoups = v),
+				toggle("fast_leaf_decay", true, () -> c.fastLeafDecay, v -> c.fastLeafDecay = v),
 				toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
 				toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
 				toggle("death_box", true, () -> c.deathBox, v -> c.deathBox = v),
@@ -69,18 +70,18 @@ public class SettingsScreen extends Screen {
 
 	@Override
 	protected void init() {
-		addRenderableWidget(new StringWidget(width / 2 - font.width(title) / 2, 10, font.width(title), 9, title, font));
+		addRenderableWidget(new StringWidget(width / 2 - font.width(title) / 2, 8, font.width(title), 9, title, font));
 		boolean remoteServer = minecraft.level != null && !minecraft.hasSingleplayerServer();
 		List<Setting<?>> list = settings();
 		int columns = 3;
 		int buttonWidth = 136;
 		int gap = 4;
 		int left = width / 2 - (columns * buttonWidth + (columns - 1) * gap) / 2;
-		int top = 26;
+		int top = 21;
 		for (int i = 0; i < list.size(); i++) {
 			Setting<?> setting = list.get(i);
 			int x = left + (i % columns) * (buttonWidth + gap);
-			int y = top + (i / columns) * 22;
+			int y = top + (i / columns) * 21;
 			CycleButton<?> button = makeButton(setting, x, y, buttonWidth);
 			if (setting.gameplay() && remoteServer) {
 				button.active = false;
@@ -91,9 +92,9 @@ public class SettingsScreen extends Screen {
 			addRenderableWidget(button);
 		}
 		Button enchantments = Button.builder(Component.translatable("screen.zacs_vanillaplus.enchantments.button"),
-				b -> minecraft.setScreenAndShow(new EnchantmentSwitchesScreen(this))).bounds(left + 2 * (buttonWidth + gap), top + 7 * 22, buttonWidth, 20).build();
+				b -> minecraft.setScreenAndShow(new EnchantmentSwitchesScreen(this))).bounds(width / 2 - 100 - 4 - 104, height - 23, 104, 20).build();
 		addRenderableWidget(enchantments);
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 26, 200, 20).build());
+		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 23, 200, 20).build());
 	}
 
 	private static <T> CycleButton<T> makeButton(Setting<T> setting, int x, int y, int width) {

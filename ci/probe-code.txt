@@ -1,2 +1,0 @@
-net.minecraft.world.level.block.LeavesBlock randomTick
-net.minecraft.world.level.block.LeavesBlock tick

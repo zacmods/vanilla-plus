@@ -2,6 +2,7 @@ package com.zacmods.vanillaplus;
 
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.DeathDrops;
+import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.FrogLegs;
 import com.zacmods.vanillaplus.feature.Stacking;
 import com.zacmods.vanillaplus.feature.XpRepair;
@@ -21,6 +22,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.tags.EnchantmentTags;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -69,6 +73,19 @@ public class VanillaPlus implements ModInitializer {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> MiningEnchantments.afterBreak(level, player, pos, state));
 
 		ServerLivingEntityEvents.AFTER_DEATH.register(DeathDrops::afterDeath);
+
+		// Enchantment switches: keep switched-off enchantments out of all loot, and out of the creative menu.
+		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
+			if (EnchantmentSwitches.anyOff()) {
+				drops.replaceAll(stack -> EnchantmentSwitches.clean(stack, context.getLevel().registryAccess(), context.getRandom(), EnchantmentTags.ON_RANDOM_LOOT));
+			}
+		});
+		CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((tab, output) -> {
+			if (EnchantmentSwitches.anyOff()) {
+				output.getDisplayStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);
+				output.getSearchTabStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);
+			}
+		});
 
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> Pets.onInteract(player, level, hand, entity));
 		ServerEntityEvents.ENTITY_LOAD.register(Pets::onLoad);
