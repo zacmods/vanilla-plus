@@ -371,7 +371,7 @@ public class VanillaPlusGameTests {
 		if (!(helper.getLevel().getBlockEntity(helper.absolutePos(pos)) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace)) {
 			throw helper.assertionException(Component.literal("no furnace"));
 		}
-		int fuel = net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.SLOT_FUEL;
+		int fuel = 1; // the fuel slot
 		check(helper, furnace.canPlaceItem(fuel, new ItemStack(Items.LAVA_BUCKET)), "an empty fuel slot should take a lava bucket");
 		furnace.setItem(fuel, new ItemStack(Items.LAVA_BUCKET));
 		check(helper, !furnace.canPlaceItem(fuel, new ItemStack(Items.LAVA_BUCKET)), "a second lava bucket should be refused");

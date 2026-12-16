@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +23,7 @@ abstract class BucketItemMixin {
 			stack.shrink(1);
 			ItemStack empty = new ItemStack(Items.BUCKET);
 			if (!player.getInventory().add(empty)) {
-				player.drop(empty, false);
+				player.level().addFreshEntity(new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), empty));
 			}
 			cir.setReturnValue(stack);
 		}

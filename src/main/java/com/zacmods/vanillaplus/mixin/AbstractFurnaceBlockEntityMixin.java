@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
 abstract class AbstractFurnaceBlockEntityMixin {
+	/** The fuel slot's number (vanilla's own constant isn't public). */
+	private static final int FUEL_SLOT = 1;
+
 	@Shadow
 	protected NonNullList<ItemStack> items;
 
@@ -22,7 +25,7 @@ abstract class AbstractFurnaceBlockEntityMixin {
 	 */
 	@Inject(method = "canPlaceItem", at = @At("HEAD"), cancellable = true)
 	private void zacs_vanillaplus$oneLavaBucket(int slot, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-		if (slot == AbstractFurnaceBlockEntity.SLOT_FUEL && stack.is(Items.LAVA_BUCKET) && !items.get(AbstractFurnaceBlockEntity.SLOT_FUEL).isEmpty()) {
+		if (slot == FUEL_SLOT && stack.is(Items.LAVA_BUCKET) && !items.get(FUEL_SLOT).isEmpty()) {
 			cir.setReturnValue(false);
 		}
 	}
