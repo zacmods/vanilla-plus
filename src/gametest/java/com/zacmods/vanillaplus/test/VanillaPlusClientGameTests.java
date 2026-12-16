@@ -49,6 +49,16 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_hud");
 
+			// See-through shield: block with a shield and look at the pig.
+			world.getServer().runCommand("item replace entity @a weapon.offhand with minecraft:shield");
+			context.waitTicks(5);
+			context.getInput().holdKey(context.computeOnClient(client -> client.options.keyUse));
+			context.waitTicks(15);
+			context.takeScreenshot("vanillaplus_shield_blocking");
+			context.getInput().releaseKey(context.computeOnClient(client -> client.options.keyUse));
+			world.getServer().runCommand("item replace entity @a weapon.offhand with minecraft:air");
+			context.waitTicks(5);
+
 			context.setScreen(() -> new PauseScreen(true));
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_pause_menu");

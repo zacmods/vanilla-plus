@@ -52,6 +52,7 @@ public class SettingsScreen extends Screen {
 				toggle("death_box_message", true, () -> c.deathBoxMessage, v -> c.deathBoxMessage = v),
 				new Setting<>("warden_drop", true, WardenDrop.values(), () -> c.wardenDrop, v -> c.wardenDrop = v),
 				new Setting<>("blood", true, BloodLevel.values(), () -> c.blood, v -> c.blood = v),
+				toggle("see_through_shield", false, () -> c.seeThroughShield, v -> c.seeThroughShield = v),
 				toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),
 				toggle("clock_24_hour", false, () -> c.clock24Hour, v -> c.clock24Hour = v),
 				toggle("show_game_time", false, () -> c.showGameTime, v -> c.showGameTime = v),

@@ -80,6 +80,8 @@ public final class VanillaPlusConfig {
 	public WardenDrop wardenDrop = WardenDrop.NETHER_STAR;
 
 	// --- Display (client) ---
+	/** Your own raised shield is half see-through in first person. */
+	public boolean seeThroughShield = true;
 	public boolean showClock = true;
 	public boolean clock24Hour = false;
 	public boolean showGameTime = true;

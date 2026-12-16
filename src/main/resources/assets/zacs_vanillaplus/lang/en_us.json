@@ -80,5 +80,7 @@
 	"setting.zacs_vanillaplus.mob_health.above": "Above Mob",
 	"setting.zacs_vanillaplus.mob_health.both": "Both",
 	"screen.zacs_vanillaplus.enchantments.button": "Enchantments...",
-	"screen.zacs_vanillaplus.enchantments.title": "Enchantments On/Off"
+	"screen.zacs_vanillaplus.enchantments.title": "Enchantments On/Off",
+	"setting.zacs_vanillaplus.see_through_shield": "Clear Shield",
+	"setting.zacs_vanillaplus.see_through_shield.tooltip": "Your own shield is half see-through while you block."
 }
