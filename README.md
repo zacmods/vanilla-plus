@@ -25,6 +25,8 @@ All five turn up in the enchanting table, in loot and from librarians.
 
 - **Repair with XP**: press R (changeable in Controls) to fix Mending items in your hands and armor
   with experience, at Mending's rate (1 point = 2 durability).
+- **Enchantment switches**: turn any enchantment, vanilla or modded, on or off
+  (Settings, then Enchantments...).
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
 - **Water and lava buckets, and soups, stack to 16** (needs a restart to switch).
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
@@ -36,8 +38,9 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Copper golems** treat item frames on chests as filters.
 - **The Warden drops a Nether Star**, or a Netherite Upgrade template, or nothing extra (your choice).
 - **Blood particles** when mobs die: Off, Low, Medium or High.
-- **On screen**: a real-world clock, the in-game day and time, and the health of the mob you're
-  looking at. Your death count is on the pause menu.
+- **See-through shield**: your own shield is half see-through while you block.
+- **On screen**: a real-world clock, the in-game day and time, and mob health (a side panel, a bar
+  above hurt mobs, or both). Your death count is on the pause menu.
 
 ## Building
 
