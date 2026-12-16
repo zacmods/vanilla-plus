@@ -26,7 +26,9 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Repair with XP**: press R (changeable in Controls) to fix Mending items in your hands and armor
   with experience, at Mending's rate (1 point = 2 durability).
 - **Enchantment switches**: turn any enchantment, vanilla or modded, on or off
-  (Settings, then Enchantments...).
+  (Settings, then Enchantments...). A switched-off one is out of the game: not in the enchanting
+  table, loot, trades or the creative menu.
+- **Fast leaf decay**: leaves cut off from their tree fall within a couple of seconds.
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
 - **Water and lava buckets, and soups, stack to 16** (needs a restart to switch).
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
