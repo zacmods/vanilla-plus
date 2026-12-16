@@ -11,6 +11,7 @@ The name is a placeholder; the mod ID is `zacs_vanillaplus`.
 | Enchantment | Goes on | What it does |
 |---|---|---|
 | Pegasus I–III | Boots | Sprint 15% faster per level. |
+| Frog Legs I–II | Leggings | Built-in Jump Boost, with the potion's softer landings. |
 | Lumen | Helmets | You glow like a torch (an invisible light block follows your head). |
 | Boom Shield I–IV | Chestplates | 20% less damage from the Warden's sonic boom per level. |
 | Vein Miner | Pickaxes | Mines the whole ore vein, up to 64 blocks. |
@@ -22,7 +23,10 @@ All five turn up in the enchanting table, in loot and from librarians.
 
 ## Everything else
 
+- **Repair with XP**: press R (changeable in Controls) to fix Mending items in your hands and armor
+  with experience, at Mending's rate (1 point = 2 durability).
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
+- **Water and lava buckets, and soups, stack to 16** (needs a restart to switch).
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
   name above it. It never despawns, nobody can break it, and only you can open it (click it).
   Died in lava or the void? The box goes to the nearest spot with ground under it. Chat tells you where.
@@ -30,8 +34,8 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Pets** (cats and dogs): right-click switches Follow/Sit, sneak + right-click puts them on Stay (they lie down).
   On Sit, a dog guards the area around its spot. Tamed cats always chase creepers off, unless on Stay.
 - **Copper golems** treat item frames on chests as filters.
-- **The Warden drops a Nether Star.**
-- **Blood particles** when mobs die.
+- **The Warden drops a Nether Star**, or a Netherite Upgrade template, or nothing extra (your choice).
+- **Blood particles** when mobs die: Off, Low, Medium or High.
 - **On screen**: a real-world clock, the in-game day and time, and the health of the mob you're
   looking at. Your death count is on the pause menu.
 
