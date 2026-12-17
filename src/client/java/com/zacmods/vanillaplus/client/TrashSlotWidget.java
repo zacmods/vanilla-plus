@@ -33,7 +33,7 @@ public final class TrashSlotWidget {
 			if (!(screen instanceof AbstractContainerScreen<?>) || screen instanceof CreativeModeInventoryScreen) {
 				return;
 			}
-			ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> draw(s, graphics, mouseX, mouseY));
+			ScreenEvents.afterExtract(screen).register((s, graphics) -> draw(s, graphics));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> {
 				if (active() && inside(s, event.x(), event.y())) {
 					ClientPlayNetworking.send(TrashSlot.Click.INSTANCE);
@@ -65,7 +65,7 @@ public final class TrashSlotWidget {
 		return mouseX >= x && mouseX < x + SIZE && mouseY >= y && mouseY < y + SIZE;
 	}
 
-	private static void draw(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	private static void draw(Screen screen, GuiGraphicsExtractor graphics) {
 		if (!active()) {
 			return;
 		}
@@ -87,9 +87,6 @@ public final class TrashSlotWidget {
 			graphics.fill(x + 5, y + 6, x + 13, y + 15, c);
 			graphics.fill(x + 7, y + 7, x + 8, y + 14, 0xFF8B8B8B);
 			graphics.fill(x + 10, y + 7, x + 11, y + 14, 0xFF8B8B8B);
-		}
-		if (inside(screen, mouseX, mouseY)) {
-			graphics.fill(x + 1, y + 1, x + SIZE - 1, y + SIZE - 1, 0x80FFFFFF);
 		}
 	}
 }
