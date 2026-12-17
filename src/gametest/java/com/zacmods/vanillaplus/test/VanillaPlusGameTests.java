@@ -438,6 +438,8 @@ public class VanillaPlusGameTests {
 		border.setSize(10.0); // a 10-block border around 0, 0
 		check(helper, border.isWithinBounds(new BlockPos(1000, 64, 1000)), "with No World Border on, far outside should still count as inside");
 		check(helper, border.getDistanceToBorder(1000.0, 1000.0) > 1.0E6, "the border should seem far away");
+		check(helper, border.isWithinBounds(1000.0, 1000.0) && border.isWithinBounds(new net.minecraft.world.phys.AABB(990, 0, 990, 1010, 10, 1010)), "every kind of inside check should say inside");
+		check(helper, border.clampToBounds(1000.0, 64.0, 1000.0).getX() == 1000, "positions shouldn't be pulled back to the border");
 		helper.succeed();
 	}
 }
