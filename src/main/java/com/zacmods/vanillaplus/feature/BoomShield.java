@@ -1,7 +1,6 @@
 package com.zacmods.vanillaplus.feature;
 
 import com.zacmods.vanillaplus.ModEnchantments;
-import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -18,7 +17,7 @@ public final class BoomShield {
 	}
 
 	public static float adjust(LivingEntity entity, DamageSource source, float amount) {
-		if (!VanillaPlusConfig.get().boomShield || !source.is(DamageTypes.SONIC_BOOM)) {
+		if (!source.is(DamageTypes.SONIC_BOOM)) {
 			return amount;
 		}
 		int level = Math.min(4, ModEnchantments.level(entity, EquipmentSlot.CHEST, ModEnchantments.BOOM_SHIELD));

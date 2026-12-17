@@ -2,7 +2,6 @@ package com.zacmods.vanillaplus.feature;
 
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
-import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
@@ -27,7 +26,7 @@ public final class FrogLegs {
 	}
 
 	public static void tick(ServerPlayer player) {
-		int level = VanillaPlusConfig.get().frogLegs ? Math.min(2, ModEnchantments.level(player, EquipmentSlot.LEGS, ModEnchantments.FROG_LEGS)) : 0;
+		int level = Math.min(2, ModEnchantments.level(player, EquipmentSlot.LEGS, ModEnchantments.FROG_LEGS));
 		set(player, Attributes.JUMP_STRENGTH, JUMP_ID, JUMP_PER_LEVEL * level);
 		set(player, Attributes.SAFE_FALL_DISTANCE, FALL_ID, SAFE_FALL_PER_LEVEL * level);
 	}

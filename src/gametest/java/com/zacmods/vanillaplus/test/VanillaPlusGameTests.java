@@ -431,4 +431,13 @@ public class VanillaPlusGameTests {
 			}
 		});
 	}
+
+	@GameTest(structure = ARENA)
+	public void worldBorderDoesNothing(GameTestHelper helper) {
+		var border = new net.minecraft.world.level.border.WorldBorder();
+		border.setSize(10.0); // a 10-block border around 0, 0
+		check(helper, border.isWithinBounds(new BlockPos(1000, 64, 1000)), "with No World Border on, far outside should still count as inside");
+		check(helper, border.getDistanceToBorder(1000.0, 1000.0) > 1.0E6, "the border should seem far away");
+		helper.succeed();
+	}
 }

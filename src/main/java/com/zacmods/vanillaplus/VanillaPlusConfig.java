@@ -25,15 +25,9 @@ public final class VanillaPlusConfig {
 	private static VanillaPlusConfig instance = new VanillaPlusConfig();
 
 	// --- Enchantments ---
-	public boolean pegasus = true;
-	public boolean frogLegs = true;
+	// This mod's enchantments are switched on and off with the others, in disabledEnchantments.
 	/** Press the "Repair with XP" key (R by default) to fix Mending items with your experience. */
 	public boolean xpRepair = true;
-	public boolean helmetLight = true;
-	public boolean boomShield = true;
-	public boolean veinMiner = true;
-	public boolean lumberjack = true;
-	public boolean areaMiner = true;
 	/** Most blocks Vein Miner breaks in one go, counting the one you mined. */
 	public int veinMinerMaxBlocks = 64;
 	/** Most logs Lumberjack breaks in one go, counting the one you chopped. */
@@ -52,6 +46,8 @@ public final class VanillaPlusConfig {
 	public boolean stackableSoups = true;
 
 	// --- World ---
+	/** The world border does nothing: no wall, no damage, nothing stops you. */
+	public boolean noWorldBorder = true;
 	/** Leaves cut off from their tree fall within a couple of seconds. */
 	public boolean fastLeafDecay = true;
 
@@ -87,6 +83,8 @@ public final class VanillaPlusConfig {
 	/** Your own raised shield is half see-through in first person. */
 	public boolean seeThroughShield = true;
 	public boolean showClock = true;
+	/** Your coordinates, and the matching ones in the Overworld or the Nether. */
+	public boolean showCoordinates = true;
 	public boolean clock24Hour = false;
 	public boolean showGameTime = true;
 	/** Where to show mob health: a panel on the side, a bar above the mob, both, or neither. */

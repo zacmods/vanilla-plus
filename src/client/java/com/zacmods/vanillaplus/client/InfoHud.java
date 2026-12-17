@@ -11,10 +11,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.decoration.ArmorStand;
 
 /**
- * On-screen info, top left: the real-world clock and the in-game time of day. Middle left: the health of
+ * On-screen info, top left: the real-world clock, the in-game time of day and your coordinates. Middle left: the health of
  * the mob you're looking at.
  */
 final class InfoHud {
@@ -47,6 +48,21 @@ final class InfoHud {
 			int hour = (timeOfDay / 1000 + 6) % 24; // tick 0 is 6:00 in the morning
 			int minute = (timeOfDay % 1000) * 60 / 1000;
 			lines.add(Component.translatable("hud.zacs_vanillaplus.game_time", day, formatTime(hour, minute, config.clock24Hour)).getString());
+		}
+		if (config.showCoordinates) {
+			// Your spot, and the matching spot in the other dimension (the Nether is 8 times smaller).
+			int x = mc.player.getBlockX();
+			int yPos = mc.player.getBlockY();
+			int z = mc.player.getBlockZ();
+			if (mc.level.dimension() == Level.OVERWORLD) {
+				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.overworld", x, yPos, z).getString());
+				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.nether", Math.floorDiv(x, 8), yPos, Math.floorDiv(z, 8)).getString());
+			} else if (mc.level.dimension() == Level.NETHER) {
+				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.nether", x, yPos, z).getString());
+				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.overworld", x * 8, yPos, z * 8).getString());
+			} else {
+				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.here", x, yPos, z).getString());
+			}
 		}
 		int y = 4;
 		for (String line : lines) {

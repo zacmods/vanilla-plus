@@ -2,7 +2,6 @@ package com.zacmods.vanillaplus.feature;
 
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
-import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +28,7 @@ public final class Pegasus {
 			return;
 		}
 		double wanted = 0.0;
-		if (VanillaPlusConfig.get().pegasus && player.isSprinting() && !player.isPassenger() && !player.isSwimming()
+		if (player.isSprinting() && !player.isPassenger() && !player.isSwimming()
 				&& !player.isFallFlying() && !player.getAbilities().flying) {
 			wanted = BONUS_PER_LEVEL * ModEnchantments.level(player, EquipmentSlot.FEET, ModEnchantments.PEGASUS);
 		}

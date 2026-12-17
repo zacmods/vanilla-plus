@@ -31,7 +31,8 @@ public class EnchantmentSwitchesScreen extends Screen {
 		this.parent = parent;
 	}
 
-	private record Entry(String id, Component name) {
+	/** ours: added by this mod (listed first, in gold). */
+	private record Entry(String id, Component name, boolean ours) {
 	}
 
 	private List<Entry> entries() {
@@ -39,15 +40,20 @@ public class EnchantmentSwitchesScreen extends Screen {
 		if (minecraft.level == null) {
 			return list;
 		}
-		minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(holder -> list.add(
-				new Entry(holder.key().identifier().toString(), holder.value().description())));
-		list.sort(Comparator.comparing(e -> e.name().getString()));
+		minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(holder -> {
+			boolean ours = holder.key().identifier().getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID);
+			Component name = ours ? holder.value().description().copy().withStyle(net.minecraft.ChatFormatting.GOLD) : holder.value().description();
+			list.add(new Entry(holder.key().identifier().toString(), name, ours));
+		});
+		list.sort(Comparator.comparing((Entry e) -> !e.ours()).thenComparing(e -> e.name().getString()));
 		return list;
 	}
 
 	@Override
 	protected void init() {
-		addRenderableWidget(new StringWidget(width / 2 - font.width(title) / 2, 10, font.width(title), 9, title, font));
+		addRenderableWidget(new StringWidget(width / 2 - font.width(title) / 2, 4, font.width(title), 9, title, font));
+		Component legend = Component.translatable("screen.zacs_vanillaplus.enchantments.legend").withStyle(net.minecraft.ChatFormatting.GOLD);
+		addRenderableWidget(new StringWidget(width / 2 - font.width(legend) / 2, 14, font.width(legend), 9, legend, font));
 		boolean remoteServer = minecraft.level != null && !minecraft.hasSingleplayerServer();
 		List<Entry> all = entries();
 		int pages = Math.max(1, (all.size() + PER_PAGE - 1) / PER_PAGE);

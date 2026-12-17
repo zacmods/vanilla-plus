@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.zacmods.vanillaplus.ModEnchantments;
-import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -36,7 +35,7 @@ public final class HelmetLight {
 	}
 
 	public static void tick(ServerPlayer player) {
-		boolean wants = VanillaPlusConfig.get().helmetLight && player.isAlive() && !player.isSpectator()
+		boolean wants = player.isAlive() && !player.isSpectator()
 				&& ModEnchantments.level(player, EquipmentSlot.HEAD, ModEnchantments.LUMEN) > 0;
 		Placed old = PLACED.get(player.getUUID());
 		if (!wants) {

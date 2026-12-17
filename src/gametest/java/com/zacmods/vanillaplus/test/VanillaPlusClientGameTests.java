@@ -67,6 +67,12 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.waitForScreen(SettingsScreen.class);
 			context.waitTicks(2);
 			context.takeScreenshot("vanillaplus_settings");
+			context.clickScreenButton("screen.zacs_vanillaplus.category.display");
+			context.waitForScreen(com.zacmods.vanillaplus.client.SettingsCategoryScreen.class);
+			context.waitTicks(2);
+			context.takeScreenshot("vanillaplus_settings_display");
+			context.setScreen(() -> new com.zacmods.vanillaplus.client.SettingsScreen(new PauseScreen(true)));
+			context.waitTicks(2);
 			context.clickScreenButton("screen.zacs_vanillaplus.enchantments.button");
 			context.waitForScreen(com.zacmods.vanillaplus.client.EnchantmentSwitchesScreen.class);
 			context.waitTicks(2);

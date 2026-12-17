@@ -78,12 +78,12 @@ public final class MiningEnchantments {
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		List<BlockPos> extra = List.of();
-		if (config.veinMiner && state.is(ConventionalBlockTags.ORES) && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
+		if (state.is(ConventionalBlockTags.ORES) && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
 			extra = vein(level, pos, state.getBlock(), config.veinMinerMaxBlocks - 1);
-		} else if (config.lumberjack && state.is(BlockTags.LOGS) && ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK) > 0) {
+		} else if (state.is(BlockTags.LOGS) && ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK) > 0) {
 			extra = vein(level, pos, state.getBlock(), config.lumberjackMaxBlocks - 1);
 		}
-		if (extra.isEmpty() && config.areaMiner && face != null) {
+		if (extra.isEmpty() && face != null) {
 			int areaLevel = ModEnchantments.level(level, tool, ModEnchantments.AREA_MINER);
 			if (areaLevel > 0) {
 				extra = area(level, pos, state, face, player.getDirection(), Math.min(areaLevel, 3), tool);
