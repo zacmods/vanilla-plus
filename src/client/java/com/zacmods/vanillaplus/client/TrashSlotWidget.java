@@ -77,6 +77,7 @@ public final class TrashSlotWidget {
 		graphics.fill(x + 1, y + 1, x + SIZE, y + SIZE, 0xFFFFFFFF);
 		graphics.fill(x + 1, y + 1, x + SIZE - 1, y + SIZE - 1, 0xFF8B8B8B);
 		if (!shown.isEmpty()) {
+			graphics.nextStratum(); // the item goes on a layer above the slot background, or the background is lost
 			graphics.item(shown, x + 1, y + 1);
 			graphics.itemDecorations(Minecraft.getInstance().font, shown, x + 1, y + 1);
 		} else {
