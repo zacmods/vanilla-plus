@@ -71,6 +71,7 @@ public final class TrashSlotWidget {
 		}
 		int x = x(screen);
 		int y = y(screen);
+		graphics.nextStratum(); // above the screen's own items
 		// A slot like vanilla's: dark top-left edge, light bottom-right edge, grey inside.
 		graphics.fill(x, y, x + SIZE, y + SIZE, 0xFFC6C6C6);
 		graphics.fill(x, y, x + SIZE - 1, y + SIZE - 1, 0xFF373737);
