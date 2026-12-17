@@ -13,6 +13,7 @@ The name is a placeholder; the mod ID is `zacs_vanillaplus`.
 |---|---|---|
 | Pegasus I–III | Boots | Sprint 15% faster per level. |
 | Frog Legs I–II | Leggings | Built-in Jump Boost, with the potion's softer landings. |
+| Night Vision | Helmets | See in the dark while wearing it. |
 | Lumen | Helmets | You glow like a torch (an invisible light block follows your head). |
 | Boom Shield I–IV | Chestplates | 20% less damage from the Warden's sonic boom per level. |
 | Vein Miner | Pickaxes | Mines the whole ore vein, up to 64 blocks. |
@@ -32,7 +33,10 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Fast leaf decay**: leaves cut off from their tree fall within a couple of seconds.
 - **No world border**: the border does nothing (no wall, no damage, nothing pulls you back).
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
-- **Water and lava buckets, and soups, stack to 16** (needs a restart to switch).
+- **Water and lava buckets, soups, saddles and music discs stack to 16** (needs a restart to switch).
+- **Trash slot** beside inventory screens. Click it holding an item to delete it; click it with an
+  empty hand to get the last deleted item back.
+- **Double doors** open and close together (sneak to move one).
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
   name above it. It never despawns, nobody can break it, and only you can open it (click it).
   Died in lava or the void? The box goes to the nearest spot with ground under it. Chat tells you where.
