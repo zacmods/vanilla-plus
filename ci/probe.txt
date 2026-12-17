@@ -1,0 +1,5 @@
+net.minecraft.world.level.block.DoorBlock
+net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+net.minecraft.world.effect.MobEffectInstance
+net.minecraft.world.inventory.AbstractContainerMenu
+net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
