@@ -1,7 +1,8 @@
 # Zac's Vanilla+ (Fabric, Minecraft 26.4)
 
 Lots of small quality-of-life tweaks. Nearly everything is a toggle: press **Esc** and click
-**Zac's Vanilla+** (bottom left of the pause menu). Numbers such as the pet guard radius live in
+**Zac's Vanilla+** (bottom left of the pause menu). Settings are grouped into Enchantments,
+Items & Crafting, Mobs & Pets, Death, World and Display. Numbers such as the pet guard radius live in
 `config/zacs_vanillaplus.json`.
 
 The name is a placeholder; the mod ID is `zacs_vanillaplus`.
@@ -29,6 +30,7 @@ All five turn up in the enchanting table, in loot and from librarians.
   (Settings, then Enchantments...). A switched-off one is out of the game: not in the enchanting
   table, loot, trades or the creative menu.
 - **Fast leaf decay**: leaves cut off from their tree fall within a couple of seconds.
+- **No world border**: the border does nothing (no wall, no damage, nothing pulls you back).
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
 - **Water and lava buckets, and soups, stack to 16** (needs a restart to switch).
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
@@ -41,7 +43,8 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **The Warden drops a Nether Star**, or a Netherite Upgrade template, or nothing extra (your choice).
 - **Blood particles** when mobs die: Off, Low, Medium or High.
 - **See-through shield**: your own shield is half see-through while you block.
-- **On screen**: a real-world clock, the in-game day and time, and mob health (a side panel, a bar
+- **On screen**: a real-world clock, the in-game day and time, your Overworld and Nether
+  coordinates, and mob health (a side panel, a bar
   above hurt mobs, or both). Your death count is on the pause menu.
 
 ## Building
