@@ -16,7 +16,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The trash slot: a slot just under the bottom-right corner of inventory screens (not creative, which has
+ * The trash slot: a slot just right of inventory screens, level with the hotbar row (not creative, which has
  * its own). It shows a little bin, or the last item you deleted (which you can take back).
  */
 public final class TrashSlotWidget {
@@ -51,12 +51,12 @@ public final class TrashSlotWidget {
 
 	private static int x(Screen screen) {
 		AbstractContainerScreenAccessor gui = (AbstractContainerScreenAccessor) screen;
-		return gui.zacs_vanillaplus$left() + gui.zacs_vanillaplus$width() - SIZE;
+		return gui.zacs_vanillaplus$left() + gui.zacs_vanillaplus$width() + 2;
 	}
 
 	private static int y(Screen screen) {
 		AbstractContainerScreenAccessor gui = (AbstractContainerScreenAccessor) screen;
-		return gui.zacs_vanillaplus$top() + gui.zacs_vanillaplus$height() + 2;
+		return gui.zacs_vanillaplus$top() + gui.zacs_vanillaplus$height() - 25; // level with the inventory's hotbar row
 	}
 
 	private static boolean inside(Screen screen, double mouseX, double mouseY) {
