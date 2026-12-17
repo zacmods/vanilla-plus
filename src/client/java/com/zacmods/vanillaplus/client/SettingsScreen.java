@@ -43,7 +43,10 @@ public class SettingsScreen extends Screen {
 						toggle("no_too_expensive", true, () -> c.noTooExpensive, v -> c.noTooExpensive = v),
 						toggle("blast_furnace_glass", true, () -> c.blastFurnaceGlass, v -> c.blastFurnaceGlass = v),
 						toggle("stackable_buckets", true, () -> c.stackableBuckets, v -> c.stackableBuckets = v),
-						toggle("stackable_soups", true, () -> c.stackableSoups, v -> c.stackableSoups = v))),
+						toggle("stackable_soups", true, () -> c.stackableSoups, v -> c.stackableSoups = v),
+						toggle("stackable_saddles", true, () -> c.stackableSaddles, v -> c.stackableSaddles = v),
+						toggle("stackable_discs", true, () -> c.stackableDiscs, v -> c.stackableDiscs = v),
+						toggle("trash_slot", true, () -> c.trashSlot, v -> c.trashSlot = v))),
 				new Category("mobs", List.of(
 						toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
 						toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
@@ -55,7 +58,8 @@ public class SettingsScreen extends Screen {
 						toggle("pause_menu_deaths", false, () -> c.pauseMenuDeathCount, v -> c.pauseMenuDeathCount = v))),
 				new Category("world", List.of(
 						toggle("fast_leaf_decay", true, () -> c.fastLeafDecay, v -> c.fastLeafDecay = v),
-						toggle("no_world_border", true, () -> c.noWorldBorder, v -> c.noWorldBorder = v))),
+						toggle("no_world_border", true, () -> c.noWorldBorder, v -> c.noWorldBorder = v),
+						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v))),
 				new Category("display", List.of(
 						toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),
 						toggle("clock_24_hour", false, () -> c.clock24Hour, v -> c.clock24Hour = v),

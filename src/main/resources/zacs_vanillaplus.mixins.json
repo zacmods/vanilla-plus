@@ -8,6 +8,7 @@
 		"AnvilMenuMixin",
 		"BucketItemMixin",
 		"CompoundContainerAccessor",
+		"DoorBlockMixin",
 		"EnchantmentHelperMixin",
 		"FurnaceFuelSlotMixin",
 		"LeavesBlockMixin",

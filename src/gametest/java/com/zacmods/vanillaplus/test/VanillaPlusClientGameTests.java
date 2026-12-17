@@ -60,6 +60,21 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			world.getServer().runCommand("item replace entity @a weapon.offhand with minecraft:air");
 			context.waitTicks(5);
 
+			// Trash slot: open the inventory, delete a held item, screenshot the slot showing it.
+			world.getServer().runCommand("give @a minecraft:oak_log 20");
+			context.waitTicks(5);
+			context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(context.computeOnClient(client -> client.player)));
+			context.waitTicks(5);
+			context.takeScreenshot("vanillaplus_inventory_trash_empty");
+			world.getServer().runOnServer(_ -> {
+				var p = world.getConnection().getServerPlayer();
+				p.containerMenu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 20));
+				com.zacmods.vanillaplus.feature.TrashSlot.onClick(p);
+			});
+			context.waitTicks(5);
+			context.takeScreenshot("vanillaplus_inventory_trash_full");
+			context.setScreen(() -> null);
+
 			context.setScreen(() -> new PauseScreen(true));
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_pause_menu");

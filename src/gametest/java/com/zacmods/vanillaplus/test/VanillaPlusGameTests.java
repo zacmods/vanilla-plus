@@ -442,4 +442,57 @@ public class VanillaPlusGameTests {
 		check(helper, border.clampToBounds(1000.0, 64.0, 1000.0).getX() == 1000, "positions shouldn't be pulled back to the border");
 		helper.succeed();
 	}
+
+	@GameTest(structure = ARENA)
+	public void doubleDoorsOpenTogether(GameTestHelper helper) {
+		var lower = net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER;
+		var upper = net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER;
+		var left = net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT;
+		var right = net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT;
+		var door = Blocks.OAK_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.NORTH);
+		BlockPos a = new BlockPos(4, 1, 4);
+		BlockPos b = a.east();
+		helper.setBlock(a, door.setValue(net.minecraft.world.level.block.DoorBlock.HINGE, left).setValue(net.minecraft.world.level.block.DoorBlock.HALF, lower));
+		helper.setBlock(a.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HINGE, left).setValue(net.minecraft.world.level.block.DoorBlock.HALF, upper));
+		helper.setBlock(b, door.setValue(net.minecraft.world.level.block.DoorBlock.HINGE, right).setValue(net.minecraft.world.level.block.DoorBlock.HALF, lower));
+		helper.setBlock(b.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HINGE, right).setValue(net.minecraft.world.level.block.DoorBlock.HALF, upper));
+		ServerPlayer player = player(helper, "DoorTest");
+		BlockPos abs = helper.absolutePos(a);
+		helper.getLevel().getBlockState(abs).useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false));
+		check(helper, helper.getBlockState(a).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the clicked door should open");
+		check(helper, helper.getBlockState(b).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "its partner should open too");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void saddlesAndDiscsStack(GameTestHelper helper) {
+		for (Item item : new Item[] {Items.SADDLE, Items.MUSIC_DISC_CAT, Items.MUSIC_DISC_PIGSTEP}) {
+			check(helper, new ItemStack(item).getMaxStackSize() == 16, item + " should stack to 16");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void nightVisionHelmetGivesNightVision(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "NightTest");
+		player.setItemSlot(EquipmentSlot.HEAD, enchanted(helper, Items.IRON_HELMET, ModEnchantments.NIGHT_VISION, 1));
+		com.zacmods.vanillaplus.feature.NightVision.tick(player);
+		check(helper, player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "wearing the helmet should give Night Vision");
+		player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+		com.zacmods.vanillaplus.feature.NightVision.tick(player);
+		check(helper, !player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "taking it off should take Night Vision away");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void trashSlotDeletesAndGivesBack(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "TrashTest");
+		player.containerMenu.setCarried(new ItemStack(Items.DIRT, 32));
+		com.zacmods.vanillaplus.feature.TrashSlot.onClick(player);
+		check(helper, player.containerMenu.getCarried().isEmpty(), "the held item should be gone");
+		com.zacmods.vanillaplus.feature.TrashSlot.onClick(player);
+		ItemStack back = player.containerMenu.getCarried();
+		check(helper, back.is(Items.DIRT) && back.getCount() == 32, "clicking again with an empty hand should give it back, got " + back);
+		helper.succeed();
+	}
 }

@@ -39,6 +39,7 @@ public class VanillaPlusClient implements ClientModInitializer {
 			}
 		});
 		HudElementRegistry.addLast(VanillaPlus.id("info"), InfoHud::extract);
+		TrashSlotWidget.register();
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (screen instanceof PauseScreen) {
 				addToPauseMenu(client, screen);

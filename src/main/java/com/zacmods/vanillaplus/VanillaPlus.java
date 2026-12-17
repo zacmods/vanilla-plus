@@ -4,6 +4,8 @@ import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.DeathDrops;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.FrogLegs;
+import com.zacmods.vanillaplus.feature.NightVision;
+import com.zacmods.vanillaplus.feature.TrashSlot;
 import com.zacmods.vanillaplus.feature.Stacking;
 import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.feature.HelmetLight;
@@ -49,6 +51,9 @@ public class VanillaPlus implements ModInitializer {
 		Stacking.register();
 		PayloadTypeRegistry.serverboundPlay().register(XpRepair.Request.TYPE, XpRepair.Request.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(XpRepair.Request.TYPE, (payload, context) -> XpRepair.onRequest(context.player()));
+		PayloadTypeRegistry.serverboundPlay().register(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(TrashSlot.Click.TYPE, (payload, context) -> TrashSlot.onClick(context.player()));
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			boolean lightTick = server.getTickCount() % 4 == 0;
@@ -58,11 +63,16 @@ public class VanillaPlus implements ModInitializer {
 				if (lightTick) {
 					HelmetLight.tick(player);
 				}
+				if (server.getTickCount() % 20 == 0) {
+					NightVision.tick(player);
+				}
 			}
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			HelmetLight.remove(server, handler.getPlayer().getUUID());
 			XpRepair.forget(handler.getPlayer().getUUID());
+			NightVision.forget(handler.getPlayer().getUUID());
+			TrashSlot.forget(handler.getPlayer().getUUID());
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(HelmetLight::removeAll);
 

@@ -44,10 +44,20 @@ public final class VanillaPlusConfig {
 	public boolean stackableBuckets = true;
 	/** Mushroom stew, rabbit stew, beetroot soup and suspicious stew stack (to 16). */
 	public boolean stackableSoups = true;
+	/** Saddles stack (to 16). */
+	public boolean stackableSaddles = true;
+	/** Music discs stack (to 16). */
+	public boolean stackableDiscs = true;
+
+	// --- Inventory ---
+	/** A trash slot under inventory screens. */
+	public boolean trashSlot = true;
 
 	// --- World ---
 	/** The world border does nothing: no wall, no damage, nothing stops you. */
 	public boolean noWorldBorder = true;
+	/** Double doors open and close together (sneak to move one). */
+	public boolean doubleDoors = true;
 	/** Leaves cut off from their tree fall within a couple of seconds. */
 	public boolean fastLeafDecay = true;
 
