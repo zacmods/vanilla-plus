@@ -56,12 +56,16 @@ public final class VanillaPlusConfig {
 	// --- World ---
 	/** Double doors open and close together (sneak to move one). */
 	public boolean doubleDoors = true;
+	/** Landing on farmland never tramples it. */
+	public boolean noCropTrampling = true;
 	/** Leaves cut off from their tree fall within a couple of seconds. */
 	public boolean fastLeafDecay = true;
 
 	// --- Smelting ---
 	/** Blast furnaces smelt sand into glass. Takes effect after /reload or reopening the world. */
 	public boolean blastFurnaceGlass = true;
+	/** Recipes that turn blocks back into their pieces (quartz block into 4 quartz...). Takes effect after /reload. */
+	public boolean uncrafting = true;
 
 	// --- Visuals ---
 	/** How much blood when a mob dies. */
@@ -75,6 +79,8 @@ public final class VanillaPlusConfig {
 	public boolean petCommands = true;
 	/** Wandering traders spawn (as in vanilla). Off: no new ones. */
 	public boolean wanderingTrader = true;
+	/** Chance (in percent) that a newly spawned sheep is a rainbow "jeb_" sheep. 0 turns it off. */
+	public int rainbowSheepPercent = 1;
 	/** How far (in blocks) a sitting pet guards around its spot, and how close a creeper has to be for a cat to chase it. */
 	public int petGuardRadius = 12;
 
@@ -177,5 +183,6 @@ public final class VanillaPlusConfig {
 		anvilMaxCost = Math.clamp(anvilMaxCost, 1, 39);
 		petGuardRadius = Math.clamp(petGuardRadius, 4, 32);
 		deathBoxXpPercent = Math.clamp(deathBoxXpPercent, 0, 100);
+		rainbowSheepPercent = Math.clamp(rainbowSheepPercent, 0, 100);
 	}
 }

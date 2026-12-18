@@ -485,4 +485,38 @@ public class VanillaPlusGameTests {
 		check(helper, back.is(Items.DIRT) && back.getCount() == 32, "clicking again with an empty hand should give it back, got " + back);
 		helper.succeed();
 	}
+
+	@GameTest(structure = ARENA)
+	public void uncraftingRecipesLoad(GameTestHelper helper) {
+		for (String name : new String[] {"quartz_block", "amethyst_block", "glowstone", "wool", "prismarine_bricks"}) {
+			ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = ResourceKey.create(Registries.RECIPE, VanillaPlus.id("uncraft/" + name));
+			check(helper, helper.getLevel().getServer().getRecipeManager().byKey(key).isPresent(), "uncrafting recipe " + name + " didn't load");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void farmlandIsNotTrampled(GameTestHelper helper) {
+		BlockPos farm = new BlockPos(3, 0, 3);
+		helper.setBlock(farm, Blocks.FARMLAND);
+		var zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, farm.above());
+		BlockPos abs = helper.absolutePos(farm);
+		Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getLevel().getBlockState(abs), abs, zombie, 3.0);
+		helper.assertBlockPresent(Blocks.FARMLAND, farm);
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void someSheepSpawnRainbow(GameTestHelper helper) {
+		int rainbow = 0;
+		for (int i = 0; i < 400; i++) {
+			var sheep = helper.spawn(EntityTypes.SHEEP, new BlockPos(1 + i % 10, 1, 1 + i / 40), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
+			if (sheep.hasCustomName() && "jeb_".equals(sheep.getCustomName().getString())) {
+				rainbow++;
+			}
+		}
+		check(helper, rainbow > 0 && rainbow < 25, "about 1 in 100 sheep should be rainbow; got " + rainbow + " of 400");
+		helper.killAllEntities();
+		helper.succeed();
+	}
 }

@@ -47,6 +47,7 @@ public class VanillaPlus implements ModInitializer {
 		VanillaPlusConfig.load();
 		DeathBoxes.register();
 		BlastFurnaceGlassCondition.register();
+		UncraftingCondition.register();
 		Pets.register();
 		Stacking.register();
 		PayloadTypeRegistry.serverboundPlay().register(XpRepair.Request.TYPE, XpRepair.Request.CODEC);

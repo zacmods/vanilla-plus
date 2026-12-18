@@ -42,6 +42,7 @@ public class SettingsScreen extends Screen {
 						toggle("xp_repair", true, () -> c.xpRepair, v -> c.xpRepair = v),
 						toggle("no_too_expensive", true, () -> c.noTooExpensive, v -> c.noTooExpensive = v),
 						toggle("blast_furnace_glass", true, () -> c.blastFurnaceGlass, v -> c.blastFurnaceGlass = v),
+						toggle("uncrafting", true, () -> c.uncrafting, v -> c.uncrafting = v),
 						toggle("stackable_buckets", true, () -> c.stackableBuckets, v -> c.stackableBuckets = v),
 						toggle("stackable_soups", true, () -> c.stackableSoups, v -> c.stackableSoups = v),
 						toggle("stackable_saddles", true, () -> c.stackableSaddles, v -> c.stackableSaddles = v),
@@ -51,6 +52,7 @@ public class SettingsScreen extends Screen {
 						toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
 						toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
 						toggle("wandering_trader", true, () -> c.wanderingTrader, v -> c.wanderingTrader = v),
+						toggle("rainbow_sheep", true, () -> c.rainbowSheepPercent > 0, v -> c.rainbowSheepPercent = v ? Math.max(1, c.rainbowSheepPercent) : 0),
 						new Setting<>("warden_drop", true, WardenDrop.values(), () -> c.wardenDrop, v -> c.wardenDrop = v),
 						new Setting<>("blood", true, BloodLevel.values(), () -> c.blood, v -> c.blood = v))),
 				new Category("death", List.of(
@@ -59,7 +61,8 @@ public class SettingsScreen extends Screen {
 						toggle("pause_menu_deaths", false, () -> c.pauseMenuDeathCount, v -> c.pauseMenuDeathCount = v))),
 				new Category("world", List.of(
 						toggle("fast_leaf_decay", true, () -> c.fastLeafDecay, v -> c.fastLeafDecay = v),
-						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v))),
+						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v),
+						toggle("no_crop_trampling", true, () -> c.noCropTrampling, v -> c.noCropTrampling = v))),
 				new Category("display", List.of(
 						toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),
 						toggle("clock_24_hour", false, () -> c.clock24Hour, v -> c.clock24Hour = v),

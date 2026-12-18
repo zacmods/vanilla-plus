@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:sandstone"
+	],
+	"result": {
+		"id": "minecraft:sand",
+		"count": 4
+	},
+	"fabric:load_conditions": [
+		{
+			"condition": "zacs_vanillaplus:uncrafting"
+		}
+	]
+}

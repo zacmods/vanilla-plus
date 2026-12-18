@@ -10,11 +10,13 @@
 		"CompoundContainerAccessor",
 		"DoorBlockMixin",
 		"EnchantmentHelperMixin",
+		"FarmlandBlockMixin",
 		"FurnaceFuelSlotMixin",
 		"LeavesBlockMixin",
 		"LivingEntityMixin",
 		"MobAccessor",
 		"PlayerMixin",
+		"SheepMixin",
 		"TransportItemsBetweenContainersMixin",
 		"WanderingTraderSpawnerMixin"
 	],

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:nether_wart_block"
+	],
+	"result": {
+		"id": "minecraft:nether_wart",
+		"count": 9
+	},
+	"fabric:load_conditions": [
+		{
+			"condition": "zacs_vanillaplus:uncrafting"
+		}
+	]
+}

@@ -30,6 +30,10 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Enchantment switches**: turn any enchantment, vanilla or modded, on or off
   (Settings, then Enchantments...). A switched-off one is out of the game: not in the enchanting
   table, loot, trades or the creative menu.
+- **No crop trampling**: jumping on farmland never turns it to dirt.
+- **Uncrafting**: craft blocks back into their pieces (quartz block into 4 quartz, amethyst block into
+  4 shards, wool into 4 string, and more).
+- **Rainbow sheep**: about 1 in 100 sheep spawns as a rainbow "jeb_" sheep.
 - **Fast leaf decay**: leaves cut off from their tree fall within a couple of seconds.
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
 - **Water and lava buckets, soups, saddles and music discs stack to 16** (needs a restart to switch).

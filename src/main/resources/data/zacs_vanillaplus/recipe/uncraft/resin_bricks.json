@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:resin_bricks"
+	],
+	"result": {
+		"id": "minecraft:resin_brick",
+		"count": 4
+	},
+	"fabric:load_conditions": [
+		{
+			"condition": "zacs_vanillaplus:uncrafting"
+		}
+	]
+}

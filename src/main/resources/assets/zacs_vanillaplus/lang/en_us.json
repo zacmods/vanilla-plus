@@ -92,5 +92,11 @@
 	"setting.zacs_vanillaplus.double_doors": "Double Doors",
 	"setting.zacs_vanillaplus.double_doors.tooltip": "Double doors open and close together. Sneak to move just one.",
 	"setting.zacs_vanillaplus.wandering_trader": "Wandering Trader",
-	"setting.zacs_vanillaplus.wandering_trader.tooltip": "Off: wandering traders stop showing up. Ones already around leave as usual."
+	"setting.zacs_vanillaplus.wandering_trader.tooltip": "Off: wandering traders stop showing up. Ones already around leave as usual.",
+	"setting.zacs_vanillaplus.uncrafting": "Uncrafting",
+	"setting.zacs_vanillaplus.uncrafting.tooltip": "Craft blocks back into their pieces (quartz block into 4 quartz, and more). Takes effect after /reload or reopening the world.",
+	"setting.zacs_vanillaplus.no_crop_trampling": "No Trampling",
+	"setting.zacs_vanillaplus.no_crop_trampling.tooltip": "Jumping or falling on farmland never tramples it.",
+	"setting.zacs_vanillaplus.rainbow_sheep": "Rainbow Sheep",
+	"setting.zacs_vanillaplus.rainbow_sheep.tooltip": "Now and then (1 in 100) a sheep spawns as a rainbow \"jeb_\" sheep."
 }
