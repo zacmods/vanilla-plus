@@ -59,6 +59,9 @@ public final class Pets {
 
 	/** Adds the mod's AI goals to a cat or dog when it loads into the world. */
 	public static void onLoad(Entity entity, ServerLevel level) {
+		if (entity instanceof net.minecraft.world.entity.Mob mob && entity instanceof net.minecraft.world.entity.OwnableEntity) {
+			((MobAccessor) mob).zacs_vanillaplus$goalSelector().addGoal(0, new PetRegenGoal(mob));
+		}
 		if (entity instanceof TamableAnimal pet && isPet(pet) && isStaying(pet)) {
 			pet.setAttached(STAY_POSE, true);
 		}

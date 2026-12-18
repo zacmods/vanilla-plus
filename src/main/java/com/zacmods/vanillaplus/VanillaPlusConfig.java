@@ -77,6 +77,8 @@ public final class VanillaPlusConfig {
 
 	// --- Pets ---
 	public boolean petCommands = true;
+	/** Tamed pets slowly heal on their own, faster on Stay. */
+	public boolean petRegen = true;
 	/** Wandering traders spawn (as in vanilla). Off: no new ones. */
 	public boolean wanderingTrader = true;
 	/** Chance (in percent) that a newly spawned sheep is a rainbow "jeb_" sheep. 0 turns it off. */

@@ -98,5 +98,7 @@
 	"setting.zacs_vanillaplus.no_crop_trampling": "No Trampling",
 	"setting.zacs_vanillaplus.no_crop_trampling.tooltip": "Jumping or falling on farmland never tramples it.",
 	"setting.zacs_vanillaplus.rainbow_sheep": "Rainbow Sheep",
-	"setting.zacs_vanillaplus.rainbow_sheep.tooltip": "Now and then (1 in 100) a sheep spawns as a rainbow \"jeb_\" sheep."
+	"setting.zacs_vanillaplus.rainbow_sheep.tooltip": "Now and then (1 in 100) a sheep spawns as a rainbow \"jeb_\" sheep.",
+	"setting.zacs_vanillaplus.pet_regen": "Pet Healing",
+	"setting.zacs_vanillaplus.pet_regen.tooltip": "Tamed pets slowly heal: half a heart every 5 seconds, every 2 seconds while lying down on Stay."
 }

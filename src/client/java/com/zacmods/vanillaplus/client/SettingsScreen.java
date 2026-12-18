@@ -50,6 +50,7 @@ public class SettingsScreen extends Screen {
 						toggle("trash_slot", true, () -> c.trashSlot, v -> c.trashSlot = v))),
 				new Category("mobs", List.of(
 						toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
+						toggle("pet_regen", true, () -> c.petRegen, v -> c.petRegen = v),
 						toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
 						toggle("wandering_trader", true, () -> c.wanderingTrader, v -> c.wanderingTrader = v),
 						toggle("rainbow_sheep", true, () -> c.rainbowSheepPercent > 0, v -> c.rainbowSheepPercent = v ? Math.max(1, c.rainbowSheepPercent) : 0),

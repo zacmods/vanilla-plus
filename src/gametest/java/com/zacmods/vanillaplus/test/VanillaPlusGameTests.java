@@ -551,4 +551,18 @@ public class VanillaPlusGameTests {
 		helper.succeedWhen(() -> check(helper, creeper.position().distanceTo(homeAbs) > start + 4.0,
 				"the creeper should be driven away from the cats' spot (started " + start + " away, now " + creeper.position().distanceTo(homeAbs) + ")"));
 	}
+
+	@GameTest(structure = ARENA, maxTicks = 300)
+	public void petsHealOnTheirOwn(GameTestHelper helper) {
+		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(2, 1, 2));
+		dog.tame(player(helper, "RegenTest"));
+		dog.setHealth(4.0F);
+		Wolf stray = helper.spawn(EntityTypes.WOLF, new BlockPos(6, 1, 6)); // not a pet: doesn't heal
+		stray.setHealth(4.0F);
+		helper.runAtTickTime(250, () -> {
+			check(helper, dog.getHealth() >= 5.0F, "the pet should have healed, health " + dog.getHealth());
+			check(helper, stray.getHealth() <= 4.0F, "a wild wolf shouldn't heal, health " + stray.getHealth());
+			helper.succeed();
+		});
+	}
 }
