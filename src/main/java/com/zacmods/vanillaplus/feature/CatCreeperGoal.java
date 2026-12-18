@@ -13,13 +13,18 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A tamed cat always chases nearby creepers off (creepers run from cats), then goes back to where it was.
+ * A tamed cat always chases nearby creepers off, then goes back to where it was. Creepers run from cats within
+ * 6 blocks, but only if they have somewhere to run to, so the cat doesn't go right up to the creeper (cats
+ * piled around it would box it in). It stops about 3.5 blocks away, on its own home side, which scares the
+ * creeper off in the opposite direction.
  * It drops whatever it was doing, whether it's following, sitting or lounging on a bed. Only Stay stops it.
  */
 public class CatCreeperGoal extends Goal {
 	private static final int CHASE_PAST_RADIUS = 6;
 	private static final int MAX_CHASE_TICKS = 20 * 12;
 	private static final int MAX_TICKS = 20 * 30;
+	/** How far from the creeper the cat stands: close enough to scare it (6), far enough to leave it a way out. */
+	private static final double KEEP_AWAY = 3.5;
 
 	private final Cat cat;
 	private Creeper creeper;
@@ -92,7 +97,18 @@ public class CatCreeperGoal extends Goal {
 		}
 		if (!returning) {
 			cat.getLookControl().setLookAt(creeper, 30.0F, 30.0F);
-			cat.getNavigation().moveTo(creeper, 1.33);
+			if (ticks % 10 == 1) {
+				// A spot KEEP_AWAY blocks from the creeper, on the side facing the cat's home.
+				Vec3 fromCreeper = new Vec3(center.x - creeper.getX(), 0, center.z - creeper.getZ());
+				if (fromCreeper.lengthSqr() < 0.01) {
+					fromCreeper = new Vec3(cat.getX() - creeper.getX(), 0, cat.getZ() - creeper.getZ());
+				}
+				if (fromCreeper.lengthSqr() < 0.01) {
+					fromCreeper = new Vec3(1, 0, 0);
+				}
+				Vec3 spot = creeper.position().add(fromCreeper.normalize().scale(KEEP_AWAY));
+				cat.getNavigation().moveTo(spot.x, creeper.getY(), spot.z, 1.33);
+			}
 			return;
 		}
 		if (cat.position().distanceToSqr(center) <= 2.25) {

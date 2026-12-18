@@ -535,4 +535,20 @@ public class VanillaPlusGameTests {
 			helper.succeed();
 		});
 	}
+
+	@GameTest(structure = ARENA, maxTicks = 400)
+	public void creepersRunFromGuardingCats(GameTestHelper helper) {
+		BlockPos home = new BlockPos(2, 1, 2);
+		for (int i = 0; i < 3; i++) {
+			Cat cat = helper.spawn(EntityTypes.CAT, home.east(i));
+			cat.tame(player(helper, "CatsTest" + i));
+			cat.setOrderedToSit(true);
+			cat.setInSittingPose(true);
+		}
+		var creeper = helper.spawn(EntityTypes.CREEPER, new BlockPos(7, 1, 7));
+		Vec3 homeAbs = Vec3.atCenterOf(helper.absolutePos(home));
+		double start = creeper.position().distanceTo(homeAbs);
+		helper.succeedWhen(() -> check(helper, creeper.position().distanceTo(homeAbs) > start + 4.0,
+				"the creeper should be driven away from the cats' spot (started " + start + " away, now " + creeper.position().distanceTo(homeAbs) + ")"));
+	}
 }
