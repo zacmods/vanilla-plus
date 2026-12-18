@@ -77,8 +77,6 @@
 	"screen.zacs_vanillaplus.category.death": "Death",
 	"screen.zacs_vanillaplus.category.world": "World",
 	"screen.zacs_vanillaplus.category.display": "Display",
-	"setting.zacs_vanillaplus.no_world_border": "No World Border",
-	"setting.zacs_vanillaplus.no_world_border.tooltip": "The world border does nothing: no wall, no damage, nothing stops you.",
 	"setting.zacs_vanillaplus.show_coordinates": "Coordinates",
 	"setting.zacs_vanillaplus.show_coordinates.tooltip": "Your coordinates, plus the matching spot in the Overworld or the Nether, top left.",
 	"hud.zacs_vanillaplus.coords.overworld": "Overworld: %s, %s, %s",

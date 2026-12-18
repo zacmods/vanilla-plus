@@ -31,7 +31,6 @@ All five turn up in the enchanting table, in loot and from librarians.
   (Settings, then Enchantments...). A switched-off one is out of the game: not in the enchanting
   table, loot, trades or the creative menu.
 - **Fast leaf decay**: leaves cut off from their tree fall within a couple of seconds.
-- **No world border**: the border does nothing (no wall, no damage, nothing pulls you back).
 - **No "Too Expensive!"** at the anvil. Costs stop at 39 levels.
 - **Water and lava buckets, soups, saddles and music discs stack to 16** (needs a restart to switch).
 - **Trash slot** beside inventory screens. Click it holding an item to delete it; click it with an

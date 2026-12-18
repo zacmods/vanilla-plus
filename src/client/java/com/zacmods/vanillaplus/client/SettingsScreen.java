@@ -58,7 +58,6 @@ public class SettingsScreen extends Screen {
 						toggle("pause_menu_deaths", false, () -> c.pauseMenuDeathCount, v -> c.pauseMenuDeathCount = v))),
 				new Category("world", List.of(
 						toggle("fast_leaf_decay", true, () -> c.fastLeafDecay, v -> c.fastLeafDecay = v),
-						toggle("no_world_border", true, () -> c.noWorldBorder, v -> c.noWorldBorder = v),
 						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v))),
 				new Category("display", List.of(
 						toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),

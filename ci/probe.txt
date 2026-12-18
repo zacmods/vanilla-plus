@@ -1,5 +1,2 @@
-net.minecraft.world.level.block.DoorBlock
-net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-net.minecraft.world.effect.MobEffectInstance
-net.minecraft.world.inventory.AbstractContainerMenu
-net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
+net.minecraft.world.entity.npc.wanderingtrader.WanderingTraderSpawner
+net.minecraft.world.entity.npc.WanderingTraderSpawner

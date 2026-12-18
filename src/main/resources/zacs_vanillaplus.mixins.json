@@ -15,8 +15,7 @@
 		"LivingEntityMixin",
 		"MobAccessor",
 		"PlayerMixin",
-		"TransportItemsBetweenContainersMixin",
-		"WorldBorderMixin"
+		"TransportItemsBetweenContainersMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
