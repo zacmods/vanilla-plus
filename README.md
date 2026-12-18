@@ -43,6 +43,7 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Pets** (cats and dogs): right-click switches Follow/Sit, sneak + right-click puts them on Stay (they lie down).
   On Sit, a dog guards the area around its spot. Tamed cats always chase creepers off, unless on Stay.
 - **Copper golems** treat item frames on chests as filters.
+- **Wandering Trader switch**: turn wandering traders off (on by default).
 - **The Warden drops a Nether Star**, or a Netherite Upgrade template, or nothing extra (your choice).
 - **Blood particles** when mobs die: Off, Low, Medium or High.
 - **See-through shield**: your own shield is half see-through while you block.

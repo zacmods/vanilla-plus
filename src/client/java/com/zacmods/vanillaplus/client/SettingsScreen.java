@@ -50,6 +50,7 @@ public class SettingsScreen extends Screen {
 				new Category("mobs", List.of(
 						toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
 						toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
+						toggle("wandering_trader", true, () -> c.wanderingTrader, v -> c.wanderingTrader = v),
 						new Setting<>("warden_drop", true, WardenDrop.values(), () -> c.wardenDrop, v -> c.wardenDrop = v),
 						new Setting<>("blood", true, BloodLevel.values(), () -> c.blood, v -> c.blood = v))),
 				new Category("death", List.of(

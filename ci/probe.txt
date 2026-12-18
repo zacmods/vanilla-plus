@@ -1,2 +1,0 @@
-net.minecraft.world.entity.npc.wanderingtrader.WanderingTraderSpawner
-net.minecraft.world.entity.npc.WanderingTraderSpawner

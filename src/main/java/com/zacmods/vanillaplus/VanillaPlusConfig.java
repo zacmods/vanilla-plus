@@ -73,6 +73,8 @@ public final class VanillaPlusConfig {
 
 	// --- Pets ---
 	public boolean petCommands = true;
+	/** Wandering traders spawn (as in vanilla). Off: no new ones. */
+	public boolean wanderingTrader = true;
 	/** How far (in blocks) a sitting pet guards around its spot, and how close a creeper has to be for a cat to chase it. */
 	public int petGuardRadius = 12;
 
