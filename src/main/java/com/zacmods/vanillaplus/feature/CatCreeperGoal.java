@@ -80,6 +80,9 @@ public class CatCreeperGoal extends Goal {
 
 	@Override
 	public void tick() {
+		if (origin == null) {
+			return; // already back; the game stops this goal on its next check
+		}
 		ticks++;
 		int radius = VanillaPlusConfig.get().petGuardRadius;
 		Vec3 center = Vec3.atCenterOf(origin);

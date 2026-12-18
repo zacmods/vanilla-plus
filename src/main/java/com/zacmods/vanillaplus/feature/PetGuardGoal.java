@@ -93,6 +93,9 @@ public class PetGuardGoal extends Goal {
 
 	@Override
 	public void tick() {
+		if (home == null) {
+			return; // already back; the game stops this goal on its next check
+		}
 		ticks++;
 		if (cooldown > 0) {
 			cooldown--;

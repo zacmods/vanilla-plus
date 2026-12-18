@@ -519,4 +519,20 @@ public class VanillaPlusGameTests {
 		helper.killAllEntities();
 		helper.succeed();
 	}
+
+	@GameTest(structure = ARENA, maxTicks = 600)
+	public void catComesBackAfterChasingWithoutCrashing(GameTestHelper helper) {
+		Cat cat = helper.spawn(EntityTypes.CAT, new BlockPos(2, 1, 2));
+		cat.tame(player(helper, "CatReturnTest"));
+		cat.setOrderedToSit(true);
+		cat.setInSittingPose(true);
+		var creeper = helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(7, 1, 7));
+		// Once the cat is on its way, take the creeper away, so the cat walks back and finishes its goal.
+		helper.runAfterDelay(60, creeper::discard);
+		helper.runAtTickTime(400, () -> {
+			check(helper, cat.isAlive(), "the cat should still be fine");
+			check(helper, cat.isOrderedToSit(), "the cat should be back on Sit");
+			helper.succeed();
+		});
+	}
 }
