@@ -1,0 +1,4 @@
+net.minecraft.world.level.block.TrapDoorBlock
+net.minecraft.world.level.block.FenceGateBlock
+net.minecraft.world.level.block.state.properties.BlockSetType
+net.minecraft.server.level.ServerLevel
