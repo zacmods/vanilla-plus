@@ -20,6 +20,6 @@ abstract class DoorBlockMixin {
 	/** Double doors: after a player opens or closes a door, its partner follows. */
 	@Inject(method = "useWithoutItem", at = @At("RETURN"))
 	private void zacs_vanillaplus$partner(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
-		DoubleDoors.afterToggle(level, pos, player);
+		DoubleDoors.afterDoor(level, pos, player);
 	}
 }

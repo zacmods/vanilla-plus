@@ -89,8 +89,8 @@
 	"setting.zacs_vanillaplus.stackable_discs.tooltip": "Music discs stack to 16. Needs a restart.",
 	"setting.zacs_vanillaplus.trash_slot": "Trash Slot",
 	"setting.zacs_vanillaplus.trash_slot.tooltip": "A trash slot under inventory screens. Click it holding an item to delete it; click again with an empty hand to get the last one back.",
-	"setting.zacs_vanillaplus.double_doors": "Double Doors",
-	"setting.zacs_vanillaplus.double_doors.tooltip": "Double doors open and close together. Sneak to move just one.",
+	"setting.zacs_vanillaplus.double_doors": "Double Doors, Trapdoors & Gates",
+	"setting.zacs_vanillaplus.double_doors.tooltip": "Touching doors, trapdoors and fence gates open and close together. Sneak to move just one.",
 	"setting.zacs_vanillaplus.wandering_trader": "Wandering Trader",
 	"setting.zacs_vanillaplus.wandering_trader.tooltip": "Off: wandering traders stop showing up. Ones already around leave as usual.",
 	"setting.zacs_vanillaplus.uncrafting": "Uncrafting",
@@ -100,5 +100,7 @@
 	"setting.zacs_vanillaplus.rainbow_sheep": "Rainbow Sheep",
 	"setting.zacs_vanillaplus.rainbow_sheep.tooltip": "Now and then (1 in 100) a sheep spawns as a rainbow \"jeb_\" sheep.",
 	"setting.zacs_vanillaplus.pet_regen": "Pet Healing",
-	"setting.zacs_vanillaplus.pet_regen.tooltip": "Tamed pets slowly heal: half a heart every 5 seconds, every 2 seconds while lying down on Stay."
+	"setting.zacs_vanillaplus.pet_regen.tooltip": "Tamed pets slowly heal: half a heart every 5 seconds, every 2 seconds while lying down on Stay.",
+	"setting.zacs_vanillaplus.sleep_heals": "Sleep Heals",
+	"setting.zacs_vanillaplus.sleep_heals.tooltip": "Sleeping through the night heals half of the health you're missing."
 }

@@ -63,6 +63,7 @@ public class SettingsScreen extends Screen {
 				new Category("world", List.of(
 						toggle("fast_leaf_decay", true, () -> c.fastLeafDecay, v -> c.fastLeafDecay = v),
 						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v),
+						toggle("sleep_heals", true, () -> c.sleepHeals, v -> c.sleepHeals = v),
 						toggle("no_crop_trampling", true, () -> c.noCropTrampling, v -> c.noCropTrampling = v))),
 				new Category("display", List.of(
 						toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),

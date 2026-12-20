@@ -565,4 +565,64 @@ public class VanillaPlusGameTests {
 			helper.succeed();
 		});
 	}
+
+	private static void click(GameTestHelper helper, ServerPlayer player, BlockPos pos) {
+		BlockPos abs = helper.absolutePos(pos);
+		helper.getLevel().getBlockState(abs).useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
+	}
+
+	private static void placeDoor(GameTestHelper helper, net.minecraft.world.level.block.Block block, BlockPos pos, Direction facing, net.minecraft.world.level.block.state.properties.DoorHingeSide hinge) {
+		var door = block.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, facing).setValue(net.minecraft.world.level.block.DoorBlock.HINGE, hinge);
+		helper.setBlock(pos, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+		helper.setBlock(pos.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+	}
+
+	@GameTest(structure = ARENA)
+	public void backToBackDoorsOpenTogetherButIronDoesnt(GameTestHelper helper) {
+		var left = net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT;
+		BlockPos a = new BlockPos(3, 1, 4);
+		placeDoor(helper, Blocks.OAK_DOOR, a, Direction.NORTH, left);
+		placeDoor(helper, Blocks.SPRUCE_DOOR, a.north(), Direction.SOUTH, left);
+		BlockPos c = new BlockPos(8, 1, 4);
+		placeDoor(helper, Blocks.OAK_DOOR, c, Direction.NORTH, left);
+		placeDoor(helper, Blocks.IRON_DOOR, c.north(), Direction.SOUTH, left);
+		ServerPlayer player = player(helper, "BackToBackTest");
+		click(helper, player, a);
+		click(helper, player, c);
+		check(helper, helper.getBlockState(a.north()).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the back-to-back door should open too");
+		check(helper, !helper.getBlockState(c.north()).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "an iron door shouldn't open by hand");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void trapdoorsAndGatesOpenTogether(GameTestHelper helper) {
+		var trapdoor = Blocks.OAK_TRAPDOOR.defaultBlockState();
+		BlockPos t = new BlockPos(3, 1, 3);
+		helper.setBlock(t, trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.EAST));
+		helper.setBlock(t.east(), trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.WEST));
+		var gate = Blocks.OAK_FENCE_GATE.defaultBlockState().setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, Direction.NORTH);
+		BlockPos g = new BlockPos(3, 1, 7);
+		helper.setBlock(g, gate);
+		helper.setBlock(g.east(), gate);
+		ServerPlayer player = player(helper, "TrapdoorTest");
+		click(helper, player, t);
+		click(helper, player, g);
+		check(helper, helper.getBlockState(t.east()).getValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN), "the facing trapdoor should open too");
+		check(helper, helper.getBlockState(g.east()).getValue(net.minecraft.world.level.block.FenceGateBlock.OPEN), "the gate next to it should open too");
+		check(helper, helper.getBlockState(g.east()).getValue(net.minecraft.world.level.block.FenceGateBlock.FACING)
+				== helper.getBlockState(g).getValue(net.minecraft.world.level.block.FenceGateBlock.FACING), "both gates should swing the same way");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void sleepingHealsHalfOfWhatsMissing(GameTestHelper helper) throws Exception {
+		ServerPlayer player = player(helper, "SleepTest");
+		player.setHealth(4.0F);
+		player.startSleeping(helper.absolutePos(new BlockPos(5, 1, 5)));
+		var wake = ServerLevel.class.getDeclaredMethod("wakeUpAllPlayers");
+		wake.setAccessible(true);
+		wake.invoke(helper.getLevel());
+		check(helper, Math.abs(player.getHealth() - 12.0F) < 0.01F, "4 of 20 health should become 12, got " + player.getHealth());
+		helper.succeed();
+	}
 }

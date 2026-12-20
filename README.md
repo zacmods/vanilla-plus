@@ -39,7 +39,8 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Water and lava buckets, soups, saddles and music discs stack to 16** (needs a restart to switch).
 - **Trash slot** beside inventory screens. Click it holding an item to delete it; click it with an
   empty hand to get the last deleted item back.
-- **Double doors** open and close together (sneak to move one).
+- **Double doors, trapdoors and fence gates** open and close together when they touch (sneak to move one).
+- **Sleep heals**: sleeping through the night heals half of the health you're missing.
 - **Death box**: when you die, your items and half your experience go into a wrapped box with your
   name above it. It never despawns, nobody can break it, and only you can open it (click it).
   Died in lava or the void? The box goes to the nearest spot with ground under it. Chat tells you where.

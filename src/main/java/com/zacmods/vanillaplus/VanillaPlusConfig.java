@@ -54,8 +54,10 @@ public final class VanillaPlusConfig {
 	public boolean trashSlot = true;
 
 	// --- World ---
-	/** Double doors open and close together (sneak to move one). */
+	/** Doors, trapdoors and fence gates that touch open and close together. */
 	public boolean doubleDoors = true;
+	/** Sleeping through the night heals half of the health you're missing. */
+	public boolean sleepHeals = true;
 	/** Landing on farmland never tramples it. */
 	public boolean noCropTrampling = true;
 	/** Leaves cut off from their tree fall within a couple of seconds. */

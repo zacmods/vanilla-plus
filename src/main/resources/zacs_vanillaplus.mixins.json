@@ -18,7 +18,12 @@
 		"PlayerMixin",
 		"SheepMixin",
 		"TransportItemsBetweenContainersMixin",
-		"WanderingTraderSpawnerMixin"
+		"WanderingTraderSpawnerMixin",
+		"DoorBlockAccessor",
+		"TrapDoorBlockAccessor",
+		"TrapDoorBlockMixin",
+		"FenceGateBlockMixin",
+		"ServerLevelSleepMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
