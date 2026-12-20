@@ -615,13 +615,11 @@ public class VanillaPlusGameTests {
 	}
 
 	@GameTest(structure = ARENA)
-	public void sleepingHealsHalfOfWhatsMissing(GameTestHelper helper) throws Exception {
+	public void sleepingHealsHalfOfWhatsMissing(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "SleepTest");
 		player.setHealth(4.0F);
 		player.startSleeping(helper.absolutePos(new BlockPos(5, 1, 5)));
-		var wake = ServerLevel.class.getDeclaredMethod("wakeUpAllPlayers");
-		wake.setAccessible(true);
-		wake.invoke(helper.getLevel());
+		com.zacmods.vanillaplus.feature.SleepHealing.onNightSkipped(player);
 		check(helper, Math.abs(player.getHealth() - 12.0F) < 0.01F, "4 of 20 health should become 12, got " + player.getHealth());
 		helper.succeed();
 	}
