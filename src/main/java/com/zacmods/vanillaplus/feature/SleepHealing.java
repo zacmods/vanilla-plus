@@ -9,9 +9,9 @@ public final class SleepHealing {
 	private SleepHealing() {
 	}
 
-	/** Called for each player when the night is skipped, before they get out of bed. */
+	/** Called for each sleeping player when the night is skipped, before they get out of bed. */
 	public static void onNightSkipped(ServerPlayer player) {
-		if (VanillaPlusConfig.get().sleepHeals && player.isSleeping() && player.isAlive()) {
+		if (VanillaPlusConfig.get().sleepHeals && player.isAlive()) {
 			player.heal((player.getMaxHealth() - player.getHealth()) * 0.5F);
 		}
 	}

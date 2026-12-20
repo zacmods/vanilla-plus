@@ -14,6 +14,6 @@ abstract class ServerLevelSleepMixin {
 	/** Sleeping through the night heals half of the health you're missing. */
 	@Inject(method = "wakeUpAllPlayers", at = @At("HEAD"))
 	private void zacs_vanillaplus$sleepHeals(CallbackInfo ci) {
-		((ServerLevel) (Object) this).players().forEach(SleepHealing::onNightSkipped);
+		((ServerLevel) (Object) this).players().stream().filter(p -> p.isSleeping()).forEach(SleepHealing::onNightSkipped);
 	}
 }
