@@ -620,7 +620,7 @@ public class VanillaPlusGameTests {
 		player.setHealth(4.0F);
 		player.startSleeping(helper.absolutePos(new BlockPos(5, 1, 5)));
 		com.zacmods.vanillaplus.feature.SleepHealing.onNightSkipped(player);
-		check(helper, Math.abs(player.getHealth() - 12.0F) < 0.01F, "4 of 20 health should become 12, got " + player.getHealth());
+		check(helper, Math.abs(player.getHealth() - 12.0F) < 0.01F, "4 of 20 health should become 12, got " + player.getHealth() + " sleeping=" + player.isSleeping() + " alive=" + player.isAlive() + " max=" + player.getMaxHealth());
 		helper.succeed();
 	}
 }
