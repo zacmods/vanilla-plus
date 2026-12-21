@@ -39,7 +39,7 @@ abstract class ShieldSpecialRendererMixin {
 		}
 		SpriteId sprite = Sheets.SHIELD_BASE_NO_PATTERN;
 		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), light, overlay,
-				SeeThroughShield.TINT, sprites.get(sprite), outlineColor);
+				SeeThroughShield.TINT, sprites.get(sprite), outlineColor, null);
 		ci.cancel();
 	}
 }

@@ -1,2 +1,1 @@
-net.minecraft.world.level.storage.loot.LootContext
-net.minecraft.world.level.block.BaseEntityBlock
+net.minecraft.client.renderer.special.ShieldSpecialRenderer
