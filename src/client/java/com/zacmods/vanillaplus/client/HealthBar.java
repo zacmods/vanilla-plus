@@ -16,10 +16,10 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * The health bar above mobs: a row of 20 small segments in the mob's name-tag line (red for health left, grey
- * for health lost), after the mob's name if it has one. The segments come from the mod's own tiny font
- * (assets/zacs_vanillaplus/font/health_bar.json): 2 pixels wide and 3 tall, centered on the line, so the bar is
- * about a third as tall as a letter. Shown within 16 blocks, for mobs that are hurt or that
+ * The health bar above mobs: a row of 20 thin lines in the mob's name-tag line (red for health left, grey
+ * for health lost), after the mob's name if it has one. The lines come from the mod's own tiny font
+ * (assets/zacs_vanillaplus/font/health_bar.json): 1 pixel wide and 5 tall, centered in the name tag's dark box
+ * with room above and below, instead of a full-height "|". Shown within 16 blocks, for mobs that are hurt or that
  * you're looking at.
  */
 public final class HealthBar {
