@@ -12,13 +12,16 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 
 /**
- * Doors, trapdoors and fence gates that touch open and close together. Sneak to move just one.
+ * Doors, trapdoors and fence gates that make a proper pair open and close together. Sneak to move just one.
+ * Only mirror-image pairs count, so each door or trapdoor has at most one partner:
  * <ul>
- * <li>Doors and trapdoors: any touching neighbor (side by side, back to back or face to face) of the same kind
- * that isn't facing and hinged the same way, so two doors that would swing the same direction stay separate.</li>
- * <li>Fence gates: gates side by side in a line; the partner swings the same way as the one clicked.</li>
+ * <li>Doors: side by side in one line, facing the same way, hinged on opposite sides so they meet in the middle
+ * (the classic double door). Back-to-back doors, doors at a corner and doors hinged on the same side stay separate.</li>
+ * <li>Trapdoors: side by side at the same height, hinged on the outer edges so they meet in the middle (cellar doors).</li>
+ * <li>Fence gates: end to end in a line; the partner swings the same way as the one clicked.</li>
  * </ul>
  * It runs on both the client and the server, so both move on the same frame instead of the partner waiting for
  * the server. Iron doors and trapdoors never follow, since they need redstone.
@@ -37,16 +40,24 @@ public final class DoubleDoors {
 			return;
 		}
 		boolean open = door.getValue(DoorBlock.OPEN);
-		for (Direction side : Direction.Plane.HORIZONTAL) {
-			BlockPos otherPos = pos.relative(side);
-			BlockState other = level.getBlockState(otherPos);
-			if (other.getBlock() instanceof DoorBlock otherBlock && ((DoorBlockAccessor) otherBlock).zacs_vanillaplus$type().canOpenByHand()
-					&& other.getValue(DoorBlock.HALF) == door.getValue(DoorBlock.HALF)
-					&& !(other.getValue(DoorBlock.FACING) == door.getValue(DoorBlock.FACING) && other.getValue(DoorBlock.HINGE) == door.getValue(DoorBlock.HINGE))
-					&& other.getValue(DoorBlock.OPEN) != open) {
-				otherBlock.setOpen(player, level, other, otherPos, open);
-			}
+		BlockPos otherPos = pos.relative(doorPartnerSide(door));
+		BlockState other = level.getBlockState(otherPos);
+		if (other.getBlock() instanceof DoorBlock otherBlock && ((DoorBlockAccessor) otherBlock).zacs_vanillaplus$type().canOpenByHand()
+				&& other.getValue(DoorBlock.HALF) == door.getValue(DoorBlock.HALF)
+				&& other.getValue(DoorBlock.FACING) == door.getValue(DoorBlock.FACING)
+				&& other.getValue(DoorBlock.HINGE) != door.getValue(DoorBlock.HINGE)
+				&& other.getValue(DoorBlock.OPEN) != open) {
+			otherBlock.setOpen(player, level, other, otherPos, open);
 		}
+	}
+
+	/**
+	 * Where a door's partner stands: next to it in the same line, on the side away from its hinge. A left-hinged
+	 * door's hinge is on the left as you face the way it faces, so its partner is on the right, and the other way round.
+	 */
+	public static Direction doorPartnerSide(BlockState door) {
+		Direction facing = door.getValue(DoorBlock.FACING);
+		return door.getValue(DoorBlock.HINGE) == DoorHingeSide.LEFT ? facing.getClockWise() : facing.getCounterClockWise();
 	}
 
 	public static void afterTrapdoor(Level level, BlockPos pos, Player player) {
@@ -55,15 +66,16 @@ public final class DoubleDoors {
 			return;
 		}
 		boolean open = trapdoor.getValue(TrapDoorBlock.OPEN);
-		for (Direction side : Direction.Plane.HORIZONTAL) {
-			BlockPos otherPos = pos.relative(side);
-			BlockState other = level.getBlockState(otherPos);
-			if (other.getBlock() instanceof TrapDoorBlock otherBlock && ((TrapDoorBlockAccessor) otherBlock).zacs_vanillaplus$type().canOpenByHand()
-					&& other.getValue(TrapDoorBlock.HALF) == trapdoor.getValue(TrapDoorBlock.HALF)
-					&& other.getValue(TrapDoorBlock.FACING) != trapdoor.getValue(TrapDoorBlock.FACING)
-					&& other.getValue(TrapDoorBlock.OPEN) != open) {
-				level.setBlock(otherPos, other.setValue(TrapDoorBlock.OPEN, open), 2);
-			}
+		// A trapdoor's hinge is on the edge opposite the way it faces, so its partner is the one in front of it,
+		// facing back at it: the two hinges end up on the outer edges and the panels meet in the middle.
+		Direction facing = trapdoor.getValue(TrapDoorBlock.FACING);
+		BlockPos otherPos = pos.relative(facing);
+		BlockState other = level.getBlockState(otherPos);
+		if (other.getBlock() instanceof TrapDoorBlock otherBlock && ((TrapDoorBlockAccessor) otherBlock).zacs_vanillaplus$type().canOpenByHand()
+				&& other.getValue(TrapDoorBlock.HALF) == trapdoor.getValue(TrapDoorBlock.HALF)
+				&& other.getValue(TrapDoorBlock.FACING) == facing.getOpposite()
+				&& other.getValue(TrapDoorBlock.OPEN) != open) {
+			level.setBlock(otherPos, other.setValue(TrapDoorBlock.OPEN, open), 2);
 		}
 	}
 
