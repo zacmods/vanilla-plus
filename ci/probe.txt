@@ -1,3 +1,4 @@
-net.minecraft.network.chat.Style
-net.minecraft.network.chat.FontDescription
-net.minecraft.network.chat.FontDescription$Resource
+net.minecraft.world.level.block.TrapDoorBlock
+net.minecraft.world.level.block.FenceGateBlock
+net.minecraft.world.level.block.state.properties.BlockSetType
+net.minecraft.server.level.ServerLevel
