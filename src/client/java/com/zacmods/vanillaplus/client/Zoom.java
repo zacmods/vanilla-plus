@@ -4,7 +4,6 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
 
 /**
@@ -23,10 +22,14 @@ public final class Zoom {
 	}
 
 	static void tick(Minecraft client, KeyMapping key) {
-		boolean zooming = VanillaPlusConfig.get().zoom && client.player != null && client.screen == null && key.isDown();
+		// Keys count as released while a screen is open, so zoom stops there too.
+		boolean zooming = VanillaPlusConfig.get().zoom && client.player != null && key.isDown();
 		if (zooming != active) {
 			active = zooming;
-			client.getSoundManager().play(SimpleSoundInstance.forUI(zooming ? SoundEvents.SPYGLASS_USE : SoundEvents.SPYGLASS_STOP_USING, 1.0F));
+			if (client.player != null) {
+				// The same sounds as a real spyglass, heard only by you.
+				client.player.playSound(zooming ? SoundEvents.SPYGLASS_USE : SoundEvents.SPYGLASS_STOP_USING, 1.0F, 1.0F);
+			}
 		}
 	}
 }
