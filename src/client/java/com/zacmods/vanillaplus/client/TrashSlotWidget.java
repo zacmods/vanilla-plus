@@ -33,7 +33,7 @@ public final class TrashSlotWidget {
 			if (!(screen instanceof AbstractContainerScreen<?>) || screen instanceof CreativeModeInventoryScreen) {
 				return;
 			}
-			ScreenEvents.afterExtract(screen).register((s, graphics) -> draw(s, graphics));
+			ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> draw(s, graphics));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> {
 				if (active() && inside(s, event.x(), event.y())) {
 					ClientPlayNetworking.send(TrashSlot.Click.INSTANCE);
