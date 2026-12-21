@@ -1,4 +1,1 @@
-net.minecraft.world.level.block.TrapDoorBlock
-net.minecraft.world.level.block.FenceGateBlock
-net.minecraft.world.level.block.state.properties.BlockSetType
-net.minecraft.server.level.ServerLevel
+net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition
