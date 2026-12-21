@@ -594,20 +594,60 @@ public class VanillaPlusGameTests {
 		helper.setBlock(pos.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
 	}
 
+	/** The open panel's edges on the X axis, from 0 to 1 within its block. */
+	private static double[] panelX(GameTestHelper helper, BlockPos pos) {
+		BlockPos abs = helper.absolutePos(pos);
+		var box = helper.getLevel().getBlockState(abs).getShape(helper.getLevel(), abs).bounds();
+		return new double[] {box.minX, box.maxX};
+	}
+
 	@GameTest(structure = ARENA)
-	public void backToBackDoorsOpenTogetherButIronDoesnt(GameTestHelper helper) {
+	public void doubleDoorsSwingApartFromTheMiddle(GameTestHelper helper) {
 		var left = net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT;
-		BlockPos a = new BlockPos(3, 1, 4);
+		var right = net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT;
+		BlockPos a = new BlockPos(4, 1, 4);
 		placeDoor(helper, Blocks.OAK_DOOR, a, Direction.NORTH, left);
-		placeDoor(helper, Blocks.SPRUCE_DOOR, a.north(), Direction.SOUTH, left);
-		BlockPos c = new BlockPos(8, 1, 4);
-		placeDoor(helper, Blocks.OAK_DOOR, c, Direction.NORTH, left);
-		placeDoor(helper, Blocks.IRON_DOOR, c.north(), Direction.SOUTH, left);
-		ServerPlayer player = player(helper, "BackToBackTest");
-		click(helper, player, a);
-		click(helper, player, c);
-		check(helper, helper.getBlockState(a.north()).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the back-to-back door should open too");
-		check(helper, !helper.getBlockState(c.north()).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "an iron door shouldn't open by hand");
+		placeDoor(helper, Blocks.SPRUCE_DOOR, a.east(), Direction.NORTH, right);
+		click(helper, player(helper, "MiddleTest"), a);
+		check(helper, helper.getBlockState(a.east()).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the mirror-image door should open too");
+		// The hinges are on the outside, so the open doors rest against the outer edges.
+		check(helper, panelX(helper, a)[1] < 0.25, "the left door should swing to the left edge, got " + java.util.Arrays.toString(panelX(helper, a)));
+		check(helper, panelX(helper, a.east())[0] > 0.75, "the right door should swing to the right edge, got " + java.util.Arrays.toString(panelX(helper, a.east())));
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void onlyMirrorImageDoorsPairUp(GameTestHelper helper) {
+		var left = net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT;
+		var right = net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT;
+		ServerPlayer player = player(helper, "LoneDoorTest");
+		// Back to back.
+		BlockPos a = new BlockPos(1, 1, 2);
+		placeDoor(helper, Blocks.OAK_DOOR, a, Direction.NORTH, left);
+		placeDoor(helper, Blocks.OAK_DOOR, a.north(), Direction.SOUTH, right);
+		// Side by side but hinged on the same side.
+		BlockPos b = new BlockPos(4, 1, 2);
+		placeDoor(helper, Blocks.OAK_DOOR, b, Direction.NORTH, left);
+		placeDoor(helper, Blocks.OAK_DOOR, b.east(), Direction.NORTH, left);
+		// Side by side, hinges in the middle (they'd swing into each other).
+		BlockPos c = new BlockPos(1, 1, 6);
+		placeDoor(helper, Blocks.OAK_DOOR, c, Direction.NORTH, right);
+		placeDoor(helper, Blocks.OAK_DOOR, c.east(), Direction.NORTH, left);
+		// A corner.
+		BlockPos d = new BlockPos(5, 1, 6);
+		placeDoor(helper, Blocks.OAK_DOOR, d, Direction.NORTH, left);
+		placeDoor(helper, Blocks.OAK_DOOR, d.east(), Direction.EAST, right);
+		// A proper pair, but the partner is iron.
+		BlockPos e = new BlockPos(1, 1, 8);
+		placeDoor(helper, Blocks.OAK_DOOR, e, Direction.NORTH, left);
+		placeDoor(helper, Blocks.IRON_DOOR, e.east(), Direction.NORTH, right);
+		BlockPos[][] cases = {{a, a.north()}, {b, b.east()}, {c, c.east()}, {d, d.east()}, {e, e.east()}};
+		String[] names = {"back-to-back", "same-hinge", "hinges-in-the-middle", "corner", "iron"};
+		for (int i = 0; i < cases.length; i++) {
+			click(helper, player, cases[i][0]);
+			check(helper, helper.getBlockState(cases[i][0]).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the clicked " + names[i] + " door should open");
+			check(helper, !helper.getBlockState(cases[i][1]).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the " + names[i] + " neighbor should stay shut");
+		}
 		helper.succeed();
 	}
 
@@ -625,9 +665,49 @@ public class VanillaPlusGameTests {
 		click(helper, player, t);
 		click(helper, player, g);
 		check(helper, helper.getBlockState(t.east()).getValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN), "the facing trapdoor should open too");
+		// Hinges on the outer edges: the open panels stand at the outside, leaving the middle clear.
+		check(helper, panelX(helper, t)[1] < 0.25, "the left trapdoor should stand at its left edge, got " + java.util.Arrays.toString(panelX(helper, t)));
+		check(helper, panelX(helper, t.east())[0] > 0.75, "the right trapdoor should stand at its right edge, got " + java.util.Arrays.toString(panelX(helper, t.east())));
 		check(helper, helper.getBlockState(g.east()).getValue(net.minecraft.world.level.block.FenceGateBlock.OPEN), "the gate next to it should open too");
 		check(helper, helper.getBlockState(g.east()).getValue(net.minecraft.world.level.block.FenceGateBlock.FACING)
 				== helper.getBlockState(g).getValue(net.minecraft.world.level.block.FenceGateBlock.FACING), "both gates should swing the same way");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void onlyMirrorImageTrapdoorsAndLinedUpGatesPairUp(GameTestHelper helper) {
+		var trapdoor = Blocks.OAK_TRAPDOOR.defaultBlockState();
+		ServerPlayer player = player(helper, "LoneTrapdoorTest");
+		// Hinges meeting in the middle.
+		BlockPos a = new BlockPos(1, 1, 1);
+		helper.setBlock(a, trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.WEST));
+		helper.setBlock(a.east(), trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.EAST));
+		// Side by side facing the same way.
+		BlockPos b = new BlockPos(5, 1, 1);
+		helper.setBlock(b, trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.EAST));
+		helper.setBlock(b.east(), trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.EAST));
+		// At right angles.
+		BlockPos c = new BlockPos(1, 1, 4);
+		helper.setBlock(c, trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.EAST));
+		helper.setBlock(c.east(), trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.NORTH));
+		// Facing each other, but one on the ceiling.
+		BlockPos d = new BlockPos(5, 1, 4);
+		helper.setBlock(d, trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.EAST));
+		helper.setBlock(d.east(), trapdoor.setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.WEST).setValue(net.minecraft.world.level.block.TrapDoorBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+		BlockPos[][] cases = {{a, a.east()}, {b, b.east()}, {c, c.east()}, {d, d.east()}};
+		String[] names = {"hinges-in-the-middle", "same-facing", "right-angle", "different-height"};
+		for (int i = 0; i < cases.length; i++) {
+			click(helper, player, cases[i][0]);
+			check(helper, helper.getBlockState(cases[i][0]).getValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN), "the clicked " + names[i] + " trapdoor should open");
+			check(helper, !helper.getBlockState(cases[i][1]).getValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN), "the " + names[i] + " neighbor should stay shut");
+		}
+		// Fence gates side by side but not in a line (parallel rows) stay separate.
+		var gate = Blocks.OAK_FENCE_GATE.defaultBlockState().setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, Direction.NORTH);
+		BlockPos g = new BlockPos(3, 1, 8);
+		helper.setBlock(g, gate);
+		helper.setBlock(g.north(), gate);
+		click(helper, player, g);
+		check(helper, !helper.getBlockState(g.north()).getValue(net.minecraft.world.level.block.FenceGateBlock.OPEN), "a gate in the next row should stay shut");
 		helper.succeed();
 	}
 

@@ -101,7 +101,7 @@
 	"setting.zacs_vanillaplus.trash_slot": "Trash Slot",
 	"setting.zacs_vanillaplus.trash_slot.tooltip": "A trash slot under inventory screens. Click it holding an item to delete it; click again with an empty hand to get the last one back.",
 	"setting.zacs_vanillaplus.double_doors": "Double Doors, Trapdoors & Gates",
-	"setting.zacs_vanillaplus.double_doors.tooltip": "Touching doors, trapdoors and fence gates open and close together. Sneak to move just one.",
+	"setting.zacs_vanillaplus.double_doors.tooltip": "Mirror-image pairs open and close together: double doors, cellar trapdoors and fence gates in a line. Sneak to move just one.",
 	"setting.zacs_vanillaplus.wandering_trader": "Wandering Trader",
 	"setting.zacs_vanillaplus.wandering_trader.tooltip": "Off: wandering traders stop showing up. Ones already around leave as usual.",
 	"setting.zacs_vanillaplus.uncrafting": "Uncrafting",
