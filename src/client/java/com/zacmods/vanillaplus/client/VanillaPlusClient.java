@@ -55,7 +55,7 @@ public class VanillaPlusClient implements ClientModInitializer {
 		});
 		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Crawling.clear());
-		HudElementRegistry.addLast(VanillaPlus.id("info"), InfoHud::extract);
+		HudElementRegistry.addLast(VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics));
 		TrashSlotWidget.register();
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (screen instanceof PauseScreen) {

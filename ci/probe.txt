@@ -1,1 +1,4 @@
-net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition
+net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterExtract
+net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
+net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseClick
+net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
