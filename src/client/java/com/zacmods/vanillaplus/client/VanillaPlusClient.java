@@ -4,11 +4,13 @@ import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -28,6 +30,12 @@ public class VanillaPlusClient implements ClientModInitializer {
 	/** Repair with XP: fixes Mending items in hand and worn. R by default; change it in Controls. */
 	private static final KeyMapping XP_REPAIR = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_R, KeyMapping.Category.MISC));
+	/** Crawl: press to crawl, press again to stand up. V by default. */
+	public static final KeyMapping CRAWL = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.Category.MISC));
+	/** Zoom: hold to look through a spyglass. Z by default. */
+	public static final KeyMapping ZOOM = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.zacs_vanillaplus.zoom", InputConstants.KEY_Z, KeyMapping.Category.MISC));
 
 	@Override
 	public void onInitializeClient() {
@@ -37,7 +45,16 @@ public class VanillaPlusClient implements ClientModInitializer {
 					ClientPlayNetworking.send(XpRepair.Request.INSTANCE);
 				}
 			}
+			while (CRAWL.consumeClick()) {
+				// The server decides (it needs this mod too) and answers with a State, which sets the pose.
+				if (client.player != null && ClientPlayNetworking.canSend(Crawling.Request.TYPE)) {
+					ClientPlayNetworking.send(new Crawling.Request(!Crawling.wantsToCrawl(client.player.getUUID())));
+				}
+			}
+			Zoom.tick(client, ZOOM);
 		});
+		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Crawling.clear());
 		HudElementRegistry.addLast(VanillaPlus.id("info"), InfoHud::extract);
 		TrashSlotWidget.register();
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {

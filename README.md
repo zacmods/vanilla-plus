@@ -27,6 +27,9 @@ All five turn up in the enchanting table, in loot and from librarians.
 
 - **Repair with XP**: press R (changeable in Controls) to fix Mending items in your hands and armor
   with experience, at Mending's rate (1 point = 2 durability).
+- **Crawl**: press V (changeable in Controls) to crawl anywhere, and again to stand up.
+  Needs the mod on the server too.
+- **Zoom**: hold Z (changeable in Controls) to look through a spyglass without holding one.
 - **Enchantment switches**: turn any enchantment, vanilla or modded, on or off
   (Settings, then Enchantments...). A switched-off one is out of the game: not in the enchanting
   table, loot, trades or the creative menu.
@@ -50,6 +53,7 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Copper golems** treat item frames on chests as filters.
 - **Wandering Trader switch**: turn wandering traders off (on by default).
 - **The Warden drops a Nether Star**, or a Netherite Upgrade template, or nothing extra (your choice).
+- **Wither skulls**: wither skeletons you kill drop their skull at the regular rate, 50% of the time or every time.
 - **Blood particles** when mobs die: Off, Low, Medium or High.
 - **See-through shield**: your own shield is half see-through while you block.
 - **On screen**: a real-world clock, the in-game day and time, your Overworld and Nether

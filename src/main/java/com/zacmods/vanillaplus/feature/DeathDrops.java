@@ -2,6 +2,9 @@ package com.zacmods.vanillaplus.feature;
 
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.VanillaPlusConfig.WitherSkullDrop;
+
+import java.util.List;
 
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,15 +12,19 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.block.Blocks;
 
-/** Things that happen when a mob dies: the Warden's extra drop and blood particles. */
+/** Things that happen when a mob dies: the Warden's extra drop, the wither skull chance and blood particles. */
 public final class DeathDrops {
 	/** Mobs that don't bleed (skeletons, golems, slimes, blazes...). data/zacs_vanillaplus/tags/entity_type/no_blood.json */
 	public static final TagKey<EntityType<?>> NO_BLOOD = TagKey.create(Registries.ENTITY_TYPE, VanillaPlus.id("no_blood"));
@@ -46,6 +53,25 @@ public final class DeathDrops {
 			int count = Math.clamp((int) (entity.getBbWidth() * entity.getBbHeight() * 25), 12, 60) * multiplier;
 			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()),
 					entity.getX(), entity.getY() + entity.getBbHeight() / 2.0, entity.getZ(), count, w, h, w, 0.15);
+		}
+	}
+
+	/**
+	 * Wither Skull Drop at 50% or 100%: replaces vanilla's skull roll. As in vanilla, only a wither skeleton
+	 * killed by a player drops one, and never more than one.
+	 */
+	public static void witherSkull(LootContext context, List<ItemStack> drops) {
+		WitherSkullDrop setting = VanillaPlusConfig.get().witherSkullDrop;
+		if (setting == WitherSkullDrop.REGULAR) {
+			return;
+		}
+		Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
+		if (entity == null || entity.getType() != EntityTypes.WITHER_SKELETON || !context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
+			return;
+		}
+		drops.removeIf(stack -> stack.is(Items.WITHER_SKELETON_SKULL));
+		if (context.getRandom().nextFloat() < setting.chance) {
+			drops.add(new ItemStack(Items.WITHER_SKELETON_SKULL));
 		}
 	}
 }

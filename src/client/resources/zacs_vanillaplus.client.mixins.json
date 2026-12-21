@@ -6,6 +6,7 @@
 		"AbstractContainerScreenAccessor",
 		"EntityRendererMixin",
 		"GameRendererMixin",
+		"PlayerScopingMixin",
 		"ShieldSpecialRendererMixin",
 		"WolfModelMixin",
 		"WolfRenderStateMixin",
