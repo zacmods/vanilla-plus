@@ -1,7 +1,4 @@
-net.minecraft.world.entity.player.Player
-net.minecraft.world.entity.Avatar
-net.minecraft.client.player.AbstractClientPlayer
-net.minecraft.client.MouseHandler
-net.minecraft.world.level.storage.loot.LootContext
-net.minecraft.world.level.storage.loot.parameters.LootContextParams
-net.minecraft.client.resources.sounds.SimpleSoundInstance
+net.minecraft.world.level.block.TrapDoorBlock
+net.minecraft.world.level.block.FenceGateBlock
+net.minecraft.world.level.block.state.properties.BlockSetType
+net.minecraft.server.level.ServerLevel
