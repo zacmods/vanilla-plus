@@ -1,1 +1,3 @@
-net.minecraft.server.level.ServerLevel wakeUpAllPlayers
+net.minecraft.world.entity.player.Player updatePlayerPose
+net.minecraft.client.MouseHandler turnPlayer
+net.minecraft.client.player.AbstractClientPlayer getFieldOfViewModifier

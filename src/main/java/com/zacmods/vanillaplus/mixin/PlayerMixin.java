@@ -1,6 +1,7 @@
 package com.zacmods.vanillaplus.mixin;
 
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.Crawling;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -10,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 
 @Mixin(Player.class)
@@ -27,6 +29,16 @@ abstract class PlayerMixin {
 	private void zacs_vanillaplus$noOrbs(ServerLevel level, CallbackInfoReturnable<Integer> cir) {
 		if (DeathBoxes.takeXpStored((Player) (Object) this)) {
 			cir.setReturnValue(0);
+		}
+	}
+
+	/** Crawl key: hold the crawling pose (vanilla's swimming pose on land). Runs on the server and in every player's game. */
+	@Inject(method = "updatePlayerPose", at = @At("HEAD"), cancellable = true)
+	private void zacs_vanillaplus$crawl(CallbackInfo ci) {
+		Player self = (Player) (Object) this;
+		if (Crawling.isCrawling(self)) {
+			self.setPose(Pose.SWIMMING);
+			ci.cancel();
 		}
 	}
 }

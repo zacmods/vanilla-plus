@@ -60,6 +60,31 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			world.getServer().runCommand("item replace entity @a weapon.offhand with minecraft:air");
 			context.waitTicks(5);
 
+			// Zoom: hold the key and look at the pig through the spyglass.
+			context.getInput().holdKey(com.zacmods.vanillaplus.client.VanillaPlusClient.ZOOM);
+			context.waitTicks(15);
+			if (!context.computeOnClient(client -> client.player.isScoping())) {
+				throw new AssertionError("Holding the Zoom key should look through a spyglass");
+			}
+			context.takeScreenshot("vanillaplus_zoom");
+			context.getInput().releaseKey(com.zacmods.vanillaplus.client.VanillaPlusClient.ZOOM);
+			context.waitTicks(5);
+
+			// Crawl: press the key to crawl (on both sides), press it again to stand up.
+			context.getInput().pressKey(com.zacmods.vanillaplus.client.VanillaPlusClient.CRAWL);
+			context.waitTicks(10);
+			net.minecraft.world.entity.Pose clientPose = context.computeOnClient(client -> client.player.getPose());
+			net.minecraft.world.entity.Pose serverPose = world.getServer().computeOnServer(_ -> world.getConnection().getServerPlayer().getPose());
+			if (clientPose != net.minecraft.world.entity.Pose.SWIMMING || serverPose != net.minecraft.world.entity.Pose.SWIMMING) {
+				throw new AssertionError("The Crawl key should crawl; pose is " + clientPose + " (client), " + serverPose + " (server)");
+			}
+			context.getInput().pressKey(com.zacmods.vanillaplus.client.VanillaPlusClient.CRAWL);
+			context.waitTicks(10);
+			clientPose = context.computeOnClient(client -> client.player.getPose());
+			if (clientPose != net.minecraft.world.entity.Pose.STANDING) {
+				throw new AssertionError("Pressing Crawl again should stand up; pose is " + clientPose);
+			}
+
 			// Trash slot: open the inventory, delete a held item, screenshot the slot showing it.
 			world.getServer().runCommand("give @a minecraft:oak_log 20");
 			context.waitTicks(5);

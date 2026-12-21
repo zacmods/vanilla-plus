@@ -9,6 +9,7 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.VanillaPlusConfig.BloodLevel;
 import com.zacmods.vanillaplus.VanillaPlusConfig.MobHealthDisplay;
 import com.zacmods.vanillaplus.VanillaPlusConfig.WardenDrop;
+import com.zacmods.vanillaplus.VanillaPlusConfig.WitherSkullDrop;
 
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -55,6 +56,7 @@ public class SettingsScreen extends Screen {
 						toggle("wandering_trader", true, () -> c.wanderingTrader, v -> c.wanderingTrader = v),
 						toggle("rainbow_sheep", true, () -> c.rainbowSheepPercent > 0, v -> c.rainbowSheepPercent = v ? Math.max(1, c.rainbowSheepPercent) : 0),
 						new Setting<>("warden_drop", true, WardenDrop.values(), () -> c.wardenDrop, v -> c.wardenDrop = v),
+						new Setting<>("wither_skull_drop", true, WitherSkullDrop.values(), () -> c.witherSkullDrop, v -> c.witherSkullDrop = v),
 						new Setting<>("blood", true, BloodLevel.values(), () -> c.blood, v -> c.blood = v))),
 				new Category("death", List.of(
 						toggle("death_box", true, () -> c.deathBox, v -> c.deathBox = v),
@@ -64,14 +66,16 @@ public class SettingsScreen extends Screen {
 						toggle("fast_leaf_decay", true, () -> c.fastLeafDecay, v -> c.fastLeafDecay = v),
 						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v),
 						toggle("sleep_heals", true, () -> c.sleepHeals, v -> c.sleepHeals = v),
-						toggle("no_crop_trampling", true, () -> c.noCropTrampling, v -> c.noCropTrampling = v))),
+						toggle("no_crop_trampling", true, () -> c.noCropTrampling, v -> c.noCropTrampling = v),
+						toggle("crawl", true, () -> c.crawl, v -> c.crawl = v))),
 				new Category("display", List.of(
 						toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),
 						toggle("clock_24_hour", false, () -> c.clock24Hour, v -> c.clock24Hour = v),
 						toggle("show_game_time", false, () -> c.showGameTime, v -> c.showGameTime = v),
 						toggle("show_coordinates", false, () -> c.showCoordinates, v -> c.showCoordinates = v),
 						new Setting<>("mob_health", false, MobHealthDisplay.values(), () -> c.mobHealth, v -> c.mobHealth = v),
-						toggle("see_through_shield", false, () -> c.seeThroughShield, v -> c.seeThroughShield = v))));
+						toggle("see_through_shield", false, () -> c.seeThroughShield, v -> c.seeThroughShield = v),
+						toggle("zoom", false, () -> c.zoom, v -> c.zoom = v))));
 	}
 
 	private final Screen parent;

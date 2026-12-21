@@ -1,6 +1,7 @@
 package com.zacmods.vanillaplus;
 
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.DeathDrops;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.FrogLegs;
@@ -55,6 +56,10 @@ public class VanillaPlus implements ModInitializer {
 		PayloadTypeRegistry.serverboundPlay().register(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(TrashSlot.Click.TYPE, (payload, context) -> TrashSlot.onClick(context.player()));
+		PayloadTypeRegistry.serverboundPlay().register(Crawling.Request.TYPE, Crawling.Request.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(Crawling.State.TYPE, Crawling.State.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(Crawling.Request.TYPE, (payload, context) -> Crawling.onRequest(context.player(), payload.crawl()));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Crawling.sendAll(handler.getPlayer()));
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			boolean lightTick = server.getTickCount() % 4 == 0;
@@ -74,6 +79,7 @@ public class VanillaPlus implements ModInitializer {
 			XpRepair.forget(handler.getPlayer().getUUID());
 			NightVision.forget(handler.getPlayer().getUUID());
 			TrashSlot.forget(handler.getPlayer().getUUID());
+			Crawling.forget(server, handler.getPlayer().getUUID());
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(HelmetLight::removeAll);
 
@@ -84,9 +90,15 @@ public class VanillaPlus implements ModInitializer {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> MiningEnchantments.afterBreak(level, player, pos, state));
 
 		ServerLivingEntityEvents.AFTER_DEATH.register(DeathDrops::afterDeath);
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayer player) {
+				Crawling.set(player, false);
+			}
+		});
 
-		// Enchantment switches: keep switched-off enchantments out of all loot, and out of the creative menu.
+		// Wither skull drop chance; enchantment switches keep switched-off enchantments out of all loot (and out of the creative menu).
 		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
+			DeathDrops.witherSkull(context, drops);
 			if (EnchantmentSwitches.anyOff()) {
 				drops.replaceAll(stack -> EnchantmentSwitches.clean(stack, context.getLevel().registryAccess(), context.getRandom(), EnchantmentTags.ON_RANDOM_LOOT));
 			}

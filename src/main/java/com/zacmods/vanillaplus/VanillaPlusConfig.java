@@ -62,6 +62,8 @@ public final class VanillaPlusConfig {
 	public boolean noCropTrampling = true;
 	/** Leaves cut off from their tree fall within a couple of seconds. */
 	public boolean fastLeafDecay = true;
+	/** Press the Crawl key (V by default) to crawl, and again to stand up. */
+	public boolean crawl = true;
 
 	// --- Smelting ---
 	/** Blast furnaces smelt sand into glass. Takes effect after /reload or reopening the world. */
@@ -98,6 +100,8 @@ public final class VanillaPlusConfig {
 	// --- Drops ---
 	/** What the Warden drops on top of its usual loot. */
 	public WardenDrop wardenDrop = WardenDrop.NETHER_STAR;
+	/** How often a wither skeleton killed by a player drops its skull. */
+	public WitherSkullDrop witherSkullDrop = WitherSkullDrop.REGULAR;
 
 	// --- Display (client) ---
 	/** Your own raised shield is half see-through in first person. */
@@ -110,6 +114,8 @@ public final class VanillaPlusConfig {
 	/** Where to show mob health: a panel on the side, a bar above the mob, both, or neither. */
 	public MobHealthDisplay mobHealth = MobHealthDisplay.BOTH;
 	public boolean pauseMenuDeathCount = true;
+	/** Hold the Zoom key (Z by default) to look through a spyglass without holding one. */
+	public boolean zoom = true;
 
 	public enum BloodLevel {
 		OFF(0), LOW(1), MEDIUM(2), HIGH(4);
@@ -138,6 +144,20 @@ public final class VanillaPlusConfig {
 		NETHER_STAR, NETHERITE_UPGRADE, NONE
 	}
 
+	public enum WitherSkullDrop {
+		/** Vanilla: 2.5%, plus 1% per level of Looting. */
+		REGULAR(-1.0F),
+		HALF(0.5F),
+		ALWAYS(1.0F);
+
+		/** Chance of a skull, from 0 to 1. Not used for REGULAR. */
+		public final float chance;
+
+		WitherSkullDrop(float chance) {
+			this.chance = chance;
+		}
+	}
+
 	public static VanillaPlusConfig get() {
 		return instance;
 	}
@@ -164,6 +184,9 @@ public final class VanillaPlusConfig {
 		}
 		if (instance.wardenDrop == null) {
 			instance.wardenDrop = WardenDrop.NETHER_STAR;
+		}
+		if (instance.witherSkullDrop == null) {
+			instance.witherSkullDrop = WitherSkullDrop.REGULAR;
 		}
 		instance.clamp();
 		// Writes back any settings added since the file was made.

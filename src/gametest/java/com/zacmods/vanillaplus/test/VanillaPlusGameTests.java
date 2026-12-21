@@ -172,6 +172,23 @@ public class VanillaPlusGameTests {
 		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.NETHER_STAR));
 	}
 
+	@GameTest(structure = ARENA)
+	public void witherSkeletonAlwaysDropsASkullAt100Percent(GameTestHelper helper) {
+		floor(helper, 5);
+		var config = com.zacmods.vanillaplus.VanillaPlusConfig.get();
+		var before = config.witherSkullDrop;
+		ServerPlayer player = player(helper, "SkullTest");
+		var skeleton = helper.spawnWithNoFreeWill(EntityTypes.WITHER_SKELETON, new BlockPos(2, 1, 2));
+		ServerLevel level = helper.getLevel();
+		config.witherSkullDrop = com.zacmods.vanillaplus.VanillaPlusConfig.WitherSkullDrop.ALWAYS;
+		try {
+			skeleton.hurtServer(level, level.damageSources().playerAttack(player), 1000.0F);
+		} finally {
+			config.witherSkullDrop = before;
+		}
+		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.WITHER_SKELETON_SKULL));
+	}
+
 	@GameTest(structure = ARENA, maxTicks = 100)
 	public void deathBoxKeepsItemsUntilTheOwnerOpensIt(GameTestHelper helper) {
 		floor(helper, 3);
