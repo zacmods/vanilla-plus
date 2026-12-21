@@ -29,7 +29,7 @@ import net.minecraft.stats.Stats;
 public class VanillaPlusClient implements ClientModInitializer {
 	/** Repair with XP: fixes Mending items in hand and worn. R by default; change it in Controls. */
 	private static final KeyMapping XP_REPAIR = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_R, KeyMapping.Category.MISC));
+			new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_M, KeyMapping.Category.MISC));
 	/** Crawl: press to crawl, press again to stand up. V by default. */
 	public static final KeyMapping CRAWL = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.Category.MISC));

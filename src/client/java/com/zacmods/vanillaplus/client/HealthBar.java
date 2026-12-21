@@ -1,11 +1,13 @@
 package com.zacmods.vanillaplus.client;
 
+import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityAttachment;
@@ -14,13 +16,16 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * The health bar above mobs: a row of 20 bars in the mob's name-tag line (red for health left, grey for
- * health lost), after the mob's name if it has one. Shown within 16 blocks, for mobs that are hurt or that
+ * The health bar above mobs: a row of 20 small segments in the mob's name-tag line (red for health left, grey
+ * for health lost), after the mob's name if it has one. The segments come from the mod's own tiny font
+ * (assets/zacs_vanillaplus/font/health_bar.json): 2 pixels wide and 3 tall, centered on the line, so the bar is
+ * about a third as tall as a letter. Shown within 16 blocks, for mobs that are hurt or that
  * you're looking at.
  */
 public final class HealthBar {
 	private static final int SEGMENTS = 20;
 	private static final double RANGE_SQ = 16.0 * 16.0;
+	private static final FontDescription FONT = new FontDescription.Resource(VanillaPlus.id("health_bar"));
 
 	private HealthBar() {
 	}
@@ -37,8 +42,8 @@ public final class HealthBar {
 			return;
 		}
 		int filled = Math.clamp(Math.round(SEGMENTS * health / max), health > 0 ? 1 : 0, SEGMENTS);
-		MutableComponent bar = Component.literal("|".repeat(filled)).withStyle(ChatFormatting.RED)
-				.append(Component.literal("|".repeat(SEGMENTS - filled)).withStyle(ChatFormatting.DARK_GRAY));
+		MutableComponent bar = Component.literal("|".repeat(filled)).withStyle(style -> style.withFont(FONT).withColor(ChatFormatting.RED))
+				.append(Component.literal("|".repeat(SEGMENTS - filled)).withStyle(style -> style.withFont(FONT).withColor(ChatFormatting.DARK_GRAY)));
 		state.nameTag = state.nameTag == null ? bar : state.nameTag.copy().append(" ").append(bar);
 		if (state.nameTagAttachment == null) {
 			state.nameTagAttachment = mob.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, mob.getYRot(partialTick));

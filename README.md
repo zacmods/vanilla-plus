@@ -25,7 +25,7 @@ All five turn up in the enchanting table, in loot and from librarians.
 
 ## Everything else
 
-- **Repair with XP**: press R (changeable in Controls) to fix Mending items in your hands and armor
+- **Repair with XP**: press M (changeable in Controls) to fix Mending items in your hands and armor
   with experience, at Mending's rate (1 point = 2 durability).
 - **Crawl**: press V (changeable in Controls) to crawl anywhere, and again to stand up.
   Needs the mod on the server too.
