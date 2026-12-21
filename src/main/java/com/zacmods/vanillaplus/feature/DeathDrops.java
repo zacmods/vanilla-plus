@@ -65,7 +65,7 @@ public final class DeathDrops {
 		if (setting == WitherSkullDrop.REGULAR) {
 			return;
 		}
-		Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
+		Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
 		if (entity == null || entity.getType() != EntityTypes.WITHER_SKELETON || !context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
 			return;
 		}

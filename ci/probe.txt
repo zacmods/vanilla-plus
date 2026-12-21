@@ -1,4 +1,2 @@
-net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterExtract
-net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
-net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseClick
-net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
+net.minecraft.world.level.storage.loot.LootContext
+net.minecraft.world.level.block.BaseEntityBlock
