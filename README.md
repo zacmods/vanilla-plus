@@ -1,4 +1,4 @@
-# Zac's Vanilla+ (Fabric, Minecraft 26.2)
+# Zac's Vanilla+ (Fabric, Minecraft 26.1)
 
 Lots of small quality-of-life tweaks. Nearly everything is a toggle: press **Esc** and click
 **Zac's Vanilla+** (bottom left of the pause menu). Settings are grouped into Enchantments,
