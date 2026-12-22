@@ -1,5 +1,5 @@
 # Builds the mod on every push (or manually from the Actions tab).
-# The finished jar is attached to the run as the "vanilla-plus-jar" artifact.
+# The finished jar is attached to the run as the "chocolate-box-jar" artifact.
 # A short report (compile errors, if any) is also pushed to the "ci/build" branch.
 
 name: build
@@ -87,7 +87,7 @@ jobs:
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: vanilla-plus-jar
+          name: chocolate-box-jar
           path: build/libs/
       - name: fail if the build failed
         if: steps.build.outcome != 'success'
