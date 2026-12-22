@@ -1,11 +1,11 @@
-# Zac's Vanilla+ (Fabric, Minecraft 26.4)
+# Chocolate Box (Fabric, Minecraft 26.4)
 
-Lots of small quality-of-life tweaks. Nearly everything is a toggle: press **Esc** and click
-**Zac's Vanilla+** (bottom left of the pause menu). Settings are grouped into Enchantments,
+An assortment of small quality-of-life treats. Nearly everything is a toggle: press **Esc** and click
+**Chocolate Box** (bottom left of the pause menu). Settings are grouped into Enchantments,
 Items & Crafting, Mobs & Pets, Death, World and Display. Numbers such as the pet guard radius live in
 `config/zacs_vanillaplus.json`.
 
-The name is a placeholder; the mod ID is `zacs_vanillaplus`.
+The mod ID, `zacs_vanillaplus`, comes from its earlier name, Zac's Vanilla+.
 
 ## Enchantments
 
