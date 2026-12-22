@@ -257,7 +257,7 @@ public class VanillaPlusGameTests {
 		BlockPos source = new BlockPos(4, 1, 1);
 		BlockPos plain = new BlockPos(2, 1, 5);   // empty, no frame, closer
 		BlockPos framed = new BlockPos(7, 1, 7);  // empty, framed with stone, farther
-		helper.setBlock(source, Blocks.COPPER_CHEST.asList().getFirst());
+		helper.setBlock(source, Blocks.COPPER_CHEST);
 		helper.setBlock(plain, Blocks.CHEST);
 		helper.setBlock(framed, Blocks.CHEST);
 		ServerLevel level = helper.getLevel();
@@ -527,7 +527,7 @@ public class VanillaPlusGameTests {
 	public void someSheepSpawnRainbow(GameTestHelper helper) {
 		int rainbow = 0;
 		for (int i = 0; i < 400; i++) {
-			var sheep = helper.spawn(EntityType.SHEEP, new BlockPos(1 + i % 10, 1, 1 + i / 40), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
+			var sheep = EntityType.SHEEP.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1 + i % 10, 1, 1 + i / 40)), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
 			if (sheep.hasCustomName() && "jeb_".equals(sheep.getCustomName().getString())) {
 				rainbow++;
 			}
