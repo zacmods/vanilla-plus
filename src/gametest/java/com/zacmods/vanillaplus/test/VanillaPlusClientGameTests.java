@@ -12,7 +12,6 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.animal.feline.Cat;
@@ -38,13 +37,13 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			BlockPos pigPos = context.computeOnClient(client -> BlockPos.containing(client.player.position()).south(3));
 			world.getServer().runOnServer(_ -> {
 				ServerLevel level = world.getConnection().getServerLevel();
-				Pig pig = new Pig(EntityTypes.PIG, level);
+				Pig pig = new Pig(EntityType.PIG, level);
 				pig.snapTo(pigPos.getX() + 0.5, pigPos.getY(), pigPos.getZ() + 0.5, 0, 0);
 				pig.setNoAi(true);
 				pig.setHealth(7.0F);
 				level.addFreshEntity(pig);
 			});
-			world.getConnection().waitForClientboundEntityUpdates(EntityTypes.PIG);
+			world.getConnection().waitForClientboundEntityUpdates(EntityType.PIG);
 			context.getInput().lookAt(pigPos);
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_hud");
@@ -156,11 +155,11 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.waitTicks(20);
 			world.getServer().runOnServer(_ -> {
 				ServerLevel level = world.getConnection().getServerLevel();
-				spawnPet(level, EntityTypes.WOLF, petRow.west(2), world.getConnection().getServerPlayer(), false);
-				spawnPet(level, EntityTypes.WOLF, petRow, world.getConnection().getServerPlayer(), true);
-				spawnPet(level, EntityTypes.CAT, petRow.east(2), world.getConnection().getServerPlayer(), true);
+				spawnPet(level, EntityType.WOLF, petRow.west(2), world.getConnection().getServerPlayer(), false);
+				spawnPet(level, EntityType.WOLF, petRow, world.getConnection().getServerPlayer(), true);
+				spawnPet(level, EntityType.CAT, petRow.east(2), world.getConnection().getServerPlayer(), true);
 			});
-			world.getConnection().waitForClientboundEntityUpdates(EntityTypes.WOLF);
+			world.getConnection().waitForClientboundEntityUpdates(EntityType.WOLF);
 			context.waitTicks(30);
 			context.takeScreenshot("vanillaplus_pets_sit_stay");
 
@@ -168,8 +167,8 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			BlockPos sideRow = petRow.south(8);
 			world.getServer().runOnServer(_ -> {
 				ServerLevel level = world.getConnection().getServerLevel();
-				spawnPet(level, EntityTypes.WOLF, sideRow, world.getConnection().getServerPlayer(), true);
-				spawnPet(level, EntityTypes.WOLF, sideRow.south(2), world.getConnection().getServerPlayer(), false);
+				spawnPet(level, EntityType.WOLF, sideRow, world.getConnection().getServerPlayer(), true);
+				spawnPet(level, EntityType.WOLF, sideRow.south(2), world.getConnection().getServerPlayer(), false);
 			});
 			world.getServer().runCommand("tp @a %d %d %d -90 20".formatted(sideRow.getX() - 3, sideRow.getY(), sideRow.getZ() + 1));
 			context.waitTicks(30);

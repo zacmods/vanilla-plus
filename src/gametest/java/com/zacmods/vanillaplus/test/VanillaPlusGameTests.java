@@ -24,7 +24,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.decoration.ItemFrame;
@@ -153,9 +153,9 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA)
 	public void boomShieldCutsSonicBoomDamage(GameTestHelper helper) {
 		floor(helper, 5);
-		Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 1, 1));
+		Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
 		zombie.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, ModEnchantments.BOOM_SHIELD, 4));
-		Warden warden = helper.spawnWithNoFreeWill(EntityTypes.WARDEN, new BlockPos(3, 1, 3));
+		Warden warden = helper.spawnWithNoFreeWill(EntityType.WARDEN, new BlockPos(3, 1, 3));
 		ServerLevel level = helper.getLevel();
 		float before = zombie.getHealth();
 		zombie.hurtServer(level, level.damageSources().sonicBoom(warden), 10.0F);
@@ -167,7 +167,7 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA)
 	public void wardenDropsANetherStar(GameTestHelper helper) {
 		floor(helper, 5);
-		Warden warden = helper.spawnWithNoFreeWill(EntityTypes.WARDEN, new BlockPos(2, 1, 2));
+		Warden warden = helper.spawnWithNoFreeWill(EntityType.WARDEN, new BlockPos(2, 1, 2));
 		warden.kill(helper.getLevel());
 		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.NETHER_STAR));
 	}
@@ -178,7 +178,7 @@ public class VanillaPlusGameTests {
 		var config = com.zacmods.vanillaplus.VanillaPlusConfig.get();
 		var before = config.witherSkullDrop;
 		ServerPlayer player = player(helper, "SkullTest");
-		var skeleton = helper.spawnWithNoFreeWill(EntityTypes.WITHER_SKELETON, new BlockPos(2, 1, 2));
+		var skeleton = helper.spawnWithNoFreeWill(EntityType.WITHER_SKELETON, new BlockPos(2, 1, 2));
 		ServerLevel level = helper.getLevel();
 		config.witherSkullDrop = com.zacmods.vanillaplus.VanillaPlusConfig.WitherSkullDrop.ALWAYS;
 		try {
@@ -216,7 +216,7 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA)
 	public void sneakRightClickPutsADogOnStay(GameTestHelper helper) {
 		floor(helper, 3);
-		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
+		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
 		ServerPlayer owner = player(helper, "PetTest");
 		dog.tame(owner);
 		owner.setShiftKeyDown(true);
@@ -231,23 +231,23 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA, maxTicks = 300)
 	public void sittingDogGuardsItsSpot(GameTestHelper helper) {
 		floor(helper, 9);
-		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
+		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
 		dog.tame(player(helper, "GuardTest"));
 		dog.setOrderedToSit(true);
 		dog.setInSittingPose(true);
-		Spider spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(5, 1, 5));
+		Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(5, 1, 5));
 		helper.succeedWhen(() -> check(helper, spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the sitting dog hasn't attacked the spider yet"));
 	}
 
 	@GameTest(structure = ARENA, maxTicks = 200)
 	public void catChasesCreepers(GameTestHelper helper) {
 		floor(helper, 9);
-		Cat cat = helper.spawn(EntityTypes.CAT, new BlockPos(1, 1, 1));
+		Cat cat = helper.spawn(EntityType.CAT, new BlockPos(1, 1, 1));
 		cat.tame(player(helper, "CatTest"));
 		cat.setOrderedToSit(true);
 		cat.setInSittingPose(true);
 		Vec3 start = cat.position();
-		helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(6, 1, 6));
+		helper.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(6, 1, 6));
 		helper.succeedWhen(() -> check(helper, cat.position().distanceTo(start) > 1.5, "the cat hasn't gone after the creeper"));
 	}
 
@@ -267,7 +267,7 @@ public class VanillaPlusGameTests {
 		ItemFrame frame = new ItemFrame(level, helper.absolutePos(framed.north()), Direction.NORTH);
 		frame.setItem(new ItemStack(Items.STONE));
 		level.addFreshEntity(frame);
-		helper.spawn(EntityTypes.COPPER_GOLEM, new BlockPos(4, 1, 3));
+		helper.spawn(EntityType.COPPER_GOLEM, new BlockPos(4, 1, 3));
 		helper.succeedWhen(() -> {
 			check(helper, level.getBlockEntity(helper.absolutePos(framed)) instanceof ChestBlockEntity c && !c.isEmpty(), "the golem hasn't filled the framed chest yet");
 			check(helper, level.getBlockEntity(helper.absolutePos(plain)) instanceof ChestBlockEntity c && c.isEmpty(), "the golem used the plain chest");
@@ -326,7 +326,7 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA)
 	public void stayIsSentToPlayers(GameTestHelper helper) {
-		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(1, 1, 1));
+		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
 		ServerPlayer owner = player(helper, "StaySyncTest");
 		dog.tame(owner);
 		Pets.setStay(dog, true);
@@ -516,7 +516,7 @@ public class VanillaPlusGameTests {
 	public void farmlandIsNotTrampled(GameTestHelper helper) {
 		BlockPos farm = new BlockPos(3, 0, 3);
 		helper.setBlock(farm, Blocks.FARMLAND);
-		var zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, farm.above());
+		var zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, farm.above());
 		BlockPos abs = helper.absolutePos(farm);
 		Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getLevel().getBlockState(abs), abs, zombie, 3.0);
 		helper.assertBlockPresent(Blocks.FARMLAND, farm);
@@ -527,7 +527,7 @@ public class VanillaPlusGameTests {
 	public void someSheepSpawnRainbow(GameTestHelper helper) {
 		int rainbow = 0;
 		for (int i = 0; i < 400; i++) {
-			var sheep = helper.spawn(EntityTypes.SHEEP, new BlockPos(1 + i % 10, 1, 1 + i / 40), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
+			var sheep = helper.spawn(EntityType.SHEEP, new BlockPos(1 + i % 10, 1, 1 + i / 40), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
 			if (sheep.hasCustomName() && "jeb_".equals(sheep.getCustomName().getString())) {
 				rainbow++;
 			}
@@ -539,11 +539,11 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA, maxTicks = 600)
 	public void catComesBackAfterChasingWithoutCrashing(GameTestHelper helper) {
-		Cat cat = helper.spawn(EntityTypes.CAT, new BlockPos(2, 1, 2));
+		Cat cat = helper.spawn(EntityType.CAT, new BlockPos(2, 1, 2));
 		cat.tame(player(helper, "CatReturnTest"));
 		cat.setOrderedToSit(true);
 		cat.setInSittingPose(true);
-		var creeper = helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(7, 1, 7));
+		var creeper = helper.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(7, 1, 7));
 		// Once the cat is on its way, take the creeper away, so the cat walks back and finishes its goal.
 		helper.runAfterDelay(60, creeper::discard);
 		helper.runAtTickTime(400, () -> {
@@ -557,12 +557,12 @@ public class VanillaPlusGameTests {
 	public void creepersRunFromGuardingCats(GameTestHelper helper) {
 		BlockPos home = new BlockPos(2, 1, 2);
 		for (int i = 0; i < 3; i++) {
-			Cat cat = helper.spawn(EntityTypes.CAT, home.east(i));
+			Cat cat = helper.spawn(EntityType.CAT, home.east(i));
 			cat.tame(player(helper, "CatsTest" + i));
 			cat.setOrderedToSit(true);
 			cat.setInSittingPose(true);
 		}
-		var creeper = helper.spawn(EntityTypes.CREEPER, new BlockPos(7, 1, 7));
+		var creeper = helper.spawn(EntityType.CREEPER, new BlockPos(7, 1, 7));
 		Vec3 homeAbs = Vec3.atCenterOf(helper.absolutePos(home));
 		double start = creeper.position().distanceTo(homeAbs);
 		helper.succeedWhen(() -> check(helper, creeper.position().distanceTo(homeAbs) > start + 4.0,
@@ -571,10 +571,10 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA, maxTicks = 300)
 	public void petsHealOnTheirOwn(GameTestHelper helper) {
-		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(2, 1, 2));
+		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 2));
 		dog.tame(player(helper, "RegenTest"));
 		dog.setHealth(4.0F);
-		Wolf stray = helper.spawn(EntityTypes.WOLF, new BlockPos(6, 1, 6)); // not a pet: doesn't heal
+		Wolf stray = helper.spawn(EntityType.WOLF, new BlockPos(6, 1, 6)); // not a pet: doesn't heal
 		stray.setHealth(4.0F);
 		helper.runAtTickTime(250, () -> {
 			check(helper, dog.getHealth() >= 5.0F, "the pet should have healed, health " + dog.getHealth());

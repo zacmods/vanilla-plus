@@ -14,7 +14,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -37,7 +36,7 @@ public final class DeathDrops {
 			return;
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
-		if (entity.getType() == EntityTypes.WARDEN) {
+		if (entity.getType() == EntityType.WARDEN) {
 			switch (config.wardenDrop) {
 				case NETHER_STAR -> entity.spawnAtLocation(level, Items.NETHER_STAR);
 				case NETHERITE_UPGRADE -> entity.spawnAtLocation(level, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
@@ -66,7 +65,7 @@ public final class DeathDrops {
 			return;
 		}
 		Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
-		if (entity == null || entity.getType() != EntityTypes.WITHER_SKELETON || !context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
+		if (entity == null || entity.getType() != EntityType.WITHER_SKELETON || !context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
 			return;
 		}
 		drops.removeIf(stack -> stack.is(Items.WITHER_SKELETON_SKULL));
