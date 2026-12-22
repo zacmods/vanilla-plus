@@ -1,5 +1,4 @@
-net.fabricmc.fabric.api.client.gametest.v1.world.TestSingleplayerContext
-net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave
-net.fabricmc.fabric.api.client.gametest.v1.world.TestClientWorldContext
-net.fabricmc.fabric.api.client.gametest.v1.world.TestServerContext
-net.minecraft.gametest.framework.GameTestHelper
+net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection
