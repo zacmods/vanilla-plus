@@ -1,4 +1,4 @@
-net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
-net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
-net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
-net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection
+net.minecraft.world.level.block.TrapDoorBlock
+net.minecraft.world.level.block.FenceGateBlock
+net.minecraft.world.level.block.state.properties.BlockSetType
+net.minecraft.server.level.ServerLevel

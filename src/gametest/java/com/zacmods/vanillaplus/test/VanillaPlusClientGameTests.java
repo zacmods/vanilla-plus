@@ -29,21 +29,21 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder()
 				.adjustSettings(creator -> creator.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL)).create()) {
-			world.getConnection().waitForChunksRender();
+			world.getClientLevel().waitForChunksRender();
 			world.getServer().runCommand("time set 1000");
 			world.getServer().runCommand("gamerule doDaylightCycle false");
 
 			// A pig to look at, for the mob health panel.
 			BlockPos pigPos = context.computeOnClient(client -> BlockPos.containing(client.player.position()).south(3));
-			world.getServer().runOnServer(_ -> {
-				ServerLevel level = world.getConnection().getServerLevel();
+			world.getServer().runOnServer(server -> {
+				ServerLevel level = server.overworld();
 				Pig pig = new Pig(EntityType.PIG, level);
 				pig.snapTo(pigPos.getX() + 0.5, pigPos.getY(), pigPos.getZ() + 0.5, 0, 0);
 				pig.setNoAi(true);
 				pig.setHealth(7.0F);
 				level.addFreshEntity(pig);
 			});
-			world.getConnection().waitForClientboundEntityUpdates(EntityType.PIG);
+			context.waitTicks(20); // let the new entities reach the client
 			context.getInput().lookAt(pigPos);
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_hud");
@@ -73,7 +73,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.getInput().pressKey(com.zacmods.vanillaplus.client.VanillaPlusClient.CRAWL);
 			context.waitTicks(10);
 			net.minecraft.world.entity.Pose clientPose = context.computeOnClient(client -> client.player.getPose());
-			net.minecraft.world.entity.Pose serverPose = world.getServer().computeOnServer(_ -> world.getConnection().getServerPlayer().getPose());
+			net.minecraft.world.entity.Pose serverPose = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getPose());
 			if (clientPose != net.minecraft.world.entity.Pose.SWIMMING || serverPose != net.minecraft.world.entity.Pose.SWIMMING) {
 				throw new AssertionError("The Crawl key should crawl; pose is " + clientPose + " (client), " + serverPose + " (server)");
 			}
@@ -90,8 +90,8 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(context.computeOnClient(client -> client.player)));
 			context.waitTicks(5);
 			context.takeScreenshot("vanillaplus_inventory_trash_empty");
-			world.getServer().runOnServer(_ -> {
-				var p = world.getConnection().getServerPlayer();
+			world.getServer().runOnServer(server -> {
+				var p = server.getPlayerList().getPlayers().getFirst();
 				p.containerMenu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 20));
 				com.zacmods.vanillaplus.feature.TrashSlot.onClick(p);
 			});
@@ -131,8 +131,8 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("vanillaplus_death_screen");
 			context.clickScreenButton("deathScreen.respawn");
 			context.waitForScreen(null);
-			BlockPos box = world.getServer().computeOnServer(_ -> {
-				ServerLevel level = world.getConnection().getServerLevel();
+			BlockPos box = world.getServer().computeOnServer(server -> {
+				ServerLevel level = server.overworld();
 				for (BlockPos pos : BlockPos.betweenClosed(deathPos.offset(-8, -8, -8), deathPos.offset(8, 8, 8))) {
 					if (level.getBlockState(pos).is(DeathBoxes.BLOCK)) {
 						return pos.immutable();
@@ -153,22 +153,22 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			BlockPos petRow = box.east(8);
 			world.getServer().runCommand("tp @a %d %d %d 0 25".formatted(petRow.getX(), petRow.getY(), petRow.getZ() - 4));
 			context.waitTicks(20);
-			world.getServer().runOnServer(_ -> {
-				ServerLevel level = world.getConnection().getServerLevel();
-				spawnPet(level, EntityType.WOLF, petRow.west(2), world.getConnection().getServerPlayer(), false);
-				spawnPet(level, EntityType.WOLF, petRow, world.getConnection().getServerPlayer(), true);
-				spawnPet(level, EntityType.CAT, petRow.east(2), world.getConnection().getServerPlayer(), true);
+			world.getServer().runOnServer(server -> {
+				ServerLevel level = server.overworld();
+				spawnPet(level, EntityType.WOLF, petRow.west(2), server.getPlayerList().getPlayers().getFirst(), false);
+				spawnPet(level, EntityType.WOLF, petRow, server.getPlayerList().getPlayers().getFirst(), true);
+				spawnPet(level, EntityType.CAT, petRow.east(2), server.getPlayerList().getPlayers().getFirst(), true);
 			});
-			world.getConnection().waitForClientboundEntityUpdates(EntityType.WOLF);
+			context.waitTicks(20); // let the new entities reach the client
 			context.waitTicks(30);
 			context.takeScreenshot("vanillaplus_pets_sit_stay");
 
 			// Side view of a dog on Stay next to a dog on Sit.
 			BlockPos sideRow = petRow.south(8);
-			world.getServer().runOnServer(_ -> {
-				ServerLevel level = world.getConnection().getServerLevel();
-				spawnPet(level, EntityType.WOLF, sideRow, world.getConnection().getServerPlayer(), true);
-				spawnPet(level, EntityType.WOLF, sideRow.south(2), world.getConnection().getServerPlayer(), false);
+			world.getServer().runOnServer(server -> {
+				ServerLevel level = server.overworld();
+				spawnPet(level, EntityType.WOLF, sideRow, server.getPlayerList().getPlayers().getFirst(), true);
+				spawnPet(level, EntityType.WOLF, sideRow.south(2), server.getPlayerList().getPlayers().getFirst(), false);
 			});
 			world.getServer().runCommand("tp @a %d %d %d -90 20".formatted(sideRow.getX() - 3, sideRow.getY(), sideRow.getZ() + 1));
 			context.waitTicks(30);

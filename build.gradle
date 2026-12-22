@@ -67,7 +67,7 @@ jar {
 }
 
 // Used by the build workflow to look up Minecraft and Fabric API signatures (javap) for development.
-def probeClasspath = sourceSets.client.compileClasspath + sourceSets.gametest.compileClasspath
+def probeClasspath = sourceSets.client.compileClasspath
 tasks.register('printClasspath') {
 	doLast {
 		println probeClasspath.asPath
