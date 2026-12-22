@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(FarmlandBlock.class)
 abstract class FarmlandBlockMixin {
 	/** No crop trampling: landing on farmland never turns it back into dirt. Fall damage still happens. */
-	@WrapWithCondition(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToBaseBlock(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
-	private boolean zacs_vanillaplus$noTrampling(FarmlandBlock self, Entity entity, BlockState state, Level level, BlockPos pos) {
+	@WrapWithCondition(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToDirt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
+	private boolean zacs_vanillaplus$noTrampling(Entity entity, BlockState state, Level level, BlockPos pos) {
 		return !VanillaPlusConfig.get().noCropTrampling;
 	}
 }
