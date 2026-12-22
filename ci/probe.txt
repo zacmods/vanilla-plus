@@ -1,4 +1,4 @@
-net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterExtract
-net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
-net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseClick
-net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
+net.minecraft.world.level.block.TrapDoorBlock
+net.minecraft.world.level.block.FenceGateBlock
+net.minecraft.world.level.block.state.properties.BlockSetType
+net.minecraft.server.level.ServerLevel
