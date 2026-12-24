@@ -35,7 +35,7 @@ jobs:
       - name: Install a virtual display
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xdotool imagemagick mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+          sudo apt-get install -y -qq xvfb openbox xdotool imagemagick mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
       # Retries if a download server is busy instead of failing outright. A code error stops right away.
       - name: Build
         id: build
@@ -121,10 +121,12 @@ jobs:
           DISPLAY: ':98'
           JAVA_TOOL_OPTIONS: '-Drenderpearl.vulkan.allowcpudevice=true'
         run: |
+          set -o pipefail
           Xvfb :98 -screen 0 1280x720x24 > /dev/null 2>&1 &
           sleep 2
+          openbox > /dev/null 2>&1 &
           TASK=runClientTest; [ "$LOADER" = forge ] && TASK=runGametestClient
-          bash loader-tests/client-test.sh "$LOADER" "$TASK"
+          timeout 900 bash loader-tests/client-test.sh "$LOADER" "$TASK" 2>&1 | tee play.log
       - name: Publish a report
         if: always()
         run: |
@@ -148,6 +150,7 @@ jobs:
           } > out/report.txt
           for log in build server tests client clienttest; do [ -f "$log.log" ] && tail -200 "$log.log" > "out/$log-tail.txt"; done
           ls -la "$LOADER/build/libs" > out/libs.txt 2>&1 || true
+          cp play.log out/ 2>/dev/null || true
           cp clienttest-shots/*.png "$LOADER"/build/libs/*.jar out/ 2>/dev/null || true
           cd out && git init -q && git checkout -q -b "$BRANCH" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "$LOADER report for $GITHUB_SHA" \

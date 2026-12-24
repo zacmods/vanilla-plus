@@ -2,6 +2,7 @@ package com.zacmods.vanillaplus.test;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 import java.util.function.BooleanSupplier;
 
 import com.zacmods.vanillaplus.client.SettingsScreen;
@@ -12,9 +13,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -75,6 +81,17 @@ public final class ClientSmokeTest {
 		}
 	}
 
+	/** Forge asks once per world whether to load one with modded enchantments ("experimental settings"): click yes. */
+	public static void screenOpened(Minecraft client, Screen screen, List<? extends GuiEventListener> widgets) {
+		if (screen instanceof BackupConfirmScreen) {
+			for (GuiEventListener widget : widgets) {
+				if (widget instanceof Button button && button.getMessage().getString().equals(Component.translatable("selectWorld.backupJoinSkipButton").getString())) {
+					click(client, button.getX() + button.getWidth() / 2.0, button.getY() + button.getHeight() / 2.0);
+				}
+			}
+		}
+	}
+
 	private static void plan(Minecraft client) {
 		MinecraftServer server = client.getSingleplayerServer();
 		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("wolf"))
@@ -83,7 +100,10 @@ public final class ClientSmokeTest {
 		step("the world loads", () -> { }, () -> true, 100);
 		step("a dog on Stay is shown lying down", () -> server.execute(() -> {
 			ServerPlayer player = player(server);
-			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "time set 1000");
+			for (String command : new String[] {"time set 1000", "execute at @a run fill ~-6 ~-1 ~-3 ~6 ~-1 ~10 minecraft:smooth_stone",
+					"execute at @a run fill ~-6 ~ ~-3 ~6 ~5 ~10 minecraft:air"}) {
+				server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
+			}
 			player.connection.teleport(player.getX(), player.getY(), player.getZ(), 0.0F, 25.0F);
 			dog.snapTo(player.getX(), player.getY(), player.getZ() + 3.0, 90.0F, 0.0F);
 			dog.tame(player);
@@ -142,12 +162,14 @@ public final class ClientSmokeTest {
 		return client.player.containerMenu.getCarried().getCount() == count && player(server).containerMenu.getCarried().getCount() == count;
 	}
 
-	/** The middle of the trash slot (see TrashSlotWidget), in window pixels. */
+	/** Clicks the middle of the trash slot (see TrashSlotWidget). */
 	private static void clickTrash(Minecraft client) {
 		AbstractContainerScreenAccessor gui = (AbstractContainerScreenAccessor) inventory;
+		click(client, gui.zacs_vanillaplus$left() + gui.zacs_vanillaplus$width() + 11, gui.zacs_vanillaplus$top() + gui.zacs_vanillaplus$height() - 16);
+	}
+
+	private static void click(Minecraft client, double x, double y) {
 		double scale = client.getWindow().getGuiScale();
-		int x = (int) ((gui.zacs_vanillaplus$left() + gui.zacs_vanillaplus$width() + 11) * scale);
-		int y = (int) ((gui.zacs_vanillaplus$top() + gui.zacs_vanillaplus$height() - 16) * scale);
-		ask("CLICK " + x + " " + y);
+		ask("CLICK " + (int) (x * scale) + " " + (int) (y * scale));
 	}
 }
