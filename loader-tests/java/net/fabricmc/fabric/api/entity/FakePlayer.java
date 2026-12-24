@@ -11,6 +11,7 @@ import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.stats.Stat;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.GameType;
 
 /**
  * Stands in for Fabric API's class of the same name, so the same test file compiles on NeoForge and Forge: a
@@ -33,6 +34,7 @@ public class FakePlayer extends ServerPlayer {
 			public void tick() {
 			}
 		};
+		gameMode.changeGameModeForPlayer(GameType.SURVIVAL); // the test world is a creative one
 	}
 
 	@Override
