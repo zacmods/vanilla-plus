@@ -158,8 +158,9 @@ public final class ClientSmokeTest {
 		return client.player.getPose() == pose && player(server).getPose() == pose;
 	}
 
+	/** This many diamonds on the mouse, on both sides, and none in the inventory (where a click beside the trash slot would put them). */
 	private static boolean carried(Minecraft client, MinecraftServer server, int count) {
-		return client.player.containerMenu.getCarried().getCount() == count && player(server).containerMenu.getCarried().getCount() == count;
+		return player(server).getInventory().countItem(Items.DIAMOND) == 0 && client.player.containerMenu.getCarried().getCount() == count && player(server).containerMenu.getCarried().getCount() == count;
 	}
 
 	/** Clicks the middle of the trash slot (see TrashSlotWidget). */
