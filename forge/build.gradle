@@ -50,7 +50,13 @@ minecraft {
 			systemProperty 'zacs_vanillaplus.audit', 'true'
 			mixinConfigs.each { args "--mixin.config=$it" }
 		}
-		register('client')
+		register('client') {
+			// Plays the real game for a minute: see loader-tests/client-test.sh
+			with('gametest') {
+				args '--quickPlaySingleplayer', 'clienttest'
+				systemProperty 'zacs_vanillaplus.clienttest', 'true'
+			}
+		}
 		register('server') {
 			args '--nogui'
 		}

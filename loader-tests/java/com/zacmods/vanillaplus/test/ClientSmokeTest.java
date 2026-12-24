@@ -1,0 +1,153 @@
+package com.zacmods.vanillaplus.test;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.function.BooleanSupplier;
+
+import com.zacmods.vanillaplus.client.SettingsScreen;
+import com.zacmods.vanillaplus.client.mixin.AbstractContainerScreenAccessor;
+import com.zacmods.vanillaplus.feature.Pets;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * Plays a minute of the real game on NeoForge and Forge, to check what the server tests can't: the keys, the
+ * mouse, the screens and the messages between the player's game and the server. (Fabric has its own version,
+ * VanillaPlusClientGameTests.) It asks for key presses, clicks and screenshots by writing "CLIENTTEST ..."
+ * lines to the log, which client-test.sh reads and carries out like a person would.
+ */
+public final class ClientSmokeTest {
+	private static final Logger LOGGER = LoggerFactory.getLogger("clienttest");
+	private static final int GIVE_UP_AFTER = 20 * 60;
+
+	private record Step(String name, Runnable start, BooleanSupplier done, int minTicks) {
+	}
+
+	private static final Deque<Step> STEPS = new ArrayDeque<>();
+	private static Step current;
+	private static int ticks;
+	private static Wolf dog;
+	private static InventoryScreen inventory;
+
+	private ClientSmokeTest() {
+	}
+
+	/** Every client tick. */
+	public static void tick(Minecraft client) {
+		if (current == null && STEPS.isEmpty()) {
+			if (client.player == null || client.level == null || client.getSingleplayerServer() == null || dog != null) {
+				return;
+			}
+			plan(client);
+		}
+		if (current == null) {
+			current = STEPS.poll();
+			ticks = 0;
+			current.start().run();
+			return;
+		}
+		ticks++;
+		if (ticks >= current.minTicks() && current.done().getAsBoolean()) {
+			LOGGER.info("CLIENTTEST PASS {}", current.name());
+			current = null;
+			if (STEPS.isEmpty()) {
+				LOGGER.info("CLIENTTEST DONE");
+			}
+		} else if (ticks > GIVE_UP_AFTER) {
+			LOGGER.error("CLIENTTEST FAIL {}", current.name());
+			LOGGER.info("CLIENTTEST DONE");
+			STEPS.clear();
+			current = null;
+		}
+	}
+
+	private static void plan(Minecraft client) {
+		MinecraftServer server = client.getSingleplayerServer();
+		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("wolf"))
+				.create(server.getPlayerList().getPlayers().getFirst().level(), EntitySpawnReason.COMMAND);
+
+		step("the world loads", () -> { }, () -> true, 100);
+		step("a dog on Stay is shown lying down", () -> server.execute(() -> {
+			ServerPlayer player = player(server);
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "time set 1000");
+			player.connection.teleport(player.getX(), player.getY(), player.getZ(), 0.0F, 25.0F);
+			dog.snapTo(player.getX(), player.getY(), player.getZ() + 3.0, 90.0F, 0.0F);
+			dog.tame(player);
+			Pets.setStay(dog, true);
+			player.level().addFreshEntity(dog);
+		}), () -> dogLies(client), 20);
+		shot("hud_and_dog");
+		step("the dog gets up again", () -> server.execute(() -> Pets.setStay(dog, false)), () -> !dogLies(client), 10);
+
+		step("the Crawl key crawls", () -> ask("KEY v"), () -> pose(client, server, Pose.SWIMMING), 5);
+		step("the Crawl key stands up", () -> ask("KEY v"), () -> pose(client, server, Pose.STANDING), 5);
+
+		step("an item in hand on the inventory screen", () -> {
+			inventory = new InventoryScreen(client.player);
+			client.setScreenAndShow(inventory);
+			server.execute(() -> {
+				player(server).containerMenu.setCarried(new ItemStack(Items.DIAMOND, 3));
+				player(server).containerMenu.sendAllDataToRemote();
+			});
+		}, () -> carried(client, server, 3), 20);
+		step("clicking the trash slot deletes it", () -> clickTrash(client), () -> carried(client, server, 0), 20);
+		shot("trash_slot");
+		step("clicking the trash slot gives it back", () -> clickTrash(client), () -> carried(client, server, 3), 20);
+
+		step("the pause menu opens", () -> client.setScreenAndShow(new PauseScreen(true)), () -> true, 20);
+		shot("pause_menu");
+		step("the settings open", () -> client.setScreenAndShow(new SettingsScreen(new PauseScreen(true))), () -> true, 20);
+		shot("settings");
+	}
+
+	private static void step(String name, Runnable start, BooleanSupplier done, int minTicks) {
+		STEPS.add(new Step(name, start, done, minTicks));
+	}
+
+	private static void shot(String name) {
+		step("screenshot " + name, () -> ask("SHOT " + name), () -> true, 80);
+	}
+
+	private static void ask(String what) {
+		LOGGER.info("CLIENTTEST {}", what);
+	}
+
+	private static ServerPlayer player(MinecraftServer server) {
+		return server.getPlayerList().getPlayers().getFirst();
+	}
+
+	private static boolean dogLies(Minecraft client) {
+		return client.level.getEntity(dog.getId()) instanceof Wolf shown && shown != dog && Pets.isStayingForDisplay(shown);
+	}
+
+	private static boolean pose(Minecraft client, MinecraftServer server, Pose pose) {
+		return client.player.getPose() == pose && player(server).getPose() == pose;
+	}
+
+	private static boolean carried(Minecraft client, MinecraftServer server, int count) {
+		return client.player.containerMenu.getCarried().getCount() == count && player(server).containerMenu.getCarried().getCount() == count;
+	}
+
+	/** The middle of the trash slot (see TrashSlotWidget), in window pixels. */
+	private static void clickTrash(Minecraft client) {
+		AbstractContainerScreenAccessor gui = (AbstractContainerScreenAccessor) inventory;
+		double scale = client.getWindow().getGuiScale();
+		int x = (int) ((gui.zacs_vanillaplus$left() + gui.zacs_vanillaplus$width() + 11) * scale);
+		int y = (int) ((gui.zacs_vanillaplus$top() + gui.zacs_vanillaplus$height() - 16) * scale);
+		ask("CLICK " + x + " " + y);
+	}
+}
