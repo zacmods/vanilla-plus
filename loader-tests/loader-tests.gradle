@@ -1,0 +1,44 @@
+// Runs the Fabric version's server game tests (../src/gametest) on NeoForge and Forge too, as a second little
+// mod that is never part of the released jar. Used by neoforge/build.gradle and forge/build.gradle.
+
+// The game wants a small data file for each test. This writes them from the @GameTest lines in the test file.
+def testFile = file('../src/gametest/java/com/zacmods/vanillaplus/test/VanillaPlusGameTests.java')
+def generatedDir = layout.buildDirectory.dir('generated/test-instances')
+def testInstances = tasks.register('generateTestInstances') {
+	inputs.file(testFile)
+	outputs.dir(generatedDir)
+	doLast {
+		def folder = new File(generatedDir.get().asFile, 'data/zacs_vanillaplus_test/test_instance')
+		folder.deleteDir()
+		folder.mkdirs()
+		def tests = testFile.text =~ /@GameTest\(structure = ARENA(?:, maxTicks = (\d+))?\)\s+public void (\w+)\(/
+		tests.each { all, maxTicks, name ->
+			def id = name.toLowerCase(Locale.ROOT)
+			new File(folder, "${id}.json").text = """{
+	"type": "minecraft:function",
+	"function": "zacs_vanillaplus_test:${id}",
+	"environment": "minecraft:default",
+	"structure": "zacs_vanillaplus_test:arena",
+	"max_ticks": ${maxTicks ?: 20},
+	"padding": 1
+}
+"""
+		}
+		println "Found ${folder.list().length} game tests"
+	}
+}
+
+sourceSets {
+	gametest {
+		java {
+			srcDirs '../src/gametest/java', '../loader-tests/java'
+			exclude '**/VanillaPlusClientGameTests.java' // needs Fabric's client test tools
+		}
+		resources {
+			srcDir '../loader-tests/resources'
+			srcDir testInstances
+		}
+		compileClasspath += sourceSets.main.output
+		runtimeClasspath += sourceSets.main.output
+	}
+}

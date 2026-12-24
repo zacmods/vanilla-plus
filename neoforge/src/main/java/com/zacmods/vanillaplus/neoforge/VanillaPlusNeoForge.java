@@ -147,7 +147,8 @@ public final class VanillaPlusNeoForge implements Platform {
 
 	@Override
 	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
-		return player.connection.hasChannel(type);
+		// No channel: another mod's fake player
+		return player.connection.getConnection().channel() != null && player.connection.hasChannel(type);
 	}
 
 	@Override
