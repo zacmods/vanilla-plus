@@ -12,10 +12,10 @@ for _ in $(seq 1 420); do
 	mapfile -t lines < <(grep -oE 'CLIENTTEST (KEY|CLICK|SHOT|DONE).*|BOOT-TEST EXIT.*' "$LOG")
 	while [ "$handled" -lt "${#lines[@]}" ]; do
 		read -r _ what a b <<< "${lines[$handled]}"; handled=$((handled + 1))
-		window=$(xdotool search --onlyvisible --name Minecraft | tail -1)
+		window=$(xdotool getactivewindow 2>/dev/null || xdotool getwindowfocus) # the game is the only window there is
 		case "$what" in
-			KEY) xdotool windowactivate --sync "$window"; echo "key $a to window $window, focus is on $(xdotool getwindowfocus)"; sleep 0.5; xdotool keydown "$a"; sleep 0.2; xdotool keyup "$a" ;;
-			CLICK) sleep 1; xdotool windowactivate --sync "$window"; echo "click $a $b in window $window"; xdotool mousemove --window "$window" "$a" "$b"; sleep 0.5
+			KEY) echo "key $a to $(xdotool getwindowname "$window")"; sleep 0.5; xdotool keydown "$a"; sleep 0.2; xdotool keyup "$a" ;;
+			CLICK) sleep 1; echo "click $a $b in $(xdotool getwindowname "$window")"; xdotool mousemove --window "$window" "$a" "$b"; sleep 0.5
 				xdotool mousedown 1; sleep 0.2; xdotool mouseup 1; sleep 0.3; xdotool mousemove --window "$window" 5 5 ;;
 			SHOT) sleep 1.5; import -window root "$SHOTS/$a.png" ;;
 			DONE|EXIT) break 2 ;;
