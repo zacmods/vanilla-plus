@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 
-/** Runs on everything any loot table gives. Switched on by data/neoforge/loot_modifiers/global_loot_modifiers.json. */
+/** Runs on everything any loot table gives. Switched on by data/zacs_vanillaplus/loot_modifiers/drops.json. */
 final class DropsModifier implements IGlobalLootModifier {
 	static final MapCodec<DropsModifier> CODEC = MapCodec.unit(new DropsModifier());
 

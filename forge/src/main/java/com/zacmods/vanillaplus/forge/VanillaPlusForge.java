@@ -18,6 +18,7 @@ import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -154,12 +155,15 @@ public final class VanillaPlusForge implements Platform {
 
 	@Override
 	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
-		return channel.isRemotePresent(player.connection.getConnection());
+		Connection connection = player.connection.getConnection();
+		return connection.channel() != null && channel.isRemotePresent(connection); // null: another mod's fake player
 	}
 
 	@Override
 	public void send(ServerPlayer player, CustomPacketPayload payload) {
-		channel.send(payload, player.connection.getConnection());
+		if (canSend(player, payload.type())) {
+			channel.send(payload, player.connection.getConnection());
+		}
 	}
 
 	@Override
