@@ -32,6 +32,13 @@ sourceSets.main {
 	}
 }
 
+apply from: '../loader-tests/loader-tests.gradle'
+
+configurations {
+	gametestImplementation.extendsFrom implementation
+	gametestRuntimeOnly.extendsFrom runtimeOnly
+}
+
 minecraft {
 	// Reads src/main/resources/META-INF/accesstransformer.cfg
 	accessTransformer = true
@@ -47,6 +54,8 @@ minecraft {
 		register('server') {
 			args '--nogui'
 		}
+		// The game tests: ./gradlew -p forge gameTests
+		register('gameTestServer')
 	}
 }
 
@@ -59,6 +68,11 @@ repositories {
 
 dependencies {
 	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.register('gameTests') {
+	description = 'Runs the game tests on a headless server.'
+	dependsOn 'runGametestGameTestServer'
 }
 
 processResources {

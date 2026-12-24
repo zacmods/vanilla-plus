@@ -30,28 +30,46 @@ sourceSets.main {
 	}
 }
 
+apply from: '../loader-tests/loader-tests.gradle'
+
 neoForge {
 	version = project.neo_version
+	addModdingDependenciesTo sourceSets.gametest
+
+	mods {
+		zacs_vanillaplus {
+			sourceSet sourceSets.main
+		}
+		zacs_vanillaplus_test {
+			sourceSet sourceSets.gametest
+		}
+	}
 
 	runs {
 		client {
 			client()
+			loadedMods = [mods.zacs_vanillaplus]
 		}
 		server {
 			server()
 			programArgument '--nogui'
+			loadedMods = [mods.zacs_vanillaplus]
+		}
+		// The game tests: ./gradlew -p neoforge gameTests
+		gameTestServer {
+			type = 'gameTestServer'
+			sourceSet = sourceSets.gametest
 		}
 		configureEach {
 			// Development runs only (the boot test): load every mixin target at startup so a broken mixin fails the test.
 			systemProperty 'zacs_vanillaplus.audit', 'true'
 		}
 	}
+}
 
-	mods {
-		zacs_vanillaplus {
-			sourceSet sourceSets.main
-		}
-	}
+tasks.register('gameTests') {
+	description = 'Runs the game tests on a headless server.'
+	dependsOn 'runGameTestServer'
 }
 
 processResources {
