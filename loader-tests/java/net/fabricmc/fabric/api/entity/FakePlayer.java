@@ -24,7 +24,7 @@ public class FakePlayer extends ServerPlayer {
 
 	private FakePlayer(ServerLevel level, GameProfile profile) {
 		super(level.getServer(), level, profile, ClientInformation.createDefault());
-		connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), this,
+		connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND) { }, this,
 				CommonListenerCookie.createInitial(profile, false)) {
 			@Override
 			public void send(Packet<?> packet) {
