@@ -1,0 +1,200 @@
+Transformer Audit:
+  net.minecraft.client.GameNarrator
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+[20:56:48] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[20:56:48] [Download-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[20:56:48] [Download-1/ERROR] [mojang/RealmsClient]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.2/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:517) ~[forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:162) [forge-26.2-65.1.10.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+Transformer Audit:
+  com.mojang.realmsclient.client.RealmsClient
+    REASON: classloading
+[20:56:49] [Worker-Main-3/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[20:56:49] [Worker-Main-2/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[20:56:49] [Worker-Main-3/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[20:56:50] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[20:56:50] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: UP_TO_DATE Current: 65.1.10 Target: null
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[20:56:51] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.2/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:111) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:102) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) [forge-26.2-65.1.10.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) [?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) [?:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.Minecraft.runTick(Minecraft.java:1184) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.Minecraft.run(Minecraft.java:919) [forge-26.2-65.1.10.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.2/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.2-65.1.10.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.2-65.1.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.2-65.1.10.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.2-65.1.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.2-65.1.10.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.mojang.blaze3d.audio.Library
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.client.sounds.SoundEngine
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.sounds.SoundManager
+    REASON: classloading
+  net.minecraft.server.packs.resources.SimplePreparableReloadListener
+    REASON: classloading
+  net.minecraft.server.packs.resources.SimpleReloadInstance
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[20:56:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[20:56:53] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 1607 recipes
+[20:56:53] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1688 advancements
+[20:56:53] [Render thread/INFO] [clienttest/]: CLIENTTEST CLICK 586 274
+[20:56:55] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+[20:56:55] [Render thread/ERROR] [mojang/Window]: @ Render
+[20:56:55] [Render thread/ERROR] [mojang/Window]: 65547: X11: Standard cursor shape unavailable
+[20:56:55] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.2
+[20:56:55] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:56:56] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[20:56:56] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:56:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:56:56] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:56:56] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.CompoundContainer
+[20:56:56] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[20:56:56] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers
+[20:56:56] [Server thread/INFO] [zacs_vanillaplus/]: Mixin audit finished
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 48 chunks for player spawn...
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:56:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:57:00] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:57:00] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:57:00] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[20:57:01] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 30%
+[20:57:01] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 30%
+[20:57:02] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 58%
+[20:57:02] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 58%
+[20:57:03] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 6957 ms
+[20:57:03] [Render thread/INFO] [ne.mi.co.ForgeHooks/]: Connected to a modded server.
+[20:57:03] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:5927c170] logged in with entity id 11 at (-1.5, 72.0, 3.5)
+[20:57:03] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[20:57:03] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 12, from 10
+[20:57:03] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[20:57:03] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[20:57:03] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[20:57:04] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[20:57:04] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[20:57:05] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[20:57:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 32.
+[20:57:06] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[20:57:08] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS the world loads
+[20:57:08] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[20:57:08] [Server thread/INFO] [minecraft/MinecraftServer]: Set minecraft:overworld to 1000 tick(s)
+[20:57:08] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 182 block(s)
+[20:57:08] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 385 block(s)
+[20:57:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Best Friends Forever]
+[20:57:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Best Friends Forever]
+[20:57:08] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 8 advancements
+[20:57:09] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS a dog on Stay is shown lying down
+[20:57:09] [Render thread/INFO] [clienttest/]: CLIENTTEST SHOT hud_and_dog
+[20:57:13] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS screenshot hud_and_dog
+[20:57:14] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS the dog gets up again
+[20:57:14] [Render thread/INFO] [clienttest/]: CLIENTTEST KEY v
+[20:57:14] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[20:57:15] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS the Crawl key crawls
+[20:57:15] [Render thread/INFO] [clienttest/]: CLIENTTEST KEY v
+[20:57:17] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS the Crawl key stands up
+[20:57:18] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS an item in hand on the inventory screen
+[20:57:18] [Render thread/INFO] [clienttest/]: CLIENTTEST CLICK 624 374
+[20:57:20] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS clicking the trash slot deletes it
+[20:57:20] [Render thread/INFO] [clienttest/]: CLIENTTEST SHOT trash_slot
+[20:57:21] [Render thread/INFO] [minecraft/DynamicUniformStorage]: Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[20:57:24] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS screenshot trash_slot
+[20:57:24] [Render thread/INFO] [clienttest/]: CLIENTTEST CLICK 624 374
+[20:57:26] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS clicking the trash slot gives it back
+[20:57:26] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[20:57:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:57:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:57:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:57:27] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS the pause menu opens
+[20:57:27] [Render thread/INFO] [clienttest/]: CLIENTTEST SHOT pause_menu
+[20:57:31] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS screenshot pause_menu
+[20:57:32] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS the settings open
+[20:57:32] [Render thread/INFO] [clienttest/]: CLIENTTEST SHOT settings
+[20:57:36] [Render thread/INFO] [clienttest/]: CLIENTTEST PASS screenshot settings
+[20:57:36] [Render thread/INFO] [clienttest/]: CLIENTTEST DONE
+BOOT-TEST EXIT 143
