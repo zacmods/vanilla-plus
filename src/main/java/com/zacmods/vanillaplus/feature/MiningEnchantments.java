@@ -12,14 +12,15 @@ import java.util.UUID;
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -39,6 +40,8 @@ import net.minecraft.world.phys.HitResult;
  * Sneak to mine a single block.
  */
 public final class MiningEnchantments {
+	/** Every ore, vanilla or modded: the "c:ores" tag that Fabric, NeoForge and Forge all share. */
+	private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores"));
 	/** True while this class is breaking the extra blocks, so they don't set off more mining. */
 	private static boolean breaking = false;
 	/** The face of the block each player is mining, remembered from just before the block broke. */
@@ -78,7 +81,7 @@ public final class MiningEnchantments {
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		List<BlockPos> extra = List.of();
-		if (state.is(ConventionalBlockTags.ORES) && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
+		if (state.is(ORES) && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
 			extra = vein(level, pos, state.getBlock(), config.veinMinerMaxBlocks - 1);
 		} else if (state.is(BlockTags.LOGS) && ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK) > 0) {
 			extra = vein(level, pos, state.getBlock(), config.lumberjackMaxBlocks - 1);

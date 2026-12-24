@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="${forge_version_range}"
+license="MIT"
+
+[[mods]]
+modId="zacs_vanillaplus"
+version="${version}"
+displayName="Chocolate Box"
+authors="ZacMods"
+logoFile="assets/zacs_vanillaplus/icon.png"
+description='''An assortment of small quality-of-life treats, each one a toggle: new enchantments (Pegasus, Lumen, Boom Shield, Vein Miner, Lumberjack, Area Miner), no more "Too Expensive!" at the anvil, pets that guard and stay, a death box that keeps your items safe, glass from the blast furnace, a clock and mob health on screen, and more.'''
+
+[[dependencies.zacs_vanillaplus]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.zacs_vanillaplus]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
