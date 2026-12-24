@@ -9,7 +9,7 @@ import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import net.fabricmc.loader.api.FabricLoader;
+import com.zacmods.vanillaplus.platform.Platform;
 
 /**
  * Every toggle and number the player can change. Stored in config/zacs_vanillaplus.json.
@@ -20,7 +20,6 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 public final class VanillaPlusConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve(VanillaPlus.MOD_ID + ".json");
 
 	private static VanillaPlusConfig instance = new VanillaPlusConfig();
 
@@ -162,15 +161,20 @@ public final class VanillaPlusConfig {
 		return instance;
 	}
 
+	private static Path file() {
+		return Platform.get().configDir().resolve(VanillaPlus.MOD_ID + ".json");
+	}
+
 	public static void load() {
-		if (Files.exists(FILE)) {
-			try (Reader reader = Files.newBufferedReader(FILE)) {
+		Path file = file();
+		if (Files.exists(file)) {
+			try (Reader reader = Files.newBufferedReader(file)) {
 				VanillaPlusConfig loaded = GSON.fromJson(reader, VanillaPlusConfig.class);
 				if (loaded != null) {
 					instance = loaded;
 				}
 			} catch (IOException | RuntimeException e) {
-				VanillaPlus.LOGGER.warn("Couldn't read {}, using the defaults", FILE, e);
+				VanillaPlus.LOGGER.warn("Couldn't read {}, using the defaults", file, e);
 			}
 		}
 		if (instance.blood == null) {
@@ -194,13 +198,14 @@ public final class VanillaPlusConfig {
 	}
 
 	public static void save() {
+		Path file = file();
 		try {
-			Files.createDirectories(FILE.getParent());
-			try (Writer writer = Files.newBufferedWriter(FILE)) {
+			Files.createDirectories(file.getParent());
+			try (Writer writer = Files.newBufferedWriter(file)) {
 				GSON.toJson(instance, writer);
 			}
 		} catch (IOException e) {
-			VanillaPlus.LOGGER.warn("Couldn't save {}", FILE, e);
+			VanillaPlus.LOGGER.warn("Couldn't save {}", file, e);
 		}
 	}
 

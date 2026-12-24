@@ -1,0 +1,6 @@
+license="MIT"
+
+[[mods]]
+modId="zacs_vanillaplus_test"
+version="1.0.0"
+displayName="Chocolate Box Game Tests"

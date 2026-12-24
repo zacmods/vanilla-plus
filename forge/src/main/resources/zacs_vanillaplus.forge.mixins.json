@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8.5",
+	"package": "com.zacmods.vanillaplus.forge.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"PendingComponentsMixin",
+		"ServerPlayerGameModeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,6 +1,8 @@
-package com.zacmods.vanillaplus;
+package com.zacmods.vanillaplus.fabric;
 
 import com.mojang.serialization.MapCodec;
+import com.zacmods.vanillaplus.VanillaPlus;
+import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import org.jspecify.annotations.Nullable;
 

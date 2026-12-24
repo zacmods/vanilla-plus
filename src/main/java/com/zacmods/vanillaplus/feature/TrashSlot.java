@@ -6,8 +6,7 @@ import java.util.UUID;
 
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
-
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -67,7 +66,7 @@ public final class TrashSlot {
 			return;
 		}
 		menu.broadcastChanges();
-		ServerPlayNetworking.send(player, new Contents(LAST.getOrDefault(player.getUUID(), ItemStack.EMPTY).copy()));
+		Platform.get().send(player, new Contents(LAST.getOrDefault(player.getUUID(), ItemStack.EMPTY).copy()));
 	}
 
 	public static void forget(UUID player) {

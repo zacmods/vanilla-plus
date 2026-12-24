@@ -1,23 +1,16 @@
 package com.zacmods.vanillaplus.client;
 
-import com.zacmods.vanillaplus.VanillaPlus;
-import com.zacmods.vanillaplus.VanillaPlusConfig;
+import java.util.List;
+import java.util.function.Consumer;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
-
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -26,56 +19,62 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.stats.Stats;
 
-public class VanillaPlusClient implements ClientModInitializer {
-	/** Repair with XP: fixes Mending items in hand and worn. R by default; change it in Controls. */
-	private static final KeyMapping XP_REPAIR = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_M, KeyMapping.Category.MISC));
+/** The player's side of the mod, the same on every mod loader. Each loader's client entry point calls these. */
+public final class VanillaPlusClient {
+	/** Repair with XP: fixes Mending items in hand and worn. M by default; change it in Controls. */
+	private static final KeyMapping XP_REPAIR = new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_M, KeyMapping.Category.MISC);
 	/** Crawl: press to crawl, press again to stand up. V by default. */
-	public static final KeyMapping CRAWL = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.Category.MISC));
+	public static final KeyMapping CRAWL = new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.Category.MISC);
 	/** Zoom: hold to look through a spyglass. Z by default. */
-	public static final KeyMapping ZOOM = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.zacs_vanillaplus.zoom", InputConstants.KEY_Z, KeyMapping.Category.MISC));
+	public static final KeyMapping ZOOM = new KeyMapping("key.zacs_vanillaplus.zoom", InputConstants.KEY_Z, KeyMapping.Category.MISC);
+	/** For the loader to register. */
+	public static final List<KeyMapping> KEYS = List.of(XP_REPAIR, CRAWL, ZOOM);
 
-	@Override
-	public void onInitializeClient() {
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			while (XP_REPAIR.consumeClick()) {
-				if (client.player != null && ClientPlayNetworking.canSend(XpRepair.Request.TYPE)) {
-					ClientPlayNetworking.send(XpRepair.Request.INSTANCE);
-				}
-			}
-			while (CRAWL.consumeClick()) {
-				// The server decides (it needs this mod too) and answers with a State, which sets the pose.
-				if (client.player != null && ClientPlayNetworking.canSend(Crawling.Request.TYPE)) {
-					ClientPlayNetworking.send(new Crawling.Request(!Crawling.wantsToCrawl(client.player.getUUID())));
-				}
-			}
-			Zoom.tick(client, ZOOM);
-		});
-		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Crawling.clear());
-		HudElementRegistry.addLast(VanillaPlus.id("info"), InfoHud::extract);
-		TrashSlotWidget.register();
-		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-			if (screen instanceof PauseScreen) {
-				addToPauseMenu(client, screen);
-			}
-		});
+	/** The death count on the pause menu that was opened last, kept up to date by the tick. */
+	private static StringWidget deaths;
+
+	private VanillaPlusClient() {
 	}
 
-	/** Pause menu: how many times you've died (top left) and a button to this mod's settings (bottom left). */
-	private static void addToPauseMenu(Minecraft client, Screen screen) {
+	public static void onTick(Minecraft client) {
+		ClientPlatform network = ClientPlatform.get();
+		while (XP_REPAIR.consumeClick()) {
+			if (client.player != null && network.canSend(XpRepair.Request.TYPE)) {
+				network.send(XpRepair.Request.INSTANCE);
+			}
+		}
+		while (CRAWL.consumeClick()) {
+			// The server decides (it needs this mod too) and answers with a State, which sets the pose.
+			if (client.player != null && network.canSend(Crawling.Request.TYPE)) {
+				network.send(new Crawling.Request(!Crawling.wantsToCrawl(client.player.getUUID())));
+			}
+		}
+		Zoom.tick(client, ZOOM);
+		if (deaths != null) {
+			deaths.setMessage(deathText(client));
+		}
+	}
+
+	/** Left the world. */
+	public static void onDisconnect() {
+		Crawling.clear();
+		TrashSlotWidget.show(net.minecraft.world.item.ItemStack.EMPTY);
+		deaths = null;
+	}
+
+	/** A screen opened or was resized. Pause menu: how many times you've died (top left) and a button to this mod's settings (bottom left). */
+	public static void onScreenInit(Minecraft client, Screen screen, Consumer<AbstractWidget> add) {
+		if (!(screen instanceof PauseScreen)) {
+			return;
+		}
 		if (VanillaPlusConfig.get().pauseMenuDeathCount && client.player != null && client.getConnection() != null) {
 			// Vanilla only sends statistics when asked; the count fills in a moment later.
 			client.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
-			StringWidget deaths = new StringWidget(6, 6, 200, 9, deathText(client), client.font);
-			Screens.getWidgets(screen).add(deaths);
-			ScreenEvents.afterTick(screen).register(s -> deaths.setMessage(deathText(client)));
+			deaths = new StringWidget(6, 6, 200, 9, deathText(client), client.font);
+			add.accept(deaths);
 		}
-		Button settings = Button.builder(Component.translatable("screen.zacs_vanillaplus.settings.button"),
-				b -> client.setScreenAndShow(new SettingsScreen(screen))).bounds(6, screen.height - 26, 98, 20).build();
-		Screens.getWidgets(screen).add(settings);
+		add.accept(Button.builder(Component.translatable("screen.zacs_vanillaplus.settings.button"),
+				b -> client.setScreenAndShow(new SettingsScreen(screen))).bounds(6, screen.height - 26, 98, 20).build());
 	}
 
 	private static Component deathText(Minecraft client) {
