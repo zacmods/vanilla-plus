@@ -1,0 +1,172 @@
+package com.zacmods.vanillaplus.neoforge;
+
+import java.nio.file.Path;
+import java.util.Set;
+
+import com.zacmods.vanillaplus.VanillaPlus;
+import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
+import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
+import com.zacmods.vanillaplus.feature.HelmetLight;
+import com.zacmods.vanillaplus.feature.Pets;
+import com.zacmods.vanillaplus.feature.Stacking;
+import com.zacmods.vanillaplus.feature.TrashSlot;
+import com.zacmods.vanillaplus.feature.XpRepair;
+import com.zacmods.vanillaplus.platform.Platform;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+/** NeoForge's entry point: hooks the mod up to NeoForge's events. */
+@Mod(VanillaPlus.MOD_ID)
+public final class VanillaPlusNeoForge implements Platform {
+	/** Sent to players so the dog can be drawn lying down on Stay. Not saved. */
+	private static final AttachmentType<Boolean> STAY_POSE = AttachmentType.<Boolean>builder(() -> false).sync(ByteBufCodecs.BOOL).build();
+
+	public VanillaPlusNeoForge(IEventBus modBus) {
+		VanillaPlus.init(this);
+
+		modBus.addListener(VanillaPlusNeoForge::register);
+		modBus.addListener(VanillaPlusNeoForge::registerMessages);
+		modBus.addListener(VanillaPlusNeoForge::changeStackSizes);
+		modBus.addListener(VanillaPlusNeoForge::fillCreativeTab);
+
+		IEventBus game = NeoForge.EVENT_BUS;
+		game.addListener((ServerStartedEvent event) -> VanillaPlus.onServerStarted());
+		game.addListener((ServerStoppingEvent event) -> HelmetLight.removeAll(event.getServer()));
+		game.addListener((ServerTickEvent.Post event) -> VanillaPlus.onServerTick(event.getServer()));
+		game.addListener(VanillaPlusNeoForge::onJoin);
+		game.addListener(VanillaPlusNeoForge::onLeave);
+		// Last, so another mod can still call the death off.
+		game.addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> VanillaPlus.onDeath(event.getEntity(), event.getSource()));
+		game.addListener(VanillaPlusNeoForge::onEntityLoad);
+		game.addListener(VanillaPlusNeoForge::onEntityClick);
+		game.addListener(VanillaPlusNeoForge::onEnchantmentLevel);
+	}
+
+	private static void register(RegisterEvent event) {
+		event.register(Registries.BLOCK, DeathBoxes.KEY.identifier(), () -> DeathBoxes.BLOCK);
+		event.register(Registries.BLOCK_ENTITY_TYPE, DeathBoxes.KEY.identifier(), () -> {
+			DeathBoxes.BLOCK_ENTITY = new BlockEntityType<>(DeathBoxBlockEntity::new, Set.of(DeathBoxes.BLOCK));
+			return DeathBoxes.BLOCK_ENTITY;
+		});
+		event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, VanillaPlus.id("stay_pose"), () -> STAY_POSE);
+		event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, VanillaPlus.id("blast_furnace_glass"), () -> SettingCondition.BLAST_FURNACE_GLASS.codec);
+		event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, VanillaPlus.id("uncrafting"), () -> SettingCondition.UNCRAFTING.codec);
+		event.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
+	}
+
+	private static void registerMessages(RegisterPayloadHandlersEvent event) {
+		PayloadRegistrar messages = event.registrar("1").optional();
+		messages.playToServer(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, context) -> XpRepair.onRequest((ServerPlayer) context.player()));
+		messages.playToServer(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, context) -> TrashSlot.onClick((ServerPlayer) context.player()));
+		messages.playToServer(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, context) -> Crawling.onRequest((ServerPlayer) context.player(), payload.crawl()));
+		// What the player's game does with these two is set in VanillaPlusNeoForgeClient.
+		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
+		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC);
+	}
+
+	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
+		Stacking.forEachItem(item -> event.modify(item, (components, context, self) -> components.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE)));
+	}
+
+	/** Enchantment switches: hides books whose enchantments are all switched off. */
+	private static void fillCreativeTab(BuildCreativeModeTabContentsEvent event) {
+		if (EnchantmentSwitches.anyOff()) {
+			event.removeIf(EnchantmentSwitches::onlySwitchedOff, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+		}
+	}
+
+	private static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			Crawling.sendAll(player);
+		}
+	}
+
+	private static void onLeave(PlayerEvent.PlayerLoggedOutEvent event) {
+		if (event.getEntity() instanceof ServerPlayer player) {
+			VanillaPlus.onLeave(player.level().getServer(), player);
+		}
+	}
+
+	private static void onEntityLoad(EntityJoinLevelEvent event) {
+		if (event.getLevel() instanceof ServerLevel level) {
+			Pets.onLoad(event.getEntity(), level);
+		}
+	}
+
+	private static void onEntityClick(PlayerInteractEvent.EntityInteract event) {
+		InteractionResult result = Pets.onInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
+		if (result != InteractionResult.PASS) {
+			event.setCancellationResult(result);
+			event.setCanceled(true);
+		}
+	}
+
+	/** Enchantment switches: NeoForge asks items for their enchantments directly in places, skipping the method EnchantmentHelperMixin changes. */
+	private static void onEnchantmentLevel(GetEnchantmentLevelEvent event) {
+		if (EnchantmentSwitches.anyOff()) {
+			event.getEnchantments().removeIf(EnchantmentSwitches::isOff);
+		}
+	}
+
+	@Override
+	public Path configDir() {
+		return FMLPaths.CONFIGDIR.get();
+	}
+
+	@Override
+	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+		// No channel: another mod's fake player
+		return player.connection.getConnection().channel() != null && player.connection.hasChannel(type);
+	}
+
+	@Override
+	public void send(ServerPlayer player, CustomPacketPayload payload) {
+		PacketDistributor.sendToPlayer(player, payload);
+	}
+
+	@Override
+	public void setStayPose(Entity pet, boolean lying) {
+		if (lying) {
+			pet.setData(STAY_POSE, true);
+		} else {
+			pet.removeData(STAY_POSE);
+		}
+	}
+
+	@Override
+	public boolean hasStayPose(Entity pet) {
+		return Boolean.TRUE.equals(pet.getExistingDataOrNull(STAY_POSE));
+	}
+}

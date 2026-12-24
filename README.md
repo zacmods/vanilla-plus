@@ -1,4 +1,4 @@
-# Chocolate Box (Fabric, Minecraft 26.2)
+# Chocolate Box (Fabric, NeoForge and Forge, Minecraft 26.2)
 
 An assortment of small quality-of-life treats. Nearly everything is a toggle: press **Esc** and click
 **Chocolate Box** (bottom left of the pause menu). Settings are grouped into Enchantments,
@@ -70,3 +70,15 @@ GitHub Actions builds the jar on every push (artifact `vanilla-plus-jar`) and ru
 - a client test that takes screenshots of the on-screen parts.
 
 Short reports are pushed to the `ci/build`, `ci/server`, `ci/client` and `ci/screens` branches.
+
+### NeoForge and Forge
+
+`src` holds the code every loader shares. What Fabric does its own way is in the `fabric` packages there, and the
+NeoForge and Forge versions are in `neoforge/` and `forge/`, each a Gradle build of its own:
+
+    ./gradlew -p neoforge build
+    ./gradlew -p forge build
+
+GitHub Actions builds both on every push (artifacts `neoforge-jar` and `forge-jar`), starts each in a real
+server and client, and pushes a report to a branch such as `ci/neoforge-26.2`. The loader versions are in each
+folder's `gradle.properties`; the mod's own version comes from the main `gradle.properties`.

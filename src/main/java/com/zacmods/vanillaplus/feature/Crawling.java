@@ -6,8 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
-
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -82,19 +81,19 @@ public final class Crawling {
 		boolean changed = crawl ? CRAWLING.add(id) : CRAWLING.remove(id);
 		State state = new State(id, crawl);
 		for (ServerPlayer other : player.level().getServer().getPlayerList().getPlayers()) {
-			if ((changed || other == player) && ServerPlayNetworking.canSend(other, State.TYPE)) {
-				ServerPlayNetworking.send(other, state);
+			if ((changed || other == player) && Platform.get().canSend(other, State.TYPE)) {
+				Platform.get().send(other, state);
 			}
 		}
 	}
 
 	/** A player joined: tell them who is already crawling. */
 	public static void sendAll(ServerPlayer joining) {
-		if (!ServerPlayNetworking.canSend(joining, State.TYPE)) {
+		if (!Platform.get().canSend(joining, State.TYPE)) {
 			return;
 		}
 		for (UUID id : CRAWLING) {
-			ServerPlayNetworking.send(joining, new State(id, true));
+			Platform.get().send(joining, new State(id, true));
 		}
 	}
 
@@ -105,8 +104,8 @@ public final class Crawling {
 		}
 		State state = new State(id, false);
 		for (ServerPlayer other : server.getPlayerList().getPlayers()) {
-			if (!other.getUUID().equals(id) && ServerPlayNetworking.canSend(other, State.TYPE)) {
-				ServerPlayNetworking.send(other, state);
+			if (!other.getUUID().equals(id) && Platform.get().canSend(other, State.TYPE)) {
+				Platform.get().send(other, state);
 			}
 		}
 	}

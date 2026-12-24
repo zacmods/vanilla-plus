@@ -1,0 +1,108 @@
+// The Forge version of the mod. A build of its own, so it never affects the Fabric one. From the repo's folder:
+//   ./gradlew -p forge build
+// It compiles the shared code in ../src (everything outside the "fabric" packages) together with the Forge
+// code here. The mod's version number comes from ../gradle.properties.
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+def shared = new Properties()
+file('../gradle.properties').withInputStream { shared.load(it) }
+
+version = shared.version
+group = shared.group
+
+base {
+	archivesName = 'chocolate-box-forge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+def mixinConfigs = ['zacs_vanillaplus.mixins.json', 'zacs_vanillaplus.client.mixins.json', 'zacs_vanillaplus.forge.mixins.json']
+
+sourceSets.main {
+	java {
+		srcDirs '../src/main/java', '../src/client/java'
+		exclude 'com/zacmods/vanillaplus/fabric/**', 'com/zacmods/vanillaplus/client/fabric/**'
+	}
+	resources {
+		srcDirs '../src/main/resources', '../src/client/resources'
+		exclude 'fabric.mod.json'
+	}
+}
+
+apply from: '../loader-tests/loader-tests.gradle'
+
+configurations {
+	gametestImplementation.extendsFrom implementation
+	gametestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+minecraft {
+	// Opens up a few Minecraft methods the shared code uses.
+	accessTransformers = files('src/main/resources/META-INF/accesstransformer.cfg')
+
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			// Development runs only (the boot test): load every mixin target at startup so a broken mixin fails the test.
+			systemProperty 'zacs_vanillaplus.audit', 'true'
+			mixinConfigs.each { args "--mixin.config=$it" }
+		}
+		register('client') {
+			// Plays the real game for a minute: see loader-tests/client-test.sh
+			with('gametest') {
+				args '--quickPlaySingleplayer', 'clienttest'
+				systemProperty 'zacs_vanillaplus.clienttest', 'true'
+			}
+		}
+		register('server') {
+			args '--nogui'
+		}
+		// The game tests: ./gradlew -p forge gameTests
+		register('gameTestServer')
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.register('gameTests') {
+	description = 'Runs the game tests on a headless server.'
+	dependsOn 'runGametestGameTestServer'
+}
+
+processResources {
+	def values = [version: version, minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range]
+	inputs.properties values
+	filesMatching('META-INF/mods.toml') {
+		expand values
+	}
+	// Forge's copy of Mixin doesn't know the name JAVA_25 yet and would refuse the file. JAVA_21 is the newest
+	// it knows, and it runs Java 25 mixins fine under it.
+	filesMatching('*.mixins.json') {
+		filter { line -> line.replace('JAVA_25', 'JAVA_21') }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+jar {
+	manifest {
+		attributes 'MixinConfigs': mixinConfigs.join(',')
+	}
+	from('../LICENSE') {
+		rename { "${it}_chocolate-box" }
+	}
+}

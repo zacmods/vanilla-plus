@@ -11,5 +11,13 @@
 		{
 			"condition": "zacs_vanillaplus:blast_furnace_glass"
 		}
-	]
+	],
+	"neoforge:conditions": [
+		{
+			"type": "zacs_vanillaplus:blast_furnace_glass"
+		}
+	],
+	"forge:condition": {
+		"type": "zacs_vanillaplus:blast_furnace_glass"
+	}
 }

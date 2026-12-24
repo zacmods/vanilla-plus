@@ -18,7 +18,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
  * On-screen info, top left: the real-world clock, the in-game time of day and your coordinates. Middle left: the health of
  * the mob you're looking at.
  */
-final class InfoHud {
+public final class InfoHud {
 	private static final int WHITE = 0xFFFFFFFF;
 	private static final int GRAY = 0xFFA0A0A0;
 	private static final int BACKGROUND = 0x80000000;
@@ -29,7 +29,7 @@ final class InfoHud {
 	private InfoHud() {
 	}
 
-	static void extract(GuiGraphicsExtractor graphics) {
+	public static void extract(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null) {
 			return;
