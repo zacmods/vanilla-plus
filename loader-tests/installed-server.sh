@@ -1,0 +1,28 @@
+#!/bin/bash
+# Installs real dedicated servers the way players do, puts the finished jar in their mods folder and starts them.
+# The other tests run the mod from its source folders; this one checks the jar itself.
+# Usage: installed-server.sh <neoforge|forge>. The versions come from installed_test_versions in <loader>/gradle.properties.
+LOADER="$1"; ROOT="$PWD"; FAILED=0
+JAR=$(ls "$ROOT/$LOADER"/build/libs/*.jar | head -1)
+for version in $(sed -n 's/^installed_test_versions=//p' "$LOADER/gradle.properties" | tr ',' ' '); do
+	dir="$ROOT/installed/$version"; rm -rf "$dir"; mkdir -p "$dir/mods"; cd "$dir" || exit 1
+	if [ "$LOADER" = neoforge ]; then
+		url="https://maven.neoforged.net/releases/net/neoforged/neoforge/$version/neoforge-$version-installer.jar"
+	else
+		url="https://maven.minecraftforge.net/net/minecraftforge/forge/$version/forge-$version-installer.jar"
+	fi
+	curl -fsSL --retry 3 -o installer.jar "$url" && java -jar installer.jar --installServer > install.log 2>&1 || { echo "FAIL $version: couldn't install the server"; tail -20 install.log; FAILED=1; continue; }
+	cp "$JAR" mods/; echo "eula=true" > eula.txt; printf 'online-mode=false\nserver-port=25599\n' > server.properties
+	echo "-Dzacs_vanillaplus.audit=true" >> user_jvm_args.txt
+	(timeout -k 20 300 bash run.sh nogui > server.log 2>&1 < /dev/null; echo "SERVER EXIT $?" >> server.log) &
+	for _ in $(seq 1 150); do sleep 2; grep -qE 'Mixin audit finished|SERVER EXIT' server.log && break; done
+	pkill -f 'nogui'; sleep 4
+	if grep -q 'Mixin audit finished' server.log && ! grep -qE 'InvalidInjection|InvalidMixin|MixinApplyError|MixinTransformerError|Crash Report' server.log \
+		&& ! grep -E '/(ERROR|WARN)\]' server.log | grep zacs_vanillaplus | grep -qiE "fail|couldn|invalid|unknown|missing"; then
+		echo "PASS $(basename "$JAR") on $LOADER $version"
+	else
+		echo "FAIL $(basename "$JAR") on $LOADER $version"; grep -vE '^\s+at ' server.log | tail -40; FAILED=1
+	fi
+	cd "$ROOT" || exit 1
+done
+exit $FAILED
