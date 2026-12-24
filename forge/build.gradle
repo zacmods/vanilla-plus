@@ -33,6 +33,9 @@ sourceSets.main {
 }
 
 minecraft {
+	// Reads src/main/resources/META-INF/accesstransformer.cfg
+	accessTransformer = true
+
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir('run')
