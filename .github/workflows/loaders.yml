@@ -127,6 +127,13 @@ jobs:
           openbox > /dev/null 2>&1 &
           TASK=runClientTest; [ "$LOADER" = forge ] && TASK=runGametestClient
           timeout 900 bash loader-tests/client-test.sh "$LOADER" "$TASK" 2>&1 | tee play.log
+      - name: Start installed servers with the finished jar
+        id: installed
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          bash loader-tests/installed-server.sh "$LOADER" 2>&1 | tee installed.log
       - name: Publish a report
         if: always()
         run: |
@@ -135,7 +142,7 @@ jobs:
           mkdir -p out
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME, $LOADER $MC"
-            echo "build ${{ steps.build.outcome }}, server ${{ steps.server.outcome }}, game tests ${{ steps.tests.outcome }}, client ${{ steps.client.outcome }}, client test ${{ steps.play.outcome }}"
+            echo "build ${{ steps.build.outcome }}, server ${{ steps.server.outcome }}, game tests ${{ steps.tests.outcome }}, client ${{ steps.client.outcome }}, client test ${{ steps.play.outcome }}, installed servers ${{ steps.installed.outcome }}"
             echo "---- build ----"
             grep -E "error:|What went wrong|FAILURE|Could not" -A6 build.log | head -600 || true
             if [ -f tests.log ]; then
@@ -150,7 +157,7 @@ jobs:
           } > out/report.txt
           for log in build server tests client clienttest; do [ -f "$log.log" ] && tail -200 "$log.log" > "out/$log-tail.txt"; done
           ls -la "$LOADER/build/libs" > out/libs.txt 2>&1 || true
-          cp play.log out/ 2>/dev/null || true
+          cp play.log installed.log out/ 2>/dev/null || true
           cp clienttest-shots/*.png "$LOADER"/build/libs/*.jar out/ 2>/dev/null || true
           cd out && git init -q && git checkout -q -b "$BRANCH" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "$LOADER report for $GITHUB_SHA" \
@@ -162,5 +169,5 @@ jobs:
           name: ${{ matrix.loader }}-jar
           path: ${{ matrix.loader }}/build/libs/
       - name: Fail if anything went wrong
-        if: steps.build.outcome != 'success' || steps.server.outcome != 'success' || steps.tests.outcome != 'success' || steps.client.outcome != 'success' || steps.play.outcome != 'success'
+        if: steps.build.outcome != 'success' || steps.server.outcome != 'success' || steps.tests.outcome != 'success' || steps.client.outcome != 'success' || steps.play.outcome != 'success' || steps.installed.outcome != 'success'
         run: exit 1
