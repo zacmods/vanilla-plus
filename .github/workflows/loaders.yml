@@ -1,0 +1,132 @@
+# The NeoForge and Forge versions: builds each jar, then starts it in a real dedicated server and a real
+# client (on a virtual display), and fails on a crash or on a mixin or data error of this mod.
+# The jars are attached to the run ("neoforge-jar" and "forge-jar"). Each job also pushes a short report to its
+# own branch, such as ci/neoforge-26.4.
+
+on:
+  push:
+  workflow_dispatch:
+
+name: NeoForge and Forge
+
+permissions:
+  contents: write
+
+env:
+  MOD_ID: zacs_vanillaplus
+
+jobs:
+  loader:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [neoforge, forge]
+    env:
+      LOADER: ${{ matrix.loader }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+      # Retries if a download server is busy instead of failing outright. A code error stops right away.
+      - name: Build
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          for attempt in 1 2 3; do
+            if ./gradlew -p "$LOADER" build --console=plain 2>&1 | tee build.log; then
+              ls -la "$LOADER/build/libs"
+              exit 0
+            fi
+            if grep -q "Compilation failed" build.log; then exit 1; fi
+            echo "Build attempt $attempt failed; waiting 60 seconds before retrying..."
+            sleep 60
+          done
+          exit 1
+      - name: Boot a dedicated server
+        id: server
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p "$LOADER/run"
+          echo "eula=true" > "$LOADER/run/eula.txt"
+          printf 'online-mode=false\n' > "$LOADER/run/server.properties"
+          (timeout -k 30 600 ./gradlew -p "$LOADER" runServer --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
+          for i in $(seq 1 280); do
+            grep -qE 'Done \([0-9.]+s\)|BOOT-TEST EXIT' server.log && break
+            sleep 2
+          done
+          for i in $(seq 1 30); do grep -qE 'Mixin audit finished|BOOT-TEST EXIT' server.log && break; sleep 2; done
+          pkill java || true
+          sleep 5
+          grep -qE 'Done \([0-9.]+s\)' server.log || { echo "Server never finished starting"; tail -80 server.log; exit 1; }
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report' server.log; then echo "Mixin error or crash"; exit 1; fi
+          grep -q 'Mixin audit finished' server.log || { echo "The mixin check never finished"; exit 1; }
+          if grep -E '/(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}'s data"; exit 1; fi
+          echo "Server started cleanly"
+      - name: Boot a client to the title screen
+        id: client
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+        run: |
+          mkdir -p "$LOADER/run"
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > "$LOADER/run/options.txt"
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          (timeout -k 30 900 ./gradlew -p "$LOADER" runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
+          for i in $(seq 1 400); do
+            grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT' client.log && break
+            sleep 2
+          done
+          for i in $(seq 1 30); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
+          ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
+          pkill java || true
+          sleep 5
+          grep -qE 'Created: .*textures/atlas' client.log || { echo "Client never finished loading"; tail -80 client.log; exit 1; }
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report' client.log; then echo "Mixin error or crash"; exit 1; fi
+          [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
+          if grep -E '/(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}'s assets"; exit 1; fi
+          echo "Client loaded cleanly"
+      - name: Publish a report
+        if: always()
+        run: |
+          MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
+          BRANCH="ci/$LOADER-$MC"
+          mkdir -p out
+          {
+            echo "commit $GITHUB_SHA on $GITHUB_REF_NAME, $LOADER $MC"
+            echo "build ${{ steps.build.outcome }}, server ${{ steps.server.outcome }}, client ${{ steps.client.outcome }}"
+            echo "---- build ----"
+            grep -E "error:|What went wrong|FAILURE|Could not" -A6 build.log | head -600 || true
+            for side in server client; do
+              [ -f "$side.log" ] || continue
+              echo "---- $side ----"
+              grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at com\.zacmods|zacs_vanillaplus' "$side.log" | head -250 || true
+            done
+          } > out/report.txt
+          for log in build server client; do [ -f "$log.log" ] && tail -200 "$log.log" > "out/$log-tail.txt"; done
+          ls -la "$LOADER/build/libs" > out/libs.txt 2>&1 || true
+          cd out && git init -q && git checkout -q -b "$BRANCH" && git add . \
+            && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "$LOADER report for $GITHUB_SHA" \
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$BRANCH"
+      - name: Attach the jar
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.loader }}-jar
+          path: ${{ matrix.loader }}/build/libs/
+      - name: Fail if anything went wrong
+        if: steps.build.outcome != 'success' || steps.server.outcome != 'success' || steps.client.outcome != 'success'
+        run: exit 1
