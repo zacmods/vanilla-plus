@@ -36,6 +36,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -81,14 +82,13 @@ public final class VanillaPlusForge implements Platform {
 		PlayerEvent.PlayerLoggedInEvent.BUS.addListener(VanillaPlusForge::onJoin);
 		PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(VanillaPlusForge::onLeave);
 		PlayerEvent.StartTracking.BUS.addListener(VanillaPlusForge::onStartTracking);
-		// The two-part kind of listener runs after all others, once it's certain nothing called the event off.
-		LivingDeathEvent.BUS.addListener((event, cancelled) -> {
-			if (!cancelled) {
-				VanillaPlus.onDeath(event.getEntity(), event.getSource());
-			}
+		// Last, so another mod can still call these off. (Not Forge's "monitor" listeners: builds older than
+		// late November 2026 skip those when nothing else listens to the event.)
+		LivingDeathEvent.BUS.addListener(Priority.LOWEST, event -> {
+			VanillaPlus.onDeath(event.getEntity(), event.getSource());
 		});
-		EntityJoinLevelEvent.BUS.addListener((event, cancelled) -> {
-			if (!cancelled && event.getLevel() instanceof ServerLevel level) {
+		EntityJoinLevelEvent.BUS.addListener(Priority.LOWEST, event -> {
+			if (event.getLevel() instanceof ServerLevel level) {
 				Pets.onLoad(event.getEntity(), level);
 			}
 		});
