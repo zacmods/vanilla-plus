@@ -1,0 +1,6 @@
+plugins {
+	// Downloads the older Java that Forge's own launch tool runs on, if you don't have it.
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'chocolate-box-forge'
