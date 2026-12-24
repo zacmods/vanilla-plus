@@ -4,10 +4,6 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.client.mixin.AbstractContainerScreenAccessor;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -27,26 +23,27 @@ public final class TrashSlotWidget {
 	private TrashSlotWidget() {
 	}
 
-	public static void register() {
-		ClientPlayNetworking.registerGlobalReceiver(TrashSlot.Contents.TYPE, (payload, context) -> shown = payload.stack());
-		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-			if (!(screen instanceof AbstractContainerScreen<?>) || screen instanceof CreativeModeInventoryScreen) {
-				return;
-			}
-			ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> draw(s, graphics));
-			ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> {
-				if (active() && inside(s, event.x(), event.y())) {
-					ClientPlayNetworking.send(TrashSlot.Click.INSTANCE);
-					return false; // the click was ours
-				}
-				return true;
-			});
-		});
-		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> shown = ItemStack.EMPTY);
+	/** Whether this screen gets a trash slot. */
+	public static boolean appliesTo(Screen screen) {
+		return screen instanceof AbstractContainerScreen<?> && !(screen instanceof CreativeModeInventoryScreen);
+	}
+
+	/** The server says what the slot now holds. */
+	public static void show(ItemStack stack) {
+		shown = stack;
+	}
+
+	/** A mouse click on a screen that has a trash slot. True if the click was ours. */
+	public static boolean click(Screen screen, double mouseX, double mouseY) {
+		if (active() && inside(screen, mouseX, mouseY)) {
+			ClientPlatform.get().send(TrashSlot.Click.INSTANCE);
+			return true;
+		}
+		return false;
 	}
 
 	private static boolean active() {
-		return VanillaPlusConfig.get().trashSlot && ClientPlayNetworking.canSend(TrashSlot.Click.TYPE);
+		return VanillaPlusConfig.get().trashSlot && ClientPlatform.get().canSend(TrashSlot.Click.TYPE);
 	}
 
 	private static int x(Screen screen) {
@@ -65,7 +62,8 @@ public final class TrashSlotWidget {
 		return mouseX >= x && mouseX < x + SIZE && mouseY >= y && mouseY < y + SIZE;
 	}
 
-	private static void draw(Screen screen, GuiGraphicsExtractor graphics) {
+	/** Drawn after the screen itself. */
+	public static void draw(Screen screen, GuiGraphicsExtractor graphics) {
 		if (!active()) {
 			return;
 		}
