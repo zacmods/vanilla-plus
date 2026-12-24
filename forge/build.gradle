@@ -40,8 +40,8 @@ configurations {
 }
 
 minecraft {
-	// Reads src/main/resources/META-INF/accesstransformer.cfg
-	accessTransformer = true
+	// Opens up a few Minecraft methods the shared code uses.
+	accessTransformers = files('src/main/resources/META-INF/accesstransformer.cfg')
 
 	runs {
 		configureEach {
