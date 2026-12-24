@@ -10,13 +10,9 @@ import com.zacmods.vanillaplus.Experience;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -50,6 +46,7 @@ public final class DeathBoxes {
 			.mapColor(MapColor.COLOR_RED)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()); // unbreakable blocks can't be pushed by pistons either
+	/** Made and registered by each loader's entry point, together with BLOCK. */
 	public static BlockEntityType<DeathBoxBlockEntity> BLOCK_ENTITY;
 
 	private static final String LABEL_TAG = "zacs_vanillaplus.death_box_label";
@@ -60,12 +57,6 @@ public final class DeathBoxes {
 	private static final Set<UUID> XP_STORED = new HashSet<>();
 
 	private DeathBoxes() {
-	}
-
-	public static void register() {
-		Registry.register(BuiltInRegistries.BLOCK, KEY, BLOCK);
-		BLOCK_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, KEY.identifier(),
-				FabricBlockEntityTypeBuilder.create(DeathBoxBlockEntity::new, BLOCK).build());
 	}
 
 	/**

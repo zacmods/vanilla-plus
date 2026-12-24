@@ -1,0 +1,32 @@
+license="MIT"
+
+[[mods]]
+modId="zacs_vanillaplus"
+version="${version}"
+displayName="Chocolate Box"
+authors="ZacMods"
+iconFile="assets/zacs_vanillaplus/icon.png"
+description='''An assortment of small quality-of-life treats, each one a toggle: new enchantments (Pegasus, Lumen, Boom Shield, Vein Miner, Lumberjack, Area Miner), no more "Too Expensive!" at the anvil, pets that guard and stay, a death box that keeps your items safe, glass from the blast furnace, a clock and mob health on screen, and more.'''
+
+[[mixins]]
+config="zacs_vanillaplus.mixins.json"
+
+[[mixins]]
+config="zacs_vanillaplus.client.mixins.json"
+
+[[mixins]]
+config="zacs_vanillaplus.neoforge.mixins.json"
+
+[[dependencies.zacs_vanillaplus]]
+modId="neoforge"
+type="required"
+versionRange="${neo_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.zacs_vanillaplus]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

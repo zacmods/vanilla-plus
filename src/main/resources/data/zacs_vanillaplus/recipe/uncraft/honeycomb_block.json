@@ -12,5 +12,13 @@
 		{
 			"condition": "zacs_vanillaplus:uncrafting"
 		}
-	]
+	],
+	"neoforge:conditions": [
+		{
+			"type": "zacs_vanillaplus:uncrafting"
+		}
+	],
+	"forge:condition": {
+		"type": "zacs_vanillaplus:uncrafting"
+	}
 }
