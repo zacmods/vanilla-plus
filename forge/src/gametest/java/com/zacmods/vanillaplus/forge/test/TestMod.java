@@ -6,6 +6,7 @@ import com.zacmods.vanillaplus.test.LoaderTests;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -23,6 +24,7 @@ public final class TestMod {
 		});
 		if (FMLEnvironment.dist == Dist.CLIENT && Boolean.getBoolean("zacs_vanillaplus.clienttest")) {
 			TickEvent.ClientTickEvent.Post.BUS.addListener(event -> ClientSmokeTest.tick(Minecraft.getInstance()));
+			ScreenEvent.Init.Post.BUS.addListener(event -> ClientSmokeTest.screenOpened(Minecraft.getInstance(), event.getScreen(), event.getListenersList()));
 		}
 	}
 }
