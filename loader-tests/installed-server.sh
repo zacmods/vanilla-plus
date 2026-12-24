@@ -13,11 +13,12 @@ for version in $(sed -n 's/^installed_test_versions=//p' "$LOADER/gradle.propert
 	fi
 	curl -fsSL --retry 3 -o installer.jar "$url" && java -jar installer.jar --installServer > install.log 2>&1 || { echo "FAIL $version: couldn't install the server"; tail -20 install.log; FAILED=1; continue; }
 	cp "$JAR" mods/; echo "eula=true" > eula.txt; printf 'online-mode=false\nserver-port=25599\n' > server.properties
-	echo "-Dzacs_vanillaplus.audit=true" >> user_jvm_args.txt
+	printf '\n-Dzacs_vanillaplus.audit=true\n' >> user_jvm_args.txt # the file may not end in a new line
 	(timeout -k 20 300 bash run.sh nogui > server.log 2>&1 < /dev/null; echo "SERVER EXIT $?" >> server.log) &
 	for _ in $(seq 1 150); do sleep 2; grep -qE 'Mixin audit finished|SERVER EXIT' server.log && break; done
 	pkill -f 'nogui'; sleep 4
-	if grep -q 'Mixin audit finished' server.log && ! grep -qE 'InvalidInjection|InvalidMixin|MixinApplyError|MixinTransformerError|Crash Report' server.log \
+	[ -f config/zacs_vanillaplus.json ] || echo "The mod didn't load: it never wrote its settings file"
+	if [ -f config/zacs_vanillaplus.json ] && grep -q 'Mixin audit finished' server.log && ! grep -qE 'InvalidInjection|InvalidMixin|MixinApplyError|MixinTransformerError|Crash Report' server.log \
 		&& ! grep -E '/(ERROR|WARN)\]' server.log | grep zacs_vanillaplus | grep -qiE "fail|couldn|invalid|unknown|missing"; then
 		echo "PASS $(basename "$JAR") on $LOADER $version"
 	else
