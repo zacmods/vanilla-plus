@@ -60,6 +60,13 @@ neoForge {
 			type = 'gameTestServer'
 			sourceSet = sourceSets.gametest
 		}
+		// Plays the real game for a minute: see loader-tests/client-test.sh
+		clientTest {
+			client()
+			sourceSet = sourceSets.gametest
+			programArguments.addAll '--quickPlaySingleplayer', 'clienttest'
+			systemProperty 'zacs_vanillaplus.clienttest', 'true'
+		}
 		configureEach {
 			// Development runs only (the boot test): load every mixin target at startup so a broken mixin fails the test.
 			systemProperty 'zacs_vanillaplus.audit', 'true'
