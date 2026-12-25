@@ -100,7 +100,7 @@ public final class ClientSmokeTest {
 		step("the world loads", () -> { }, () -> true, 100);
 		step("a dog on Stay is shown lying down", () -> server.execute(() -> {
 			ServerPlayer player = player(server);
-			for (String command : new String[] {"gamemode survival @a", "time set 1000", "execute at @a run fill ~-6 ~-1 ~-3 ~6 ~-1 ~10 minecraft:smooth_stone",
+			for (String command : new String[] {"gamemode survival @a", "time set 1000", "execute at @a positioned over motion_blocking run tp @a ~ ~ ~", "execute at @a run fill ~-6 ~-1 ~-3 ~6 ~-1 ~10 minecraft:smooth_stone",
 					"execute at @a run fill ~-6 ~ ~-3 ~6 ~5 ~10 minecraft:air"}) {
 				server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
 			}
