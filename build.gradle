@@ -20,7 +20,10 @@ loom {
 	runs {
 		configureEach {
 			// Development runs only (the boot test): load every mixin target at startup so a broken mixin fails the test.
-			vmArg "-Dzacs_vanillaplus.audit=true"
+			// Not in the screenshot test: the world then sometimes never opens.
+			if (name != 'clientGameTest') {
+				vmArg "-Dzacs_vanillaplus.audit=true"
+			}
 		}
 	}
 }
