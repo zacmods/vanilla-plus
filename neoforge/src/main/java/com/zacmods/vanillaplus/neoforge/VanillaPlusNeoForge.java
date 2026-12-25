@@ -1,8 +1,10 @@
 package com.zacmods.vanillaplus.neoforge;
 
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
@@ -18,12 +20,12 @@ import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -31,7 +33,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
@@ -52,8 +53,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 /** NeoForge's entry point: hooks the mod up to NeoForge's events. */
 @Mod(VanillaPlus.MOD_ID)
 public final class VanillaPlusNeoForge implements Platform {
-	/** Sent to players so the dog can be drawn lying down on Stay. Not saved. */
-	private static final AttachmentType<Boolean> STAY_POSE = AttachmentType.<Boolean>builder(() -> false).sync(ByteBufCodecs.BOOL).build();
+	/** The player's game only: the pets the server says are lying down. */
+	static final Set<Entity> LYING = Collections.newSetFromMap(new WeakHashMap<>());
 
 	public VanillaPlusNeoForge(IEventBus modBus) {
 		VanillaPlus.init(this);
@@ -69,6 +70,7 @@ public final class VanillaPlusNeoForge implements Platform {
 		game.addListener((ServerTickEvent.Post event) -> VanillaPlus.onServerTick(event.getServer()));
 		game.addListener(VanillaPlusNeoForge::onJoin);
 		game.addListener(VanillaPlusNeoForge::onLeave);
+		game.addListener(VanillaPlusNeoForge::onStartTracking);
 		// Last, so another mod can still call the death off.
 		game.addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> VanillaPlus.onDeath(event.getEntity(), event.getSource()));
 		game.addListener(VanillaPlusNeoForge::onEntityLoad);
@@ -82,7 +84,6 @@ public final class VanillaPlusNeoForge implements Platform {
 			DeathBoxes.BLOCK_ENTITY = new BlockEntityType<>(DeathBoxBlockEntity::new, Set.of(DeathBoxes.BLOCK));
 			return DeathBoxes.BLOCK_ENTITY;
 		});
-		event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, VanillaPlus.id("stay_pose"), () -> STAY_POSE);
 		event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, VanillaPlus.id("blast_furnace_glass"), () -> SettingCondition.BLAST_FURNACE_GLASS.codec);
 		event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, VanillaPlus.id("uncrafting"), () -> SettingCondition.UNCRAFTING.codec);
 		event.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
@@ -93,9 +94,10 @@ public final class VanillaPlusNeoForge implements Platform {
 		messages.playToServer(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, context) -> XpRepair.onRequest((ServerPlayer) context.player()));
 		messages.playToServer(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, context) -> TrashSlot.onClick((ServerPlayer) context.player()));
 		messages.playToServer(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, context) -> Crawling.onRequest((ServerPlayer) context.player(), payload.crawl()));
-		// What the player's game does with these two is set in VanillaPlusNeoForgeClient.
+		// What the player's game does with these is set in VanillaPlusNeoForgeClient.
 		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
 		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC);
+		messages.playToClient(StayPose.TYPE, StayPose.CODEC);
 	}
 
 	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
@@ -128,6 +130,17 @@ public final class VanillaPlusNeoForge implements Platform {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			VanillaPlus.onLeave(player.level().getServer(), player);
 		}
+	}
+
+	/** A pet came into a player's view: tell their game if it's lying down. */
+	private static void onStartTracking(PlayerEvent.StartTracking event) {
+		if (event.getEntity() instanceof ServerPlayer player && isStaying(event.getTarget()) && Platform.get().canSend(player, StayPose.TYPE)) {
+			Platform.get().send(player, new StayPose(event.getTarget().getId(), true));
+		}
+	}
+
+	private static boolean isStaying(Entity entity) {
+		return entity instanceof TamableAnimal pet && Pets.isPet(pet) && Pets.isStaying(pet);
 	}
 
 	private static void onEntityLoad(EntityJoinLevelEvent event) {
@@ -169,15 +182,17 @@ public final class VanillaPlusNeoForge implements Platform {
 
 	@Override
 	public void setStayPose(Entity pet, boolean lying) {
-		if (lying) {
-			pet.setData(STAY_POSE, true);
-		} else {
-			pet.removeData(STAY_POSE);
+		if (pet.level() instanceof ServerLevel level) {
+			for (ServerPlayer player : level.players()) {
+				if (canSend(player, StayPose.TYPE)) {
+					send(player, new StayPose(pet.getId(), lying));
+				}
+			}
 		}
 	}
 
 	@Override
 	public boolean hasStayPose(Entity pet) {
-		return Boolean.TRUE.equals(pet.getExistingDataOrNull(STAY_POSE));
+		return pet.level().isClientSide() ? LYING.contains(pet) : isStaying(pet);
 	}
 }

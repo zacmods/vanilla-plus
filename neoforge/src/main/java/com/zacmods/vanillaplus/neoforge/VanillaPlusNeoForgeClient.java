@@ -11,6 +11,7 @@ import com.zacmods.vanillaplus.feature.TrashSlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -33,6 +34,7 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 		modBus.addListener((RegisterClientPayloadHandlersEvent event) -> {
 			event.register(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 			event.register(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
+			event.register(StayPose.TYPE, (payload, context) -> applyStayPose(payload));
 		});
 
 		IEventBus game = NeoForge.EVENT_BUS;
@@ -49,6 +51,19 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 				event.setCanceled(true); // the click was ours
 			}
 		});
+	}
+
+	private static void applyStayPose(StayPose pose) {
+		var level = Minecraft.getInstance().level;
+		Entity pet = level == null ? null : level.getEntity(pose.entity());
+		if (pet == null) {
+			return;
+		}
+		if (pose.lying()) {
+			VanillaPlusNeoForge.LYING.add(pet);
+		} else {
+			VanillaPlusNeoForge.LYING.remove(pet);
+		}
 	}
 
 	@Override
