@@ -507,7 +507,7 @@ public class VanillaPlusGameTests {
 	public void someSheepSpawnRainbow(GameTestHelper helper) {
 		int rainbow = 0;
 		for (int i = 0; i < 400; i++) {
-			var sheep = EntityType.SHEEP.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1 + i % 10, 1, 1 + i / 40)), net.minecraft.world.entity.MobSpawnType.SPAWN_ITEM_USE);
+			var sheep = EntityType.SHEEP.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1 + i % 10, 1, 1 + i / 40)), net.minecraft.world.entity.MobSpawnType.SPAWN_EGG);
 			if (sheep.hasCustomName() && "jeb_".equals(sheep.getCustomName().getString())) {
 				rainbow++;
 			}

@@ -17,6 +17,7 @@
 		"MobAccessor",
 		"PlayerMixin",
 		"SheepMixin",
+		"StewMixin",
 		"WanderingTraderSpawnerMixin",
 		"DoorBlockAccessor",
 		"TrapDoorBlockAccessor",
