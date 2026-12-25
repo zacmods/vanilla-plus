@@ -1,0 +1,80 @@
+[03:04:23] [Server thread/INFO] (Minecraft) Player0[local:E:122c3087] logged in with entity id 1 at (-2.5, -60.0, -7.5)
+[03:04:24] [Server thread/INFO] (Minecraft) Player0 joined the game
+[03:04:24] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[03:04:24] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[03:04:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:24] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[03:04:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:24] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[03:04:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:24] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[03:04:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:24] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@4d225497
+[03:04:25] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[03:04:26] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[03:04:26] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[03:04:27] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[03:04:27] [Server thread/INFO] (Minecraft) Set the time to 1000
+[03:04:27] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[03:04:27] [Server thread/INFO] (Minecraft) gamerule doDaylightCycle false<--[HERE]
+[03:04:29] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[03:04:29] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[03:04:29] [Server thread/INFO] (Minecraft) Replaced a slot on Player0 with [Shield]
+[03:04:30] [Server thread/INFO] (Minecraft) Replaced a slot on Player0 with [Air]
+[03:04:32] [Server thread/INFO] (Minecraft) Gave 20 [Oak Log] to Player0
+[03:04:32] [Render thread/INFO] (Minecraft) Loaded 5 advancements
+[03:04:33] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:04:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:04:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:04:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:04:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2051ms or 41 ticks behind
+[03:04:35] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[03:04:35] [Render thread/ERROR] (Minecraft) @ Render
+[03:04:35] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[03:04:35] [Server thread/INFO] (Minecraft) Teleported Player0 to 0.500000, -59.000000, -7.500000
+[03:04:36] [Server thread/INFO] (Minecraft) Player0 has made the advancement [Diamonds!]
+[03:04:36] [Server thread/INFO] (Minecraft) Gave 5 [Diamond] to Player0
+[03:04:36] [Server thread/INFO] (Minecraft) Gave 1 [Iron Sword] to Player0
+[03:04:36] [Server thread/INFO] (Minecraft) Gave 12 experience levels to Player0
+[03:04:36] [Server thread/INFO] (Minecraft) Player0 was killed
+[03:04:36] [Server thread/INFO] (Minecraft) Killed Player0
+[03:04:36] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Diamonds!]
+[03:04:36] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 was killed
+[03:04:36] [Render thread/INFO] (Minecraft) [System] [CHAT] Your items are in a box at 0, -60, -8.
+[03:04:36] [Render thread/INFO] (Minecraft) Loaded 27 advancements
+[03:04:37] [Server thread/INFO] (Minecraft) Teleported Player0 to 0.500000, -60.000000, -10.500000
+[03:04:39] [Server thread/INFO] (Minecraft) Teleported Player0 to 8.500000, -60.000000, -11.500000
+[03:04:40] [Server thread/INFO] (Minecraft) Player0 has made the advancement [Best Friends Forever]
+[03:04:40] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Best Friends Forever]
+[03:04:40] [Render thread/INFO] (Minecraft) Loaded 33 advancements
+[03:04:42] [Server thread/INFO] (Minecraft) Teleported Player0 to 5.500000, -60.000000, 1.500000
+[03:04:44] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[03:04:44] [Server thread/INFO] (Minecraft) Player0 left the game
+[03:04:44] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[03:04:44] [Server thread/INFO] (Minecraft) Stopping server
+[03:04:44] [Server thread/INFO] (Minecraft) Saving players
+[03:04:44] [Server thread/INFO] (Minecraft) Saving worlds
+[03:04:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:04:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:04:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:04:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (New World): All chunks are saved
+[03:04:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:04:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:04:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[03:04:45] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/shots-1798167795988.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanilla-plus/vanilla-plus/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 33s
+13 actionable tasks: 12 executed, 1 up-to-date
+Configuration cache entry stored.
