@@ -115,6 +115,10 @@ abstract class DescribeNeoForge implements ComponentMetadataRule {
 }
 
 dependencies.components.withModule('net.neoforged:neoforge', DescribeNeoForge)
+// NeoForge asks for a newer one than Minecraft insists on.
+configurations.configureEach {
+	resolutionStrategy.eachDependency { if (it.requested.group == 'org.slf4j') it.useVersion('2.0.7') }
+}
 
 neoForge {
 	version = project.neo_version
