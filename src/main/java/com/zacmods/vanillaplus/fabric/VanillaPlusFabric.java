@@ -6,6 +6,7 @@ import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.fabric.mixin.ItemComponentsAccessor;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
@@ -25,7 +26,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
-import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -34,6 +34,7 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -50,8 +51,8 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 				FabricBlockEntityTypeBuilder.create(DeathBoxBlockEntity::new, DeathBoxes.BLOCK).build());
 		BlastFurnaceGlassCondition.register();
 		UncraftingCondition.register();
-		DefaultItemComponentEvents.MODIFY.register(context -> Stacking.forEachItem(
-				item -> context.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE))));
+		changeStackSizes();
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> changeStackSizes()); // music discs from other mods
 
 		PayloadTypeRegistry.playC2S().register(XpRepair.Request.TYPE, XpRepair.Request.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(XpRepair.Request.TYPE, (payload, context) -> XpRepair.onRequest(context.player()));
@@ -86,6 +87,12 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> Pets.onInteract(player, level, hand, entity));
 		ServerEntityEvents.ENTITY_LOAD.register(Pets::onLoad);
+	}
+
+	/** Fabric API has an event for this too, but not yet on Minecraft 1.20.5. Safe to call again. */
+	public static void changeStackSizes() {
+		Stacking.forEachItem(item -> ((ItemComponentsAccessor) item).zacs_vanillaplus$setComponents(
+				DataComponentMap.builder().addAll(item.components()).set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE).build()));
 	}
 
 	@Override

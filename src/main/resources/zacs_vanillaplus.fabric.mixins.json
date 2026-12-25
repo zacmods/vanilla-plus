@@ -4,6 +4,7 @@
 	"package": "com.zacmods.vanillaplus.fabric.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"ItemComponentsAccessor",
 		"LootTableMixin"
 	],
 	"injectors": {

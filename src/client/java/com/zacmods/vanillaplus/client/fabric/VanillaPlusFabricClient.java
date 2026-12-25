@@ -4,11 +4,13 @@ import com.zacmods.vanillaplus.client.ClientPlatform;
 import com.zacmods.vanillaplus.client.InfoHud;
 import com.zacmods.vanillaplus.client.TrashSlotWidget;
 import com.zacmods.vanillaplus.client.VanillaPlusClient;
+import com.zacmods.vanillaplus.fabric.VanillaPlusFabric;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.StayPose;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -26,6 +28,7 @@ public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlat
 	public void onInitializeClient() {
 		ClientPlatform.set(this);
 		VanillaPlusClient.KEYS.forEach(KeyBindingHelper::registerKeyBinding);
+		ClientLifecycleEvents.CLIENT_STARTED.register(client -> VanillaPlusFabric.changeStackSizes()); // music discs from other mods
 		ClientTickEvents.END_CLIENT_TICK.register(VanillaPlusClient::onTick);
 		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
