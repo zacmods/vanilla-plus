@@ -86,10 +86,10 @@ processResources {
 	filesMatching('META-INF/mods.toml') {
 		expand values
 	}
-	// Forge's copy of Mixin doesn't know the name JAVA_21 yet and would refuse the file. JAVA_21 is the newest
-	// it knows, and it runs Java 25 mixins fine under it.
+	// Forge's copy of Mixin may not know the name JAVA_21 yet and would refuse the file. JAVA_17 is the newest
+	// every version here knows, and it runs Java 21 mixins fine under it.
 	filesMatching('*.mixins.json') {
-		filter { line -> line.replace('JAVA_21', 'JAVA_21') }
+		filter { line -> line.replace('JAVA_21', 'JAVA_17') }
 	}
 }
 

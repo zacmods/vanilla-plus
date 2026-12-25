@@ -9,9 +9,7 @@ import com.zacmods.vanillaplus.client.VanillaPlusClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -20,11 +18,13 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** NeoForge's client entry point: hooks the player's side of the mod up to NeoForge's events. */
-@Mod(value = VanillaPlus.MOD_ID, dist = Dist.CLIENT)
-public final class VanillaPlusNeoForgeClient implements ClientPlatform {
-	public VanillaPlusNeoForgeClient(IEventBus modBus) {
-		ClientPlatform.set(this);
+/** Hooks the player's side of the mod up to NeoForge's events. Only loaded in the player's game, never on a server. */
+final class VanillaPlusNeoForgeClient implements ClientPlatform {
+	private VanillaPlusNeoForgeClient() {
+	}
+
+	static void init(IEventBus modBus) {
+		ClientPlatform.set(new VanillaPlusNeoForgeClient());
 		modBus.addListener((RegisterKeyMappingsEvent event) -> VanillaPlusClient.KEYS.forEach(event::register));
 		modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics)));
 		VanillaPlusNeoForge.onTrashContents = TrashSlotWidget::show;

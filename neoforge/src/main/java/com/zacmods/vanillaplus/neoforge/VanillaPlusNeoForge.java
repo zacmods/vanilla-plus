@@ -25,9 +25,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -73,6 +75,10 @@ public final class VanillaPlusNeoForge implements Platform {
 		game.addListener(VanillaPlusNeoForge::onEntityLoad);
 		game.addListener(VanillaPlusNeoForge::onEntityClick);
 		game.addListener(VanillaPlusNeoForge::onEnchantmentLevel);
+
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			VanillaPlusNeoForgeClient.init(modBus);
+		}
 	}
 
 	private static void register(RegisterEvent event) {
