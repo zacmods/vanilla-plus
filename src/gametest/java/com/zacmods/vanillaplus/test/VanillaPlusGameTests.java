@@ -38,7 +38,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** In-game checks of the features, run on a headless server during every build. */
 public class VanillaPlusGameTests {
-	/** An empty 12x8x12 area with a stone floor, so tests don't spill into each other. */
+	/** An empty 12x8x12 area with a stone floor (AllTests lays it), so tests don't spill into each other. */
 	private static final String ARENA = "zacs_vanillaplus_test:arena";
 
 	private static ItemStack enchanted(GameTestHelper helper, Item item, Enchantment enchantment, int level) {
@@ -61,12 +61,10 @@ public class VanillaPlusGameTests {
 		player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(helper.absolutePos(wallBlock)));
 	}
 
-	private static void floor(GameTestHelper helper, int size) {
-		for (int x = 0; x < size; x++) {
-			for (int z = 0; z < size; z++) {
-				helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
-			}
-		}
+	/** Whether the item lies anywhere in the test's area. */
+	private static boolean dropped(GameTestHelper helper, net.minecraft.world.item.Item item) {
+		var area = new net.minecraft.world.phys.AABB(helper.absolutePos(BlockPos.ZERO)).expandTowards(11, 8, 11).inflate(1);
+		return !helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area, e -> e.getItem().is(item)).isEmpty();
 	}
 
 	private static void check(GameTestHelper helper, boolean condition, String message) {
@@ -152,7 +150,6 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA)
 	public void boomShieldCutsSonicBoomDamage(GameTestHelper helper) {
-		floor(helper, 5);
 		Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
 		zombie.setItemSlot(EquipmentSlot.CHEST, enchanted(helper, Items.IRON_CHESTPLATE, ModEnchantments.BOOM_SHIELD, 4));
 		Warden warden = helper.spawnWithNoFreeWill(EntityType.WARDEN, new BlockPos(3, 1, 3));
@@ -166,15 +163,13 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA)
 	public void wardenDropsANetherStar(GameTestHelper helper) {
-		floor(helper, 5);
 		Warden warden = helper.spawnWithNoFreeWill(EntityType.WARDEN, new BlockPos(2, 1, 2));
 		warden.kill();
-		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.NETHER_STAR));
+		helper.succeedWhen(() -> check(helper, dropped(helper, Items.NETHER_STAR), "nothing dropped: " + Items.NETHER_STAR));
 	}
 
 	@GameTest(structure = ARENA)
 	public void witherSkeletonAlwaysDropsASkullAt100Percent(GameTestHelper helper) {
-		floor(helper, 5);
 		var config = com.zacmods.vanillaplus.VanillaPlusConfig.get();
 		var before = config.witherSkullDrop;
 		ServerPlayer player = player(helper, "SkullTest");
@@ -186,12 +181,11 @@ public class VanillaPlusGameTests {
 		} finally {
 			config.witherSkullDrop = before;
 		}
-		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.WITHER_SKELETON_SKULL));
+		helper.succeedWhen(() -> check(helper, dropped(helper, Items.WITHER_SKELETON_SKULL), "nothing dropped: " + Items.WITHER_SKELETON_SKULL));
 	}
 
 	@GameTest(structure = ARENA, maxTicks = 100)
 	public void deathBoxKeepsItemsUntilTheOwnerOpensIt(GameTestHelper helper) {
-		floor(helper, 3);
 		ServerPlayer player = player(helper, "BoxTest");
 		BlockPos spot = new BlockPos(1, 1, 1);
 		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(spot)));
@@ -201,20 +195,19 @@ public class VanillaPlusGameTests {
 		player.die(helper.getLevel().damageSources().generic());
 		helper.runAfterDelay(5, () -> {
 			helper.assertBlockPresent(DeathBoxes.BLOCK, spot);
-			helper.assertItemEntityNotPresent(Items.DIAMOND);
+			check(helper, !dropped(helper, Items.DIAMOND), "should not drop: " + Items.DIAMOND);
 			BlockPos abs = helper.absolutePos(spot);
 			helper.getLevel().getBlockState(abs).use(helper.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
 		});
 		helper.runAfterDelay(15, () -> {
 			helper.assertBlockNotPresent(DeathBoxes.BLOCK, spot);
-			helper.assertItemEntityPresent(Items.DIAMOND);
+			check(helper, dropped(helper, Items.DIAMOND), "nothing dropped: " + Items.DIAMOND);
 			helper.succeed();
 		});
 	}
 
 	@GameTest(structure = ARENA)
 	public void sneakRightClickPutsADogOnStay(GameTestHelper helper) {
-		floor(helper, 3);
 		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
 		ServerPlayer owner = player(helper, "PetTest");
 		dog.tame(owner);
@@ -229,7 +222,6 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA, maxTicks = 300)
 	public void sittingDogGuardsItsSpot(GameTestHelper helper) {
-		floor(helper, 9);
 		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
 		dog.tame(player(helper, "GuardTest"));
 		dog.setOrderedToSit(true);
@@ -240,7 +232,6 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA, maxTicks = 200)
 	public void catChasesCreepers(GameTestHelper helper) {
-		floor(helper, 9);
 		Cat cat = helper.spawn(EntityType.CAT, new BlockPos(1, 1, 1));
 		cat.tame(player(helper, "CatTest"));
 		cat.setOrderedToSit(true);
