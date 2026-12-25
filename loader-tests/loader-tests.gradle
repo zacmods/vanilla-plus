@@ -1,5 +1,5 @@
-// Runs the Fabric version's server game tests (../src/gametest) on NeoForge and Forge too, as a second little
-// mod that is never part of the released jar. Used by neoforge/build.gradle and forge/build.gradle.
+// Runs the Fabric version's server game tests (../src/gametest) on Forge too, as a second little
+// mod that is never part of the released jar. Used by forge/build.gradle.
 sourceSets {
 	gametest {
 		java {

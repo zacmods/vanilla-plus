@@ -56,6 +56,6 @@ final class VanillaPlusForgeClient implements ClientPlatform {
 
 	@Override
 	public void send(Message message) {
-		VanillaPlusForge.channel.send(message, Minecraft.getInstance().getConnection().getConnection());
+		VanillaPlusForge.channel.sendToServer(message);
 	}
 }

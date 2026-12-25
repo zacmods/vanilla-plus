@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.StringWidget;
@@ -87,6 +88,12 @@ public class EnchantmentSwitchesScreen extends Screen {
 		addRenderableWidget(previous);
 		addRenderableWidget(next);
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 26, 200, 20).build());
+	}
+
+	@Override
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		renderBackground(graphics);
+		super.render(graphics, mouseX, mouseY, partialTick);
 	}
 
 	@Override

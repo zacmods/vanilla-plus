@@ -11,6 +11,7 @@ import com.zacmods.vanillaplus.VanillaPlusConfig.MobHealthDisplay;
 import com.zacmods.vanillaplus.VanillaPlusConfig.WardenDrop;
 import com.zacmods.vanillaplus.VanillaPlusConfig.WitherSkullDrop;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.StringWidget;
@@ -101,6 +102,12 @@ public class SettingsScreen extends Screen {
 					.bounds(left + (slot % 2) * (buttonWidth + 4), top + (slot / 2) * 24, buttonWidth, 20).build());
 		}
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 28, 200, 20).build());
+	}
+
+	@Override
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		renderBackground(graphics);
+		super.render(graphics, mouseX, mouseY, partialTick);
 	}
 
 	@Override

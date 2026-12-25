@@ -25,6 +25,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -40,21 +41,21 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.SimpleChannel;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /** Forge's entry point: hooks the mod up to Forge's events. */
 @Mod(VanillaPlus.MOD_ID)
 public final class VanillaPlusForge implements Platform {
-	static SimpleChannel channel;
+	// Optional: players without the mod can still talk to the server, and the other way round.
+	static final SimpleChannel channel = NetworkRegistry.newSimpleChannel(VanillaPlus.id("main"), () -> "1", version -> true, version -> true);
+	private static int messageCount;
 
 	public VanillaPlusForge() {
 		VanillaPlus.init(this);
-		// Optional: players without the mod can still talk to the server, and the other way round.
-		channel = ChannelBuilder.named(VanillaPlus.id("main")).networkProtocolVersion(1).optional().simpleChannel();
 		Messages.TO_SERVER.forEach(VanillaPlusForge::toServer);
 		Messages.TO_PLAYER.forEach(VanillaPlusForge::toPlayer);
 
@@ -62,6 +63,8 @@ public final class VanillaPlusForge implements Platform {
 		modBus.addListener(VanillaPlusForge::register);
 		modBus.addListener(VanillaPlusForge::fillCreativeTab);
 		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(Stacking::apply));
+		CraftingHelper.register(new SettingCondition.Serializer(SettingCondition.BLAST_FURNACE_GLASS));
+		CraftingHelper.register(new SettingCondition.Serializer(SettingCondition.UNCRAFTING));
 
 		IEventBus game = MinecraftForge.EVENT_BUS;
 		game.addListener((ServerStartedEvent event) -> VanillaPlus.onServerStarted());
@@ -101,18 +104,16 @@ public final class VanillaPlusForge implements Platform {
 			DeathBoxes.BLOCK_ENTITY = BlockEntityType.Builder.of(DeathBoxBlockEntity::new, DeathBoxes.BLOCK).build(null);
 			return DeathBoxes.BLOCK_ENTITY;
 		});
-		event.register(ForgeRegistries.Keys.CONDITION_SERIALIZERS, VanillaPlus.id("blast_furnace_glass"), () -> SettingCondition.BLAST_FURNACE_GLASS.codec);
-		event.register(ForgeRegistries.Keys.CONDITION_SERIALIZERS, VanillaPlus.id("uncrafting"), () -> SettingCondition.UNCRAFTING.codec);
 		event.register(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
 	}
 
 	private static <T extends Message> void toServer(Messages.ToServer<T> message) {
-		channel.messageBuilder(message.type().messageClass(), NetworkDirection.PLAY_TO_SERVER).encoder(Message::write).decoder(message.type().reader())
-				.consumerMainThread((received, context) -> message.handler().accept(received, context.getSender())).add();
+		channel.messageBuilder(message.type().messageClass(), messageCount++, NetworkDirection.PLAY_TO_SERVER).encoder(Message::write).decoder(message.type().reader())
+				.consumerMainThread((received, context) -> message.handler().accept(received, context.get().getSender())).add();
 	}
 
 	private static <T extends Message> void toPlayer(Messages.ToPlayer<T> message) {
-		channel.messageBuilder(message.type().messageClass(), NetworkDirection.PLAY_TO_CLIENT).encoder(Message::write).decoder(message.type().reader())
+		channel.messageBuilder(message.type().messageClass(), messageCount++, NetworkDirection.PLAY_TO_CLIENT).encoder(Message::write).decoder(message.type().reader())
 				.consumerMainThread((received, context) -> message.handler().accept(received)).add();
 	}
 
@@ -152,14 +153,14 @@ public final class VanillaPlusForge implements Platform {
 
 	@Override
 	public boolean canSend(ServerPlayer player, MessageType<?> type) {
-		Connection connection = player.connection.getConnection();
+		Connection connection = player.connection.connection;
 		return connection.channel() != null && channel.isRemotePresent(connection); // null: another mod's fake player
 	}
 
 	@Override
 	public void send(ServerPlayer player, Message message) {
 		if (canSend(player, message.type())) {
-			channel.send(message, player.connection.getConnection());
+			channel.sendTo(message, player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
 		}
 	}
 }

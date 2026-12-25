@@ -1,15 +1,15 @@
 #!/bin/bash
 # Installs real dedicated servers the way players do, puts the finished jar in their mods folder and starts them.
 # The other tests run the mod from its source folders; this one checks the jar itself.
-# Usage: installed-server.sh <neoforge|forge|fabric>. The versions come from installed_test_versions in
+# Usage: installed-server.sh <forge|fabric>. The versions come from installed_test_versions in
 # <loader>/gradle.properties; Fabric's are in the main gradle.properties, as Fabric API versions.
 LOADER="$1"; ROOT="$PWD"; FAILED=0; FOLDER="$ROOT/$LOADER"; [ "$LOADER" = fabric ] && FOLDER="$ROOT"
 [ -n "$GAME_JAVA" ] && export JAVA_HOME="$GAME_JAVA" PATH="$GAME_JAVA/bin:$PATH" # the Java this Minecraft version runs on
 JAR=$(ls "$FOLDER"/build/libs/*.jar | grep -vE "sources|unobfuscated" | head -1)
 for version in $(sed -n 's/^installed_test_versions=//p' "$FOLDER/gradle.properties" | tr ',' ' '); do
 	dir="$ROOT/installed/$version"; rm -rf "$dir"; mkdir -p "$dir/mods"; cd "$dir" || exit 1
-	if [ "$LOADER" = neoforge ]; then
-		url="https://maven.neoforged.net/releases/net/neoforged/neoforge/$version/neoforge-$version-installer.jar"
+	if [[ "$version" = 1.20.1-47.1.1* ]]; then # NeoForge: for 1.20.1 it was still a copy of Forge under the same name
+		url="https://maven.neoforged.net/releases/net/neoforged/forge/$version/forge-$version-installer.jar"
 	elif [ "$LOADER" = fabric ]; then
 		fabricloader=$(sed -n 's/^loader_version=//p' "$ROOT/gradle.properties")
 		url="https://meta.fabricmc.net/v2/versions/loader/${version#*+}/$fabricloader/1.0.1/server/jar"

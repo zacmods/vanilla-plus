@@ -1,8 +1,8 @@
-# The NeoForge and Forge versions: builds each jar, then starts it in a real dedicated server and a real
+# The NeoForge and Forge version (one jar): builds it, then starts it in a real dedicated server and a real
 # client (on a virtual display), and fails on a crash or on a mixin or data error of this mod. Also runs the
 # server game tests from src/gametest.
-# The jars are attached to the run ("neoforge-jar" and "forge-jar"). Each job also pushes a short report to its
-# own branch, such as ci/neoforge-26.4, with the jar and screenshots.
+# The jar is attached to the run ("forge-jar"). The job also pushes a short report to its
+# own branch, such as ci/forge-1.20.1, with the jar and screenshots.
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        loader: [neoforge, forge]
+        loader: [forge]
     env:
       LOADER: ${{ matrix.loader }}
     steps:

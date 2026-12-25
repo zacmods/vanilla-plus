@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -32,6 +33,12 @@ public class SettingsCategoryScreen extends Screen {
 			addRenderableWidget(SettingsScreen.makeButton(settings.get(i), left + (i % 2) * (buttonWidth + 4), 36 + (i / 2) * 24, buttonWidth, remoteServer));
 		}
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 28, 200, 20).build());
+	}
+
+	@Override
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		renderBackground(graphics);
+		super.render(graphics, mouseX, mouseY, partialTick);
 	}
 
 	@Override
