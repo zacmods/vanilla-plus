@@ -70,7 +70,7 @@ public final class VanillaPlusClient {
 		if (VanillaPlusConfig.get().pauseMenuDeathCount && client.player != null && client.getConnection() != null) {
 			// Vanilla only sends statistics when asked; the count fills in a moment later.
 			client.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
-			deaths = new StringWidget(6, 6, 200, 9, deathText(client), client.font);
+			deaths = new StringWidget(6, 6, 200, 9, deathText(client), client.font).alignLeft();
 			add.accept(deaths);
 		}
 		add.accept(Button.builder(Component.translatable("screen.zacs_vanillaplus.settings.button"),
