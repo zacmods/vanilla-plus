@@ -2,6 +2,12 @@
 //   ./gradlew -p neoforge build
 // It compiles the shared code in ../src (everything outside the "fabric" packages) together with the NeoForge
 // code here. The mod's version number comes from ../gradle.properties.
+import com.google.gson.Gson
+
+import java.util.zip.ZipInputStream
+
+import javax.inject.Inject
+
 plugins {
 	id 'java'
 	id 'net.neoforged.moddev' version '2.0.151'
@@ -31,6 +37,81 @@ sourceSets.main {
 }
 
 apply from: '../loader-tests/loader-tests.gradle'
+
+// NeoForge 1.20.2 came out before this build plugin and doesn't describe itself the way it expects. This adds the
+// missing descriptions, read from NeoForge's own development files. (The plugin does the same for Forge 1.20.1.)
+@CacheableRule
+abstract class DescribeNeoForge implements ComponentMetadataRule {
+	@Inject
+	abstract ObjectFactory getObjects()
+
+	@Inject
+	abstract RepositoryResourceAccessor getRepository()
+
+	@Override
+	void execute(ComponentMetadataContext context) {
+		def details = context.details
+		def version = details.id.version
+		def userdev = "neoforge-${version}-userdev.jar".toString()
+		def universal = "neoforge-${version}-universal.jar".toString()
+		def minecraft = 'net.neoforged:minecraft-dependencies:1.' + version.split('\\.')[0..1].join('.')
+		Map config = null
+		repository.withResource("net/neoforged/neoforge/$version/$userdev") { stream ->
+			def zip = new ZipInputStream(stream)
+			for (def entry = zip.nextEntry; entry != null; entry = zip.nextEntry) {
+				if (entry.name == 'config.json') {
+					config = new Gson().fromJson(new String(zip.readAllBytes(), 'UTF-8'), Map)
+				}
+			}
+		}
+		List<String> modules = (config.modules ?: []).collect { it.toString() }
+		List<String> libraries = config.libraries.collect { it.toString() }
+
+		def library = { variant, String usage ->
+			variant.attributes {
+				it.attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+				it.attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+				it.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, usage))
+			}
+		}
+		def capability = { variant, String name ->
+			variant.withCapabilities { it.addCapability('net.neoforged', name, version) }
+		}
+		['neoforge-moddev-config', 'neoforge-moddev-bundle'].each { name ->
+			details.addVariant(name) { variant ->
+				variant.withFiles { it.addFile(userdev, userdev) }
+				capability(variant, name)
+			}
+		}
+		details.addVariant('modDevModulePath') { variant ->
+			variant.withDependencies { deps -> modules.each { deps.add(it) } }
+			capability(variant, 'neoforge-moddev-module-path')
+		}
+		['modDevApiElements': Usage.JAVA_API, 'modDevRuntimeElements': Usage.JAVA_RUNTIME].each { name, usage ->
+			details.addVariant(name) { variant ->
+				library(variant, usage)
+				variant.withDependencies { deps -> (modules + libraries + minecraft).each { deps.add(it) } }
+				capability(variant, 'neoforge-dependencies')
+			}
+		}
+		details.addVariant('universalJar') { variant ->
+			library(variant, Usage.JAVA_RUNTIME)
+			variant.attributes { it.attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements, LibraryElements.JAR)) }
+			variant.withFiles { it.addFile(universal, universal) }
+		}
+		// The descriptions it came with would get in the way.
+		['compile', 'runtime'].each { name ->
+			details.withVariant(name) { variant ->
+				variant.withCapabilities {
+					it.removeCapability('net.neoforged', 'neoforge')
+					it.addCapability('unused', 'unused', '1')
+				}
+			}
+		}
+	}
+}
+
+dependencies.components.withModule('net.neoforged:neoforge', DescribeNeoForge)
 
 neoForge {
 	version = project.neo_version
