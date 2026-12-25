@@ -19,6 +19,7 @@
 			"com.zacmods.vanillaplus.client.fabric.VanillaPlusFabricClient"
 		]
 	},
+	"accessWidener": "zacs_vanillaplus.accesswidener",
 	"mixins": [
 		"zacs_vanillaplus.mixins.json",
 		"zacs_vanillaplus.fabric.mixins.json",

@@ -8,6 +8,9 @@ base {
 }
 
 loom {
+	// Opens up a few Minecraft methods the mod uses (NeoForge and Forge have accesstransformer.cfg).
+	accessWidenerPath = file("src/main/resources/zacs_vanillaplus.accesswidener")
+
 	splitEnvironmentSourceSets()
 
 	mods {
