@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.Consumer;
 
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
@@ -56,6 +57,10 @@ public final class VanillaPlusNeoForge implements Platform {
 	/** The player's game only: the pets the server says are lying down. */
 	static final Set<Entity> LYING = Collections.newSetFromMap(new WeakHashMap<>());
 
+	/** What the player's game does with these messages; set by VanillaPlusNeoForgeClient. */
+	static Consumer<ItemStack> onTrashContents = stack -> { };
+	static Consumer<StayPose> onStayPose = pose -> { };
+
 	public VanillaPlusNeoForge(IEventBus modBus) {
 		VanillaPlus.init(this);
 
@@ -94,10 +99,9 @@ public final class VanillaPlusNeoForge implements Platform {
 		messages.playToServer(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, context) -> XpRepair.onRequest((ServerPlayer) context.player()));
 		messages.playToServer(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, context) -> TrashSlot.onClick((ServerPlayer) context.player()));
 		messages.playToServer(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, context) -> Crawling.onRequest((ServerPlayer) context.player(), payload.crawl()));
-		// What the player's game does with these is set in VanillaPlusNeoForgeClient.
-		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
-		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC);
-		messages.playToClient(StayPose.TYPE, StayPose.CODEC);
+		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC, (payload, context) -> onTrashContents.accept(payload.stack()));
+		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC, (payload, context) -> Crawling.apply(payload));
+		messages.playToClient(StayPose.TYPE, StayPose.CODEC, (payload, context) -> onStayPose.accept(payload));
 	}
 
 	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
