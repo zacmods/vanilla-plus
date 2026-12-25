@@ -7,9 +7,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.world.level.block.Blocks;
 
 /** Finds the tests in VanillaPlusGameTests and gives them to the game, the same way on every mod loader. */
 public class AllTests {
@@ -30,6 +32,14 @@ public class AllTests {
 	}
 
 	private static void run(VanillaPlusGameTests tests, Method method, GameTestHelper helper) {
+		// The area starts one block above the game's own structure block, which is at 0, 0, 0: lay the floor around that.
+		for (int x = 0; x < 12; x++) {
+			for (int z = 0; z < 12; z++) {
+				if (x > 0 || z > 0) {
+					helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+				}
+			}
+		}
 		try {
 			method.invoke(tests, helper);
 		} catch (InvocationTargetException e) {
