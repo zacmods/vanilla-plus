@@ -4,6 +4,7 @@ import com.zacmods.vanillaplus.client.ClientPlatform;
 import com.zacmods.vanillaplus.client.InfoHud;
 import com.zacmods.vanillaplus.client.TrashSlotWidget;
 import com.zacmods.vanillaplus.client.VanillaPlusClient;
+import com.zacmods.vanillaplus.fabric.StayPose;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 
@@ -18,6 +19,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.world.entity.Entity;
 
 /** Fabric's client entry point: hooks the player's side of the mod up to Fabric's events. */
 public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlatform {
@@ -26,6 +28,12 @@ public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlat
 		ClientPlatform.set(this);
 		VanillaPlusClient.KEYS.forEach(KeyBindingHelper::registerKeyBinding);
 		ClientTickEvents.END_CLIENT_TICK.register(VanillaPlusClient::onTick);
+		ClientPlayNetworking.registerGlobalReceiver(StayPose.TYPE, (payload, context) -> {
+			Entity pet = context.player().level().getEntity(payload.entity());
+			if (pet != null) {
+				StayPose.apply(pet, payload.lying());
+			}
+		});
 		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> VanillaPlusClient.onDisconnect());
