@@ -27,7 +27,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -81,7 +80,6 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> MiningEnchantments.afterBreak(level, player, pos, state));
 
 		ServerLivingEntityEvents.AFTER_DEATH.register(VanillaPlus::onDeath);
-		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> VanillaPlus.modifyLoot(context, drops));
 		ItemGroupEvents.MODIFY_ENTRIES_ALL.register((tab, output) -> {
 			if (EnchantmentSwitches.anyOff()) {
 				output.getDisplayStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);

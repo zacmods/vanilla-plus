@@ -82,7 +82,7 @@ public final class DeathBoxes {
 		if (items.isEmpty() && xp == 0) {
 			return false;
 		}
-		ServerLevel level = player.level();
+		ServerLevel level = player.serverLevel();
 		BlockPos pos = findSpot(level, player.blockPosition());
 		if (pos == null) {
 			return false;

@@ -5,12 +5,11 @@ import com.zacmods.vanillaplus.client.ClientPlatform;
 import com.zacmods.vanillaplus.client.InfoHud;
 import com.zacmods.vanillaplus.client.TrashSlotWidget;
 import com.zacmods.vanillaplus.client.VanillaPlusClient;
-import com.zacmods.vanillaplus.feature.Crawling;
-import com.zacmods.vanillaplus.feature.TrashSlot;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -19,9 +18,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** NeoForge's client entry point: hooks the player's side of the mod up to NeoForge's events. */
 @Mod(value = VanillaPlus.MOD_ID, dist = Dist.CLIENT)
@@ -30,10 +28,8 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 		ClientPlatform.set(this);
 		modBus.addListener((RegisterKeyMappingsEvent event) -> VanillaPlusClient.KEYS.forEach(event::register));
 		modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics)));
-		modBus.addListener((RegisterClientPayloadHandlersEvent event) -> {
-			event.register(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
-			event.register(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
-		});
+		VanillaPlusNeoForge.onTrashContents = TrashSlotWidget::show;
+		VanillaPlusNeoForge.onStayPose = VanillaPlusNeoForgeClient::applyStayPose;
 
 		IEventBus game = NeoForge.EVENT_BUS;
 		game.addListener((ClientTickEvent.Post event) -> VanillaPlusClient.onTick(Minecraft.getInstance()));
@@ -51,6 +47,19 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 		});
 	}
 
+	private static void applyStayPose(StayPose pose) {
+		var level = Minecraft.getInstance().level;
+		Entity pet = level == null ? null : level.getEntity(pose.entity());
+		if (pet == null) {
+			return;
+		}
+		if (pose.lying()) {
+			VanillaPlusNeoForge.LYING.add(pet);
+		} else {
+			VanillaPlusNeoForge.LYING.remove(pet);
+		}
+	}
+
 	@Override
 	public boolean canSend(CustomPacketPayload.Type<?> type) {
 		ClientPacketListener connection = Minecraft.getInstance().getConnection();
@@ -59,6 +68,6 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 
 	@Override
 	public void send(CustomPacketPayload payload) {
-		ClientPacketDistributor.sendToServer(payload);
+		PacketDistributor.sendToServer(payload);
 	}
 }

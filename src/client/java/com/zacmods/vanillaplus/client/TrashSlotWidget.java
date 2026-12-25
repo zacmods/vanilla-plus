@@ -69,14 +69,14 @@ public final class TrashSlotWidget {
 		}
 		int x = x(screen);
 		int y = y(screen);
-		graphics.nextStratum(); // above the screen's own items
+		graphics.pose().pushPose();
+		graphics.pose().translate(0.0F, 0.0F, 100.0F); // above the screen's own slots
 		// A slot like vanilla's: dark top-left edge, light bottom-right edge, grey inside.
 		graphics.fill(x, y, x + SIZE, y + SIZE, 0xFFC6C6C6);
 		graphics.fill(x, y, x + SIZE - 1, y + SIZE - 1, 0xFF373737);
 		graphics.fill(x + 1, y + 1, x + SIZE, y + SIZE, 0xFFFFFFFF);
 		graphics.fill(x + 1, y + 1, x + SIZE - 1, y + SIZE - 1, 0xFF8B8B8B);
 		if (!shown.isEmpty()) {
-			graphics.nextStratum(); // the item goes on a layer above the slot background, or the background is lost
 			graphics.renderItem(shown, x + 1, y + 1);
 			graphics.renderItemDecorations(Minecraft.getInstance().font, shown, x + 1, y + 1);
 		} else {
@@ -88,5 +88,6 @@ public final class TrashSlotWidget {
 			graphics.fill(x + 7, y + 7, x + 8, y + 14, 0xFF8B8B8B);
 			graphics.fill(x + 10, y + 7, x + 11, y + 14, 0xFF8B8B8B);
 		}
+		graphics.pose().popPose();
 	}
 }

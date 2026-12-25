@@ -1,6 +1,5 @@
 package com.zacmods.vanillaplus.client.fabric;
 
-import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.client.ClientPlatform;
 import com.zacmods.vanillaplus.client.InfoHud;
 import com.zacmods.vanillaplus.client.TrashSlotWidget;
@@ -13,7 +12,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
@@ -30,7 +29,7 @@ public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlat
 		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> VanillaPlusClient.onDisconnect());
-		HudElementRegistry.addLast(VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics));
+		HudRenderCallback.EVENT.register((graphics, delta) -> InfoHud.extract(graphics));
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			VanillaPlusClient.onScreenInit(client, screen, Screens.getButtons(screen)::add);
 			if (TrashSlotWidget.appliesTo(screen)) {

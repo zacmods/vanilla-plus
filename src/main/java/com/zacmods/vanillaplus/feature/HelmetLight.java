@@ -44,7 +44,7 @@ public final class HelmetLight {
 			}
 			return;
 		}
-		ServerLevel level = player.level();
+		ServerLevel level = player.serverLevel();
 		BlockPos target = BlockPos.containing(player.getEyePosition());
 		if (old != null && old.dimension() == level.dimension() && old.pos().equals(target)) {
 			return;

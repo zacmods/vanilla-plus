@@ -15,33 +15,37 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 /** Hooks the player's side of the mod up to Forge's events. Only loaded in the player's game, never on a server. */
 final class VanillaPlusForgeClient implements ClientPlatform {
 	private VanillaPlusForgeClient() {
 	}
 
-	static void init(BusGroup modBus) {
+	static void init(IEventBus modBus) {
 		ClientPlatform.set(new VanillaPlusForgeClient());
 		VanillaPlusForge.onTrashContents = TrashSlotWidget::show;
 		VanillaPlusForge.onStayPose = VanillaPlusForgeClient::applyStayPose;
 
-		RegisterKeyMappingsEvent.getBus(modBus).addListener(event -> VanillaPlusClient.KEYS.forEach(event::register));
-		AddGuiOverlayLayersEvent.getBus(modBus).addListener(event -> event.getLayeredDraw().add(ForgeLayeredDraw.POST_SLEEP_STACK,
+		modBus.addListener((RegisterKeyMappingsEvent event) -> VanillaPlusClient.KEYS.forEach(event::register));
+		modBus.addListener((AddGuiOverlayLayersEvent event) -> event.getLayeredDraw().add(ForgeLayeredDraw.POST_SLEEP_STACK,
 				VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics)));
-		TickEvent.ClientTickEvent.Post.BUS.addListener(event -> VanillaPlusClient.onTick(Minecraft.getInstance()));
-		ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> VanillaPlusClient.onDisconnect());
-		ScreenEvent.Init.Post.BUS.addListener(event -> VanillaPlusClient.onScreenInit(Minecraft.getInstance(), event.getScreen(), event::addListener));
-		ScreenEvent.Render.Post.BUS.addListener(event -> {
+
+		IEventBus game = MinecraftForge.EVENT_BUS;
+		game.addListener((TickEvent.ClientTickEvent.Post event) -> VanillaPlusClient.onTick(Minecraft.getInstance()));
+		game.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> VanillaPlusClient.onDisconnect());
+		game.addListener((ScreenEvent.Init.Post event) -> VanillaPlusClient.onScreenInit(Minecraft.getInstance(), event.getScreen(), event::addListener));
+		game.addListener((ScreenEvent.Render.Post event) -> {
 			if (TrashSlotWidget.appliesTo(event.getScreen())) {
 				TrashSlotWidget.draw(event.getScreen(), event.getGuiGraphics());
 			}
 		});
-		ScreenEvent.MouseButtonPressed.Pre.BUS.addListener(event -> {
-			// true: the click was ours
-			return TrashSlotWidget.appliesTo(event.getScreen()) && TrashSlotWidget.click(event.getScreen(), event.getMouseX(), event.getMouseY());
+		game.addListener((ScreenEvent.MouseButtonPressed.Pre event) -> {
+			if (TrashSlotWidget.appliesTo(event.getScreen()) && TrashSlotWidget.click(event.getScreen(), event.getMouseX(), event.getMouseY())) {
+				event.setCanceled(true); // the click was ours
+			}
 		});
 	}
 

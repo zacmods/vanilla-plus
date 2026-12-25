@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8.5",
+	"package": "com.zacmods.vanillaplus.fabric.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"LootTableMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

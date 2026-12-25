@@ -30,6 +30,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.GatherComponentsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -39,7 +40,8 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.listener.Priority;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -76,34 +78,35 @@ public final class VanillaPlusForge implements Platform {
 				.addMain(StayPose.TYPE, StayPose.CODEC, (payload, from) -> onStayPose.accept(payload))
 				.build();
 
-		RegisterEvent.getBus(context.getModBusGroup()).addListener(VanillaPlusForge::register);
-		GatherComponentsEvent.Item.BUS.addListener(VanillaPlusForge::changeStackSize);
-		BuildCreativeModeTabContentsEvent.getBus(context.getModBusGroup()).addListener(VanillaPlusForge::fillCreativeTab);
+		IEventBus modBus = context.getModEventBus();
+		modBus.addListener(VanillaPlusForge::register);
+		modBus.addListener(VanillaPlusForge::fillCreativeTab);
 
-		ServerStartedEvent.BUS.addListener(event -> VanillaPlus.onServerStarted());
-		ServerStoppingEvent.BUS.addListener(event -> HelmetLight.removeAll(event.getServer()));
-		TickEvent.ServerTickEvent.Post.BUS.addListener(event -> VanillaPlus.onServerTick(event.getServer()));
-		PlayerEvent.PlayerLoggedInEvent.BUS.addListener(VanillaPlusForge::onJoin);
-		PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(VanillaPlusForge::onLeave);
-		PlayerEvent.StartTracking.BUS.addListener(VanillaPlusForge::onStartTracking);
-		// Last, so another mod can still call these off. (Not Forge's "monitor" listeners: builds older than
-		// late November 2026 skip those when nothing else listens to the event.)
-		LivingDeathEvent.BUS.addListener(Priority.LOWEST, event -> {
-			VanillaPlus.onDeath(event.getEntity(), event.getSource());
-		});
-		EntityJoinLevelEvent.BUS.addListener(Priority.LOWEST, event -> {
+		IEventBus game = MinecraftForge.EVENT_BUS;
+		game.addListener(VanillaPlusForge::changeStackSize);
+		game.addListener((ServerStartedEvent event) -> VanillaPlus.onServerStarted());
+		game.addListener((ServerStoppingEvent event) -> HelmetLight.removeAll(event.getServer()));
+		game.addListener((TickEvent.ServerTickEvent.Post event) -> VanillaPlus.onServerTick(event.getServer()));
+		game.addListener(VanillaPlusForge::onJoin);
+		game.addListener(VanillaPlusForge::onLeave);
+		game.addListener(VanillaPlusForge::onStartTracking);
+		// Last, so another mod can still call these off.
+		game.addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> VanillaPlus.onDeath(event.getEntity(), event.getSource()));
+		game.addListener(EventPriority.LOWEST, (EntityJoinLevelEvent event) -> {
 			if (event.getLevel() instanceof ServerLevel level) {
 				Pets.onLoad(event.getEntity(), level);
 			}
 		});
-		PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(event -> {
+		game.addListener((PlayerInteractEvent.EntityInteractSpecific event) -> {
 			InteractionResult result = Pets.onInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
-			event.setCancellationResult(result);
-			return result != InteractionResult.PASS; // true: the click was ours
+			if (result != InteractionResult.PASS) { // the click was ours
+				event.setCancellationResult(result);
+				event.setCanceled(true);
+			}
 		});
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
-			VanillaPlusForgeClient.init(context.getModBusGroup());
+			VanillaPlusForgeClient.init(modBus);
 		}
 	}
 

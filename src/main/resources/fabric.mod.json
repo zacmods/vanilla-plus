@@ -21,6 +21,7 @@
 	},
 	"mixins": [
 		"zacs_vanillaplus.mixins.json",
+		"zacs_vanillaplus.fabric.mixins.json",
 		{
 			"config": "zacs_vanillaplus.client.mixins.json",
 			"environment": "client"
@@ -28,7 +29,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": ">=1.21.6 <1.21.9",
+		"minecraft": "~1.21.5",
 		"java": ">=21",
 		"fabric-api": "*"
 	}
