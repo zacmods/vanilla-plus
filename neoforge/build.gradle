@@ -118,11 +118,13 @@ abstract class DescribeNeoForge implements ComponentMetadataRule {
 }
 
 dependencies.components.withModule('net.neoforged:neoforge', DescribeNeoForge)
-// Parts of NeoForge ask for newer logging libraries than the ones Minecraft insists on.
+// Parts of NeoForge ask for newer libraries than the ones Minecraft and NeoForge itself run with.
 configurations.configureEach {
 	resolutionStrategy.eachDependency {
 		if (it.requested.group == 'org.slf4j') it.useVersion('2.0.7')
 		if (it.requested.group == 'org.apache.logging.log4j') it.useVersion('2.19.0')
+		if (it.requested.group == 'cpw.mods' && it.requested.name == 'modlauncher') it.useVersion('10.0.9')
+		if (it.requested.group == 'cpw.mods' && it.requested.name == 'securejarhandler') it.useVersion('2.1.24')
 	}
 }
 
