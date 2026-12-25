@@ -1,0 +1,200 @@
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Fabric Loom: 1.19.7
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+> Task :processIncludeJars
+> Task :processClientResources
+> Task :generateLog4jConfig
+> Task :processResources
+> Task :sourcesJar
+> Task :processGametestResources
+> Task :processTestResources NO-SOURCE
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :validateAccessWidener
+> Task :remapSourcesJar
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :classes
+> Task :compileClientJava
+> Task :clientClasses
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :jar
+> Task :compileGametestJava
+> Task :gametestClasses
+> Task :remapJar
+> Task :assemble
+
+> Task :runGameTest
+[03:59:38] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.20.4 with Fabric Loader 0.20.1
+[03:59:38] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.97.3+1.20.4
+	- fabric-api-base 0.4.37+78d798af4f
+	- fabric-api-lookup-api-v1 1.6.50+82b1bb3e4f
+	- fabric-biome-api-v1 13.0.17+78d798af4f
+	- fabric-block-api-v1 1.0.17+3e2216cb4f
+	- fabric-block-view-api-v2 1.0.5+78d798af4f
+	- fabric-command-api-v1 1.2.42+f71b366f4f
+	- fabric-command-api-v2 2.2.21+78d798af4f
+	- fabric-commands-v0 0.2.59+df3654b34f
+	- fabric-containers-v0 0.1.88+df3654b34f
+	- fabric-content-registries-v0 5.0.16+78d798af4f
+	- fabric-convention-tags-v1 1.5.11+78d798af4f
+	- fabric-crash-report-info-v1 0.2.24+78d798af4f
+	- fabric-data-attachment-api-v1 1.1.5+b90db5744f
+	- fabric-data-generation-api-v1 13.2.6+5c0133444f
+	- fabric-dimensions-v1 2.1.63+6605d1a84f
+	- fabric-entity-events-v1 1.6.2+09fc25014f
+	- fabric-events-interaction-v0 0.7.2+389931eb4f
+	- fabric-events-lifecycle-v0 0.2.76+df3654b34f
+	- fabric-game-rule-api-v1 1.0.47+78d798af4f
+	- fabric-gametest-api-v1 1.3.6+85d85a934f
+	- fabric-item-api-v1 2.3.1+cadc140c4f
+	- fabric-item-group-api-v1 4.0.27+ee30b13a4f
+	- fabric-lifecycle-events-v1 2.3.1+a67ffb5d4f
+	- fabric-loot-api-v2 2.1.10+78d798af4f
+	- fabric-message-api-v1 6.0.6+78d798af4f
+	- fabric-mining-level-api-v1 2.1.66+78d798af4f
+	- fabric-networking-api-v1 3.1.9+6abb6a4b4f
+	- fabric-object-builder-api-v1 13.1.0+dba1195c4f
+	- fabric-particles-v1 1.1.8+78d798af4f
+	- fabric-recipe-api-v1 2.0.22+78d798af4f
+	- fabric-registry-sync-v0 4.0.21+ee30b13a4f
+	- fabric-rendering-data-attachment-v1 0.3.43+73761d2e4f
+	- fabric-rendering-fluids-v1 3.1.2+e761c6694f
+	- fabric-resource-conditions-api-v1 2.3.15+78d798af4f
+	- fabric-resource-loader-v0 0.11.21+ee30b13a4f
+	- fabric-screen-handler-api-v1 1.3.57+78d798af4f
+	- fabric-transfer-api-v1 4.0.12+90f2d7b14f
+	- fabric-transitive-access-wideners-v1 5.0.15+78d798af4f
+	- fabricloader 0.20.1
+	- java 17
+	- minecraft 1.20.4
+	- mixinextras 0.5.5
+	- zacs_vanillaplus 1.0.1+1.20.4
+	- zacs_vanillaplus_test 1.0.0
+[03:59:38] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[03:59:38] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[03:59:38] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[03:59:43] [main/INFO] (fabric-networking-api-v1) Force Packet Serialization is enabled to mimic remote connection on single player, this is the default behaviour on dev env. Add -Dfabric-api.networking.force-packet-serialization=false JVM arg to disable it.
+[03:59:43] [main/ERROR] (Minecraft) Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?]
+	at sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?]
+	at sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?]
+	at sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218) ~[?:?]
+	at java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?]
+	at java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?]
+	at java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422) ~[?:?]
+	at java.nio.file.Files.newInputStream(Files.java:160) ~[?:?]
+	at net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:62) ~[minecraft-common-7513d84e2c-1.20.4-loom.mappings.1_20_4.layered+hash.765739548-v2.jar:?]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:138) ~[minecraft-common-7513d84e2c-1.20.4-loom.mappings.1_20_4.layered+hash.765739548-v2.jar:?]
+	at net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[minecraft-common-7513d84e2c-1.20.4-loom.mappings.1_20_4.layered+hash.765739548-v2.jar:?]
+	at net.minecraft.server.Main.main(Main.java:112) ~[minecraft-common-7513d84e2c-1.20.4-loom.mappings.1_20_4.layered+hash.765739548-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) ~[fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) ~[fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23) ~[fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) ~[dev-launch-injector-0.2.1+build.8.jar:?]
+[03:59:43] [main/WARN] (Minecraft) Failed to load eula.txt
+[03:59:43] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[03:59:44] [main/INFO] (FabricGameTestHelper) Starting test server
+[03:59:45] [main/INFO] (Minecraft) Loaded 7 recipes
+[03:59:45] [main/INFO] (Minecraft) Loaded 1395 advancements
+[03:59:46] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.337 ms
+[03:59:46] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[03:59:47] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 0%
+[03:59:47] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 1%
+[03:59:47] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 54%
+[03:59:48] [Server thread/INFO] (Minecraft) Time elapsed: 1357 ms
+[03:59:48] [Server thread/INFO] (Minecraft) Started game test server
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.storage.ChunkSerializer
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagBuilder
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.food.FoodData
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.PlayerAdvancements
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.Connection
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.LevelChunkSection$1BlockCounter
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.WalkNodeEvaluator
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootPool$Builder
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.GiveGiftToHero
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.BlockLootSubProvider
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.models.ModelProvider
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerLoginPacketListenerImpl
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.levelgen.NoiseChunk
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.npc.VillagerTrades$EmeraldsForVillagerTypeItem
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.WorkAtComposter
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap$TrackedEntity
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerGamePacketListenerImpl$1
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.RegistrySynchronization
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.TestCommand
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.CompoundContainer
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketEncoder
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SimpleCookingRecipeBuilder
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagsProvider
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.DataProvider
+[03:59:48] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerEntity
+[03:59:48] [Server thread/INFO] (zacs_vanillaplus) Mixin audit finished
+[03:59:48] [Server thread/INFO] (Minecraft) Running test batch 'defaultBatch:1' (38 tests)...
+[03:59:48] [Server thread/INFO] (Minecraft) 38 tests are now running at position 13368108, -59, -12325371!
+[03:59:48] [Server thread/INFO] (Minecraft) [                                      ]
+[03:59:49] [Server thread/INFO] (Minecraft) BoxTest died
+[03:59:49] [Server thread/INFO] (Minecraft) Named entity Sheep['jeb_'/166, l='ServerLevel[Test Level]', x=13368203.50, y=-59.00, z=-12325313.50] died: jeb_ was killed
+[03:59:49] [Server thread/INFO] (Minecraft) Named entity Sheep['jeb_'/476, l='ServerLevel[Test Level]', x=13368203.50, y=-59.00, z=-12325306.50] died: jeb_ was killed
+[03:59:49] [Server thread/INFO] (Minecraft) [+++++++_++++++++++++++_+++++++___+++++]
+[03:59:49] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++_+++++++___+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++_+++++++___+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++_+++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+_+++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++_+++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++++++++++]
+[03:59:50] [Server thread/INFO] (Minecraft) ========= 38 GAME TESTS COMPLETE ======================
+[03:59:50] [Server thread/INFO] (Minecraft) All 38 required tests passed :)
+[03:59:50] [Server thread/INFO] (Minecraft) ====================================================
+[03:59:50] [Server thread/INFO] (Minecraft) Stopping server
+[03:59:50] [Server thread/INFO] (Minecraft) Saving players
+[03:59:50] [Server thread/INFO] (Minecraft) Saving worlds
+[03:59:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[03:59:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[03:59:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[03:59:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[03:59:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:59:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:59:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[03:59:52] [Server thread/INFO] (Minecraft) Game test server shutting down
+
+> Task :check
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798171136781.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanilla-plus/vanilla-plus/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 59s
+16 actionable tasks: 16 executed
+Configuration cache entry stored.
