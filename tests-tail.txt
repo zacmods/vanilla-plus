@@ -1,0 +1,119 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: gameTests
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :processGametestResources
+> Task :writeGameTestServerLegacyClasspath
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :prepareGameTestServerRun
+
+> Task :compileGametestJava
+Note: /home/runner/work/vanilla-plus/vanilla-plus/src/gametest/java/com/zacmods/vanillaplus/test/VanillaPlusGameTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :gametestClasses
+
+> Task :runGameTestServer
+2026-12-25 04:06:34,531 main WARN Advanced terminal features are not available in this environment
+[04:06:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 20.2.93, --fml.fmlVersion, 1.0.16, --fml.mcVersion, 1.20.2, --fml.neoFormVersion, 20231019.002635]
+[04:06:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[04:06:34] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
+[04:06:34] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23133!/ Service=ModLauncher Env=SERVER
+[04:06:34] [main/WARN] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/core/1.0.16/6bab0913ca1635a8e272ef89c17befb52115a3c2/core-1.0.16.jar is missing mods.toml file
+[04:06:34] [main/WARN] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/language-java/1.0.16/2ddedcd8a488fd73e3e92a59949845e9c3a7d9f2/language-java-1.0.16.jar is missing mods.toml file
+[04:06:34] [main/WARN] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/language-lowcode/1.0.16/e627c78870d4286826c4b14c0137319ff03b4e0/language-lowcode-1.0.16.jar is missing mods.toml file
+[04:06:34] [main/WARN] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/language-minecraft/1.0.16/c1f7785ff7fc0b18aa6d2d4056dcff4fee1b32be/language-minecraft-1.0.16.jar is missing mods.toml file
+[04:06:35] [main/INFO] [ne.ne.fm.lo.mo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[04:06:36] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[04:06:36] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, .]
+[04:06:37] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.3.1).
+[04:06:43] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 20.2.93, for MC 1.20.2 with MCP 20231019.002635
+[04:06:43] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[accountsHost=https://api.mojang.com, sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[04:06:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-20.2.93.jar%23135!/assets/.mcassetsroot' uses unexpected schema
+[04:06:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-20.2.93.jar%23135!/data/.mcassetsroot' uses unexpected schema
+[04:06:45] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[04:06:45] [main/INFO] [minecraft/AdvancementTree]: Loaded 1271 advancements
+[04:06:46] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: []
+[04:06:49] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[04:06:52] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:52] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:06:53] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 5%
+[04:06:53] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 62%
+[04:06:53] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 4681 ms
+[04:06:53] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[04:06:53] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[04:06:53] [Server thread/INFO] [zacs_vanillaplus/]: Mixin audit finished
+[04:06:59] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (38 tests)...
+[04:07:00] [Server thread/INFO] [minecraft/GameTestServer]: 38 tests are now running!
+[04:07:00] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6972ms or 139 ticks behind
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: CatReturnTest has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: SkullTest has made the advancement [Monster Hunter]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: BoxTest died
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: PetTest has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: GuardTest has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: CatTest has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: StaySyncTest has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Sheep['jeb_'/251, l='ServerLevel[world]', x=106.50, y=-59.00, z=54.50] died: jeb_ was killed
+[04:07:01] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Sheep['jeb_'/272, l='ServerLevel[world]', x=97.50, y=-59.00, z=54.50] died: jeb_ was killed
+[04:07:01] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Sheep['jeb_'/349, l='ServerLevel[world]', x=104.50, y=-59.00, z=56.50] died: jeb_ was killed
+[04:07:01] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Sheep['jeb_'/407, l='ServerLevel[world]', x=102.50, y=-59.00, z=58.50] died: jeb_ was killed
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: CatsTest0 has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: CatsTest1 has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: CatsTest2 has made the advancement [Best Friends Forever]
+[04:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: RegenTest has made the advancement [Best Friends Forever]
+[04:07:04] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++++++_+++++__+++++]
+[04:07:05] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++++++_+++++__+++++]
+[04:07:05] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++++++_+++++__+++++]
+[04:07:05] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++++++_+++++__+++++]
+[04:07:06] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++++++++++++__+++++]
+[04:07:06] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++++++++++++__+++++]
+[04:07:07] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++_+++++]
+[04:07:07] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++_+++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++_+++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++_+++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++_+++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++_+++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:08] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++++++++++++++++++++++]
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++]
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: ========= 38 GAME TESTS COMPLETE ======================
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: All 38 required tests passed :)
+[04:07:09] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[04:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:07:11] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+> Task :gameTests
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/tests-1798171585966.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 49s
+9 actionable tasks: 5 executed, 4 up-to-date
+Configuration cache entry stored.

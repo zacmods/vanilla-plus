@@ -1,0 +1,84 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :processTestResources NO-SOURCE
+> Task :jarJar NO-SOURCE
+> Task :processResources
+
+> Task :createMinecraftArtifacts
+Loaded 128 artifacts from /home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+  ↓ https://piston-meta.mojang.com/v1/packages/0aa8977deae260774de557c046f15bae6ecf6e58/1.20.2.json
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.40s
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/5c292ff7d3161977041116698e295083fd5ec8f5/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/5b868151bd02b41319f54c8d4061b8cae84e665c/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/82d1974e75fc984c5ed4b038e764e50958ac61a0/client.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.49s
+[1m*** Started working on [4mmergeMappings[23;0m[23;0m
+  [33mWARNING: [23;0mnet.minecraftforge:installertools:1.3.2:fatjar is not present in the artifact manifest
+  ↓ https://maven.neoforged.net/releases/net/minecraftforge/installertools/1.3.2/installertools-1.3.2-fatjar.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.91s
+[1m*** Started working on [4mstripClient[23;0m[23;0m
+ ↳ Running external tool net.minecraftforge:installertools:1.3.2:fatjar
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.38s
+[1m*** Started working on [4mextractServer[23;0m[23;0m
+  [33mWARNING: [23;0mnet.minecraftforge:installertools:1.3.2:fatjar is not present in the artifact manifest
+ ↳ Running external tool net.minecraftforge:installertools:1.3.2:fatjar
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.81s
+[1m*** Started working on [4mstripServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.90s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.99s
+[1m*** Started working on [4mmerge[23;0m[23;0m
+  [33mWARNING: [23;0mnet.neoforged:mergetool:2.0.0:fatjar is not present in the artifact manifest
+  ↓ https://maven.neoforged.net/releases/net/neoforged/mergetool/2.0.0/mergetool-2.0.0-fatjar.jar
+ ↳ Running external tool net.neoforged:mergetool:2.0.0:fatjar
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.51s
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.61s
+[1m*** Started working on [4mrename[23;0m[23;0m
+  [33mWARNING: [23;0morg.jetbrains:annotations:24.0.1 is not present in the artifact manifest
+  ↓ https://maven.neoforged.net/releases/org/jetbrains/annotations/24.0.1/annotations-24.0.1.jar
+  [33mWARNING: [23;0mnet.neoforged:AutoRenamingTool:1.0.7:all is not present in the artifact manifest
+  ↓ https://maven.neoforged.net/releases/net/neoforged/AutoRenamingTool/1.0.7/AutoRenamingTool-1.0.7-all.jar
+ ↳ Running external tool net.neoforged:AutoRenamingTool:1.0.7:all
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.97s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+  [33mWARNING: [23;0mnet.minecraftforge:binarypatcher:1.1.1:fatjar is not present in the artifact manifest
+  ↓ https://maven.neoforged.net/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1-fatjar.jar
+ ↳ Running external tool net.minecraftforge:binarypatcher:1.1.1:fatjar
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.94s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.50s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.96s
+[1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.24s
+Total runtime: 29.77s
+
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :classes
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :jar
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798171467411.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m
+4 actionable tasks: 4 executed
+Configuration cache entry stored.
