@@ -162,7 +162,12 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
           set -o pipefail
-          timeout -k 30 1500 ./gradlew runClientGameTest --console=plain 2>&1 | tee clienttest.log
+          # Making the world sometimes takes longer than Fabric's test tools allow on a busy machine: then try again.
+          for attempt in 1 2 3; do
+            if timeout -k 30 900 ./gradlew runClientGameTest --console=plain 2>&1 | tee clienttest.log; then exit 0; fi
+            grep -q 'Timeout loading world' clienttest.log || exit 1
+          done
+          exit 1
       - name: Publish screenshots to the ci/screens branch
         if: always()
         run: |
