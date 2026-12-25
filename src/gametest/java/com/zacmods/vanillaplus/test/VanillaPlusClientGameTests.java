@@ -44,7 +44,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 				level.addFreshEntity(pig);
 			});
 			context.waitTicks(20); // let the new entities reach the client
-			context.getInput().lookAt(pigPos);
+			lookAt(context, pigPos);
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_hud");
 
@@ -145,7 +145,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			}
 			world.getServer().runCommand("tp @a %d %d %d".formatted(box.getX(), box.getY(), box.getZ() - 3));
 			context.waitTicks(20);
-			context.getInput().lookAt(box);
+			lookAt(context, box);
 			context.waitTicks(10);
 			context.takeScreenshot("vanillaplus_death_box");
 
@@ -174,6 +174,10 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			context.waitTicks(30);
 			context.takeScreenshot("vanillaplus_pets_side_view");
 		}
+	}
+
+	private static void lookAt(ClientGameTestContext context, BlockPos pos) {
+		context.runOnClient(client -> client.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, net.minecraft.world.phys.Vec3.atCenterOf(pos)));
 	}
 
 	private static <T extends TamableAnimal> void spawnPet(ServerLevel level, EntityType<T> type, BlockPos pos, net.minecraft.world.entity.player.Player owner, boolean stay) {
