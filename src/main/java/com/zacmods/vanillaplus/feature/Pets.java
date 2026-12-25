@@ -59,7 +59,7 @@ public final class Pets {
 			return InteractionResult.PASS;
 		}
 		TamableAnimal pet = (TamableAnimal) entity;
-		if (!pet.isTame() || !pet.isOwnedBy(player)) {
+		if (!pet.isTame() || !player.getUUID().equals(pet.getOwnerUUID())) {
 			return InteractionResult.PASS;
 		}
 		if (!player.isShiftKeyDown()) {
