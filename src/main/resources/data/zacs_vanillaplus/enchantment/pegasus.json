@@ -16,5 +16,6 @@
 		"feet"
 	],
 	"supported_items": "#minecraft:enchantable/foot_armor",
-	"weight": 2
+	"weight": 2,
+	"exclusive_set": "#zacs_vanillaplus:exclusive_set/pegasus"
 }

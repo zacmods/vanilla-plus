@@ -1,0 +1,9 @@
+{
+	"values": [
+		"zacs_vanillaplus:pegasus",
+		{
+			"id": "heros_toolkit:pegasus",
+			"required": false
+		}
+	]
+}

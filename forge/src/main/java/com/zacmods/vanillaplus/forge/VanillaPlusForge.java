@@ -37,6 +37,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.listener.Priority;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -114,9 +115,9 @@ public final class VanillaPlusForge implements Platform {
 		event.register(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
 	}
 
-	/** Enchantment switches: hides books whose enchantments are all switched off. */
+	/** Enchantment switches: hides books whose enchantments are all switched off or retired. */
 	private static void fillCreativeTab(BuildCreativeModeTabContentsEvent event) {
-		if (EnchantmentSwitches.anyOff()) {
+		if (EnchantmentSwitches.anyHidden()) {
 			for (var entries = event.getEntries().iterator(); entries.hasNext();) {
 				if (EnchantmentSwitches.onlySwitchedOff(entries.next().getKey())) {
 					entries.remove();
@@ -174,5 +175,10 @@ public final class VanillaPlusForge implements Platform {
 	@Override
 	public boolean hasStayPose(Entity pet) {
 		return pet.level().isClientSide() ? LYING.contains(pet) : isStaying(pet);
+	}
+
+	@Override
+	public boolean isModLoaded(String modId) {
+		return ModList.get().isLoaded(modId);
 	}
 }

@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
-/** Enchantment switches: a switched-off enchantment counts as level 0 everywhere and isn't offered. */
+/** Enchantment switches: a switched-off enchantment counts as level 0 everywhere and isn't offered. A retired one still works but isn't offered. */
 @Mixin(EnchantmentHelper.class)
 abstract class EnchantmentHelperMixin {
 	@Inject(method = "getItemEnchantmentLevel", at = @At("HEAD"), cancellable = true)
@@ -52,9 +52,9 @@ abstract class EnchantmentHelperMixin {
 		};
 	}
 
-	/** The enchanting table (and loot that enchants "with levels") picks from this list. */
+	/** The enchanting table (and loot that enchants "with levels") picks from this list. Retired ones aren't offered either. */
 	@ModifyVariable(method = "getAvailableEnchantmentResults", at = @At("HEAD"), argsOnly = true)
 	private static Stream<Holder<Enchantment>> zacs_vanillaplus$notOffered(Stream<Holder<Enchantment>> candidates) {
-		return candidates.filter(enchantment -> !EnchantmentSwitches.isOff(enchantment));
+		return candidates.filter(enchantment -> !EnchantmentSwitches.isHidden(enchantment));
 	}
 }

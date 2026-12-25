@@ -27,6 +27,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -100,9 +101,9 @@ public final class VanillaPlusNeoForge implements Platform {
 		Stacking.forEachItem(item -> event.modify(item, (components, context, self) -> components.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE)));
 	}
 
-	/** Enchantment switches: hides books whose enchantments are all switched off. */
+	/** Enchantment switches: hides books whose enchantments are all switched off or retired. */
 	private static void fillCreativeTab(BuildCreativeModeTabContentsEvent event) {
-		if (EnchantmentSwitches.anyOff()) {
+		if (EnchantmentSwitches.anyHidden()) {
 			event.removeIf(EnchantmentSwitches::onlySwitchedOff, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		}
 	}
@@ -168,5 +169,10 @@ public final class VanillaPlusNeoForge implements Platform {
 	@Override
 	public boolean hasStayPose(Entity pet) {
 		return Boolean.TRUE.equals(pet.getExistingDataOrNull(STAY_POSE));
+	}
+
+	@Override
+	public boolean isModLoaded(String modId) {
+		return ModList.get().isLoaded(modId);
 	}
 }

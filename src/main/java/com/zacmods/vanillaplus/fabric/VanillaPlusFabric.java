@@ -83,7 +83,7 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		ServerLivingEntityEvents.AFTER_DEATH.register(VanillaPlus::onDeath);
 		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> VanillaPlus.modifyLoot(context, drops));
 		CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((tab, output) -> {
-			if (EnchantmentSwitches.anyOff()) {
+			if (EnchantmentSwitches.anyHidden()) {
 				output.getDisplayStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);
 				output.getSearchTabStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);
 			}
@@ -120,5 +120,10 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 	@Override
 	public boolean hasStayPose(Entity pet) {
 		return Boolean.TRUE.equals(pet.getAttached(STAY_POSE));
+	}
+
+	@Override
+	public boolean isModLoaded(String modId) {
+		return FabricLoader.getInstance().isModLoaded(modId);
 	}
 }

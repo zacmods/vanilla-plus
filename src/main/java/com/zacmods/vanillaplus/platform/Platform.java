@@ -25,6 +25,9 @@ public interface Platform {
 	/** Whether the pet is marked as lying down. Works on both the server and the player's game. */
 	boolean hasStayPose(Entity pet);
 
+	/** Whether a mod with this ID is installed. */
+	boolean isModLoaded(String modId);
+
 	static Platform get() {
 		return Holder.instance;
 	}

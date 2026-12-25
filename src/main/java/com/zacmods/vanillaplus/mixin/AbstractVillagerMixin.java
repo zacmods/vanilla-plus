@@ -23,7 +23,7 @@ abstract class AbstractVillagerMixin {
 	 */
 	@Inject(method = "getOffers", at = @At("RETURN"))
 	private void zacs_vanillaplus$cleanOffers(CallbackInfoReturnable<MerchantOffers> cir) {
-		if (!EnchantmentSwitches.anyOff() || !(((Entity) (Object) this).level() instanceof ServerLevel level) || cir.getReturnValue() == null) {
+		if (!EnchantmentSwitches.anyHidden() || !(((Entity) (Object) this).level() instanceof ServerLevel level) || cir.getReturnValue() == null) {
 			return;
 		}
 		for (MerchantOffer offer : cir.getReturnValue()) {

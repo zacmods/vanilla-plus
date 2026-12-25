@@ -431,6 +431,54 @@ public class VanillaPlusGameTests {
 		helper.succeed();
 	}
 
+	/** Hero's Toolkit isn't installed in tests, so Feather Falling stands in for its Pegasus. */
+	private static final java.util.Map<String, String> PEGASUS_RETIRED = java.util.Map.of("zacs_vanillaplus:pegasus", "minecraft:feather_falling");
+
+	@GameTest(structure = ARENA)
+	public void retiredPegasusIsSwappedInLootAndTrades(GameTestHelper helper) {
+		var registries = helper.getLevel().registryAccess();
+		var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+		var pegasus = enchantments.getOrThrow(ModEnchantments.PEGASUS);
+		var standIn = enchantments.getOrThrow(Enchantments.FEATHER_FALLING);
+		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+		net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(book, e -> e.set(pegasus, 2));
+		ItemStack cleaned;
+		com.zacmods.vanillaplus.feature.EnchantmentSwitches.setRetiredForTesting(PEGASUS_RETIRED);
+		try {
+			cleaned = com.zacmods.vanillaplus.feature.EnchantmentSwitches.clean(book, registries, helper.getLevel().getRandom(), net.minecraft.tags.EnchantmentTags.TRADEABLE);
+		} finally {
+			com.zacmods.vanillaplus.feature.EnchantmentSwitches.setRetiredForTesting(null);
+		}
+		var stored = cleaned.get(DataComponents.STORED_ENCHANTMENTS);
+		check(helper, stored != null && stored.getLevel(standIn) == 2 && stored.getLevel(pegasus) == 0,
+				"a retired Pegasus II book should become the other mod's Pegasus II, got " + stored);
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void retiredPegasusStillWorksButIsNotHandedOut(GameTestHelper helper) {
+		var pegasus = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchantments.PEGASUS);
+		ItemStack boots = enchanted(helper, Items.IRON_BOOTS, ModEnchantments.PEGASUS, 2);
+		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+		net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(book, e -> e.set(pegasus, 2));
+		int level;
+		boolean hidden;
+		boolean bookHidden;
+		com.zacmods.vanillaplus.feature.EnchantmentSwitches.setRetiredForTesting(PEGASUS_RETIRED);
+		try {
+			level = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(pegasus, boots);
+			hidden = com.zacmods.vanillaplus.feature.EnchantmentSwitches.isHidden(pegasus);
+			bookHidden = com.zacmods.vanillaplus.feature.EnchantmentSwitches.onlySwitchedOff(book);
+		} finally {
+			com.zacmods.vanillaplus.feature.EnchantmentSwitches.setRetiredForTesting(null);
+		}
+		check(helper, level == 2, "boots that already have a retired Pegasus II should keep level II, was " + level);
+		check(helper, hidden, "a retired Pegasus should be kept out of the enchanting table, loot and trades");
+		check(helper, bookHidden, "a retired Pegasus book should be hidden from the creative menu");
+		check(helper, !com.zacmods.vanillaplus.feature.EnchantmentSwitches.isHidden(pegasus), "without the other mod, Pegasus should be handed out as normal");
+		helper.succeed();
+	}
+
 	@GameTest(structure = ARENA, maxTicks = 400)
 	public void leavesFallFastOnceTheLogIsGone(GameTestHelper helper) {
 		BlockPos log = new BlockPos(5, 1, 5);

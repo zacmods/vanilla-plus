@@ -21,6 +21,9 @@ The mod ID, `zacs_vanillaplus`, comes from its earlier name, Zac's Vanilla+.
 | Area Miner I–III | Pickaxes, shovels | Mines 3x3 (I), 3 tall by 5 wide (II) or 5x5 (III), flat against the face you hit. |
 
 Sneak to mine a single block with Vein Miner, Lumberjack or Area Miner. Vein Miner and Area Miner can't go on the same pickaxe.
+Hero's Toolkit has its own Pegasus with the same effect. With both mods installed, only Hero's Toolkit's Pegasus is handed out
+(enchanting table, loot, trades, creative menu), so Pegasus books always combine. Boots and books that already have
+Chocolate Box's Pegasus keep it and it keeps working, but the two Pegasus enchantments can't go on the same boots.
 All five turn up in the enchanting table, in loot and from librarians.
 
 ## Everything else

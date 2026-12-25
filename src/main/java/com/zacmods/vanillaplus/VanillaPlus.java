@@ -87,7 +87,7 @@ public final class VanillaPlus {
 	/** Wither skull drop chance; enchantment switches keep switched-off enchantments out of all loot. */
 	public static void modifyLoot(LootContext context, List<ItemStack> drops) {
 		DeathDrops.witherSkull(context, drops);
-		if (EnchantmentSwitches.anyOff()) {
+		if (EnchantmentSwitches.anyHidden()) {
 			drops.replaceAll(stack -> EnchantmentSwitches.clean(stack, context.getLevel().registryAccess(), context.getRandom(), EnchantmentTags.ON_RANDOM_LOOT));
 		}
 	}
