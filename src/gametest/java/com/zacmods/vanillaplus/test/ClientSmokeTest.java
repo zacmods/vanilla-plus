@@ -7,6 +7,7 @@ import java.util.function.BooleanSupplier;
 
 import com.zacmods.vanillaplus.client.SettingsScreen;
 import com.zacmods.vanillaplus.client.mixin.AbstractContainerScreenAccessor;
+import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.Pets;
 
 import org.slf4j.Logger;
@@ -110,6 +111,7 @@ public final class ClientSmokeTest {
 			dog.setHealth(5.0F); // hurt, so its health bar shows
 			Pets.setStay(dog, true);
 			player.level().addFreshEntity(dog);
+			player.level().setBlockAndUpdate(player.blockPosition().offset(-2, 0, 4), DeathBoxes.BLOCK.defaultBlockState()); // for the picture
 		}), () -> dogLies(client), 20);
 		shot("hud_and_dog");
 		step("the dog gets up again", () -> server.execute(() -> Pets.setStay(dog, false)), () -> !dogLies(client), 10);

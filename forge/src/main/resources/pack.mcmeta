@@ -1,9 +1,7 @@
 {
 	"pack": {
 		"description": "Chocolate Box",
-		"pack_format": 64,
-		"supported_formats": [64, 200],
-		"min_format": 64,
-		"max_format": 200
+		"pack_format": 42,
+		"supported_formats": [42, 57]
 	}
 }
