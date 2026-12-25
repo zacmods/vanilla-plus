@@ -2,6 +2,8 @@ package net.fabricmc.fabric.api.entity;
 
 import com.mojang.authlib.GameProfile;
 
+import net.minecraft.network.Connection;
+import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +24,7 @@ public class FakePlayer extends ServerPlayer {
 
 	private FakePlayer(ServerLevel level, GameProfile profile) {
 		super(level.getServer(), level, profile);
-		connection = new ServerGamePacketListenerImpl(level.getServer(), new net.minecraft.network.Connection(PacketFlow.SERVERBOUND) { }, this) {
+		connection = new ServerGamePacketListenerImpl(level.getServer(), new NoConnection(), this) {
 			@Override
 			public void send(Packet<?> packet) {
 			}
@@ -45,5 +47,15 @@ public class FakePlayer extends ServerPlayer {
 	@Override
 	public boolean isInvulnerableTo(DamageSource source) {
 		return true;
+	}
+
+	private static final class NoConnection extends Connection {
+		NoConnection() {
+			super(PacketFlow.SERVERBOUND);
+		}
+
+		@Override
+		public void setListener(PacketListener listener) {
+		}
 	}
 }
