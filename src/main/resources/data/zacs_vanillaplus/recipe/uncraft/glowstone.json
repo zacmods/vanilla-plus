@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:glowstone"
+		{
+			"item": "minecraft:glowstone"
+		}
 	],
 	"result": {
 		"id": "minecraft:glowstone_dust",

@@ -4,11 +4,9 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
@@ -25,23 +23,29 @@ public final class HealthBar {
 	private HealthBar() {
 	}
 
-	public static void apply(Entity entity, EntityRenderState state, float partialTick) {
-		if (!VanillaPlusConfig.get().mobHealth.above() || !(entity instanceof LivingEntity mob) || mob instanceof Player
-				|| mob instanceof ArmorStand || !mob.isAlive() || mob.isInvisible() || state.distanceToCameraSq > RANGE_SQ) {
-			return;
-		}
+	/** The bar for this mob right now, or null if it shouldn't have one. */
+	public static MutableComponent of(Entity entity) {
 		Minecraft mc = Minecraft.getInstance();
+		if (!VanillaPlusConfig.get().mobHealth.above() || !(entity instanceof LivingEntity mob) || mob instanceof Player || mob instanceof ArmorStand
+				|| !mob.isAlive() || mob.isInvisible() || mc.getEntityRenderDispatcher().distanceToSqr(mob) > RANGE_SQ) {
+			return null;
+		}
 		float health = mob.getHealth();
 		float max = mob.getMaxHealth();
 		if (max <= 0 || (health >= max && mc.crosshairPickEntity != mob)) {
-			return;
+			return null;
 		}
 		int filled = Math.clamp(Math.round(SEGMENTS * health / max), health > 0 ? 1 : 0, SEGMENTS);
-		MutableComponent bar = Component.literal("|".repeat(filled)).withStyle(ChatFormatting.RED)
+		return Component.literal("|".repeat(filled)).withStyle(ChatFormatting.RED)
 				.append(Component.literal("|".repeat(SEGMENTS - filled)).withStyle(ChatFormatting.DARK_GRAY));
-		state.nameTag = state.nameTag == null ? bar : state.nameTag.copy().append(" ").append(bar);
-		if (state.nameTagAttachment == null) {
-			state.nameTagAttachment = mob.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, mob.getYRot(partialTick));
+	}
+
+	/** What a mob's name tag says: its name, then the bar. Just the bar for a mob without a name tag (an empty name). */
+	public static Component withBar(Entity entity, Component name) {
+		MutableComponent bar = of(entity);
+		if (bar == null) {
+			return name;
 		}
+		return name.getString().isEmpty() ? bar : name.copy().append(" ").append(bar);
 	}
 }

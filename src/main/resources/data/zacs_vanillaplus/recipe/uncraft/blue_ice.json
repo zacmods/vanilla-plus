@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:blue_ice"
+		{
+			"item": "minecraft:blue_ice"
+		}
 	],
 	"result": {
 		"id": "minecraft:packed_ice",

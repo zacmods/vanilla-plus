@@ -7,7 +7,6 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import java.util.List;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -79,7 +78,7 @@ public final class EnchantmentSwitches {
 		}
 		EnchantmentHelper.updateEnchantments(stack, enchantments -> enchantments.removeIf(EnchantmentSwitches::isOff));
 		if (stack.is(Items.ENCHANTED_BOOK) && EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty()) {
-			Registry<Enchantment> registry = registries.lookupOrThrow(Registries.ENCHANTMENT);
+			var registry = registries.lookupOrThrow(Registries.ENCHANTMENT);
 			List<Holder<Enchantment>> choices = registry.get(pool).map(set -> set.stream().filter(e -> !isOff(e)).toList()).orElse(List.of());
 			if (choices.isEmpty()) {
 				return stack.transmuteCopy(Items.BOOK, stack.getCount());

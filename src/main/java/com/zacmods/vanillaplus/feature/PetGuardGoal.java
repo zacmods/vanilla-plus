@@ -7,7 +7,6 @@ import java.util.List;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -109,8 +108,8 @@ public class PetGuardGoal extends Goal {
 			dog.getLookControl().setLookAt(enemy, 30.0F, 30.0F);
 			dog.getNavigation().moveTo(enemy, 1.2);
 			double reach = dog.getBbWidth() * 2.0 + enemy.getBbWidth();
-			if (cooldown == 0 && dog.distanceToSqr(enemy) <= reach * reach && dog.level() instanceof ServerLevel level) {
-				dog.doHurtTarget(level, enemy);
+			if (cooldown == 0 && dog.distanceToSqr(enemy) <= reach * reach) {
+				dog.doHurtTarget(enemy);
 				cooldown = 20;
 			}
 			return;

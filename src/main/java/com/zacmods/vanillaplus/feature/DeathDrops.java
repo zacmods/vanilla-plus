@@ -38,8 +38,8 @@ public final class DeathDrops {
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		if (entity.getType() == EntityType.WARDEN) {
 			switch (config.wardenDrop) {
-				case NETHER_STAR -> entity.spawnAtLocation(level, Items.NETHER_STAR);
-				case NETHERITE_UPGRADE -> entity.spawnAtLocation(level, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+				case NETHER_STAR -> entity.spawnAtLocation(Items.NETHER_STAR);
+				case NETHERITE_UPGRADE -> entity.spawnAtLocation(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
 				case NONE -> {
 				}
 			}
@@ -64,8 +64,8 @@ public final class DeathDrops {
 		if (setting == WitherSkullDrop.REGULAR) {
 			return;
 		}
-		Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
-		if (entity == null || entity.getType() != EntityType.WITHER_SKELETON || !context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
+		Entity entity = context.getParamOrNull(LootContextParams.THIS_ENTITY);
+		if (entity == null || entity.getType() != EntityType.WITHER_SKELETON || !context.hasParam(LootContextParams.LAST_DAMAGE_PLAYER)) {
 			return;
 		}
 		drops.removeIf(stack -> stack.is(Items.WITHER_SKELETON_SKULL));

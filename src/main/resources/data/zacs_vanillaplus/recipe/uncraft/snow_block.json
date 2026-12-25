@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:snow_block"
+		{
+			"item": "minecraft:snow_block"
+		}
 	],
 	"result": {
 		"id": "minecraft:snowball",

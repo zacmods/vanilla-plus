@@ -7,7 +7,6 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 
 /** Runs on everything any loot table gives. Switched on by data/forge/loot_modifiers/global_loot_modifiers.json. */
@@ -18,7 +17,7 @@ final class DropsModifier implements IGlobalLootModifier {
 	}
 
 	@Override
-	public ObjectArrayList<ItemStack> apply(LootTable table, ObjectArrayList<ItemStack> drops, LootContext context) {
+	public ObjectArrayList<ItemStack> apply(ObjectArrayList<ItemStack> drops, LootContext context) {
 		VanillaPlus.modifyLoot(context, drops);
 		return drops;
 	}

@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -42,7 +41,6 @@ import net.minecraft.world.level.material.MapColor;
 public final class DeathBoxes {
 	public static final ResourceKey<Block> KEY = ResourceKey.create(Registries.BLOCK, VanillaPlus.id("death_box"));
 	public static final Block BLOCK = new DeathBoxBlock(BlockBehaviour.Properties.of()
-			.setId(KEY)
 			.mapColor(MapColor.COLOR_RED)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()); // unbreakable blocks can't be pushed by pistons either
@@ -91,7 +89,7 @@ public final class DeathBoxes {
 				|| !(level.getBlockEntity(pos) instanceof DeathBoxBlockEntity box)) {
 			return false;
 		}
-		Display.TextDisplay label = EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
+		Display.TextDisplay label = EntityType.TEXT_DISPLAY.create(level);
 		UUID labelId = null;
 		if (label != null) {
 			label.setText(Component.literal(player.getGameProfile().getName()));
@@ -120,8 +118,8 @@ public final class DeathBoxes {
 
 	/** Where the box goes: where the player died if possible, else the nearest spot with ground under it. */
 	static BlockPos findSpot(ServerLevel level, BlockPos died) {
-		int minY = level.getMinY();
-		int maxY = level.getMaxY();
+		int minY = level.getMinBuildHeight();
+		int maxY = level.getMaxBuildHeight() - 1;
 		BlockPos start = new BlockPos(died.getX(), Math.clamp(died.getY(), minY + 1, maxY - 1), died.getZ());
 		if (start.getY() == died.getY() && fits(level, start, false)) {
 			return start;

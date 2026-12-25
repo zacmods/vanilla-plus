@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:quartz_block"
+		{
+			"item": "minecraft:quartz_block"
+		}
 	],
 	"result": {
 		"id": "minecraft:quartz",

@@ -154,7 +154,7 @@ public class VanillaPlusGameTests {
 		Warden warden = helper.spawnWithNoFreeWill(EntityType.WARDEN, new BlockPos(3, 1, 3));
 		ServerLevel level = helper.getLevel();
 		float before = zombie.getHealth();
-		zombie.hurtServer(level, level.damageSources().sonicBoom(warden), 10.0F);
+		zombie.hurt(level.damageSources().sonicBoom(warden), 10.0F);
 		float taken = before - zombie.getHealth();
 		check(helper, Math.abs(taken - 2.0F) < 0.01F, "Boom Shield IV should cut a 10 damage sonic boom to 2, took " + taken);
 		helper.succeed();
@@ -164,7 +164,7 @@ public class VanillaPlusGameTests {
 	public void wardenDropsANetherStar(GameTestHelper helper) {
 		floor(helper, 5);
 		Warden warden = helper.spawnWithNoFreeWill(EntityType.WARDEN, new BlockPos(2, 1, 2));
-		warden.kill(helper.getLevel());
+		warden.kill();
 		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.NETHER_STAR));
 	}
 
@@ -178,7 +178,7 @@ public class VanillaPlusGameTests {
 		ServerLevel level = helper.getLevel();
 		config.witherSkullDrop = com.zacmods.vanillaplus.VanillaPlusConfig.WitherSkullDrop.ALWAYS;
 		try {
-			skeleton.hurtServer(level, level.damageSources().playerAttack(player), 1000.0F);
+			skeleton.hurt(level.damageSources().playerAttack(player), 1000.0F);
 		} finally {
 			config.witherSkullDrop = before;
 		}
@@ -292,7 +292,7 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA)
 	public void blastFurnaceMakesGlass(GameTestHelper helper) {
-		ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = ResourceKey.create(Registries.RECIPE, VanillaPlus.id("glass_from_blasting"));
+		var key = VanillaPlus.id("glass_from_blasting");
 		check(helper, helper.getLevel().getServer().getRecipeManager().byKey(key).isPresent(), "the blast furnace glass recipe didn't load");
 		helper.succeed();
 	}
@@ -479,7 +479,7 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA)
 	public void uncraftingRecipesLoad(GameTestHelper helper) {
 		for (String name : new String[] {"quartz_block", "amethyst_block", "glowstone", "wool", "prismarine_bricks"}) {
-			ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = ResourceKey.create(Registries.RECIPE, VanillaPlus.id("uncraft/" + name));
+			var key = VanillaPlus.id("uncraft/" + name);
 			check(helper, helper.getLevel().getServer().getRecipeManager().byKey(key).isPresent(), "uncrafting recipe " + name + " didn't load");
 		}
 		helper.succeed();
@@ -500,7 +500,7 @@ public class VanillaPlusGameTests {
 	public void someSheepSpawnRainbow(GameTestHelper helper) {
 		int rainbow = 0;
 		for (int i = 0; i < 400; i++) {
-			var sheep = EntityType.SHEEP.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1 + i % 10, 1, 1 + i / 40)), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
+			var sheep = EntityType.SHEEP.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1 + i % 10, 1, 1 + i / 40)), net.minecraft.world.entity.MobSpawnType.SPAWN_ITEM_USE);
 			if (sheep.hasCustomName() && "jeb_".equals(sheep.getCustomName().getString())) {
 				rainbow++;
 			}

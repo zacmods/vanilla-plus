@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderLookup;
 
 /**
  * Data condition "zacs_vanillaplus:uncrafting": true when the Uncrafting setting is on. The recipes in
@@ -34,7 +34,7 @@ public final class UncraftingCondition implements ResourceCondition {
 	}
 
 	@Override
-	public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+	public boolean test(HolderLookup.@Nullable Provider registries) {
 		return VanillaPlusConfig.get().uncrafting;
 	}
 }

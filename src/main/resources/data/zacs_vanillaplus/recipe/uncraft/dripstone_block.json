@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:dripstone_block"
+		{
+			"item": "minecraft:dripstone_block"
+		}
 	],
 	"result": {
 		"id": "minecraft:pointed_dripstone",

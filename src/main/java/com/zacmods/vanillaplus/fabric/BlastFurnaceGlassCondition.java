@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderLookup;
 
 /**
  * Data condition "zacs_vanillaplus:blast_furnace_glass": true when the Blast Glass setting is on. The blast
@@ -34,7 +34,7 @@ public final class BlastFurnaceGlassCondition implements ResourceCondition {
 	}
 
 	@Override
-	public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+	public boolean test(HolderLookup.@Nullable Provider registries) {
 		return VanillaPlusConfig.get().blastFurnaceGlass;
 	}
 }

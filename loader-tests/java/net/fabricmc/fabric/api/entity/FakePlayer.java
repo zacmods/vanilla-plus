@@ -46,7 +46,7 @@ public class FakePlayer extends ServerPlayer {
 	}
 
 	@Override
-	public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+	public boolean isInvulnerableTo(DamageSource source) {
 		return true;
 	}
 }

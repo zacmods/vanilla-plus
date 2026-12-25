@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:honeycomb_block"
+		{
+			"item": "minecraft:honeycomb_block"
+		}
 	],
 	"result": {
 		"id": "minecraft:honeycomb",

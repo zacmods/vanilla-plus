@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.item.ItemStack;
@@ -94,8 +93,8 @@ public final class ClientSmokeTest {
 
 	private static void plan(Minecraft client) {
 		MinecraftServer server = client.getSingleplayerServer();
-		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.getValue(ResourceLocation.withDefaultNamespace("wolf"))
-				.create(server.getPlayerList().getPlayers().getFirst().level(), EntitySpawnReason.COMMAND);
+		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace("wolf"))
+				.create(server.getPlayerList().getPlayers().getFirst().level());
 
 		step("the world loads", () -> { }, () -> true, 100);
 		step("a dog on Stay is shown lying down", () -> server.execute(() -> {

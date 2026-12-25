@@ -9,9 +9,7 @@
 		"GameRendererMixin",
 		"PlayerScopingMixin",
 		"ShieldRendererMixin",
-		"WolfModelMixin",
-		"WolfRenderStateMixin",
-		"WolfRendererMixin"
+		"WolfModelMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

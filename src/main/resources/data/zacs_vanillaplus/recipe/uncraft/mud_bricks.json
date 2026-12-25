@@ -2,7 +2,9 @@
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
-		"minecraft:mud_bricks"
+		{
+			"item": "minecraft:mud_bricks"
+		}
 	],
 	"result": {
 		"id": "minecraft:packed_mud",
