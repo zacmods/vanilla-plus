@@ -28,6 +28,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** What a death box holds: the items, some experience, whose box it is, and the floating name tag above it. */
 public class DeathBoxBlockEntity extends BlockEntity {
+	/** The game's own way to save an item, so whatever other mods keep on it is saved too. */
+	private static final Codec<ItemStack> ITEM = CompoundTag.CODEC.xmap(ItemStack::of, stack -> stack.save(new CompoundTag()));
 	private List<ItemStack> items = new ArrayList<>();
 	private int experience;
 	private UUID owner;
@@ -88,7 +90,7 @@ public class DeathBoxBlockEntity extends BlockEntity {
 	protected void saveAdditional(CompoundTag tag) {
 		super.saveAdditional(tag);
 		DynamicOps<Tag> ops = NbtOps.INSTANCE;
-		write(tag, ops, "Items", ItemStack.CODEC.listOf(), items.stream().filter(s -> !s.isEmpty()).toList());
+		write(tag, ops, "Items", ITEM.listOf(), items.stream().filter(s -> !s.isEmpty()).toList());
 		write(tag, ops, "Experience", Codec.INT, experience);
 		write(tag, ops, "Owner", UUIDUtil.CODEC, owner);
 		write(tag, ops, "OwnerName", Codec.STRING, ownerName);
@@ -99,7 +101,7 @@ public class DeathBoxBlockEntity extends BlockEntity {
 	public void load(CompoundTag tag) {
 		super.load(tag);
 		DynamicOps<Tag> ops = NbtOps.INSTANCE;
-		items = new ArrayList<>(read(tag, ops, "Items", ItemStack.CODEC.listOf(), List.of()));
+		items = new ArrayList<>(read(tag, ops, "Items", ITEM.listOf(), List.of()));
 		experience = read(tag, ops, "Experience", Codec.INT, 0);
 		owner = read(tag, ops, "Owner", UUIDUtil.CODEC, null);
 		ownerName = read(tag, ops, "OwnerName", Codec.STRING, "");
