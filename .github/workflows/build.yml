@@ -43,6 +43,14 @@ jobs:
             sleep 90
           done
           exit 1
+      # The finished jar on a real server, on every Minecraft version it's for.
+      - name: start installed servers with the finished jar
+        id: installed
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          GAME_JAVA="$JAVA_HOME_21_X64" bash loader-tests/installed-server.sh fabric 2>&1 | tee installed.log
       - name: look up signatures listed in ci/probe.txt
         if: always()
         run: |
@@ -73,12 +81,14 @@ jobs:
         run: |
           MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           {
-            echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: build ${{ steps.build.outcome }}"
+            echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: build ${{ steps.build.outcome }}, installed servers ${{ steps.installed.outcome }}"
+            grep -E "^(PASS|FAIL)" installed.log || true
             grep -E "error:|warning: \[|What went wrong|FAILURE" -A4 build.log | head -600 || true
             echo "---- game tests ----"
             grep -iE "gametest|game test|test.*(passed|failed)|zacs_vanillaplus_test|AssertionException|GameTestAssert" build.log | head -200 || true
           } > out/build.txt
           tail -200 build.log > out/build-tail.txt || true
+          cp installed.log out/ 2>/dev/null || true
           ls -la build/libs > out/libs.txt 2>&1 || true
           cd out
           git init -q
@@ -93,5 +103,5 @@ jobs:
           name: chocolate-box-jar
           path: build/libs/
       - name: fail if the build failed
-        if: steps.build.outcome != 'success'
+        if: steps.build.outcome != 'success' || steps.installed.outcome != 'success'
         run: exit 1
