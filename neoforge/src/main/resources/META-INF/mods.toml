@@ -21,14 +21,14 @@ config="zacs_vanillaplus.neoforge.mixins.json"
 
 [[dependencies.zacs_vanillaplus]]
 modId="neoforge"
-type="required"
+mandatory=true
 versionRange="${neo_version_range}"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.zacs_vanillaplus]]
 modId="minecraft"
-type="required"
+mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"

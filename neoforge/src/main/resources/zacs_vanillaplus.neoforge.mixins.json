@@ -4,6 +4,7 @@
 	"package": "com.zacmods.vanillaplus.neoforge.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
+		"EnchantmentTagLevelMixin",
 		"ServerPlayerGameModeMixin"
 	],
 	"injectors": {

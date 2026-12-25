@@ -35,7 +35,7 @@ public final class TestMod {
 	private static void tick(Minecraft client) {
 		if (!opened && client.screen instanceof TitleScreen && client.getOverlay() == null) {
 			opened = true;
-			client.createWorldOpenFlows().checkForBackupAndLoad("clienttest", () -> { });
+			client.createWorldOpenFlows().loadLevel(client.screen, "clienttest");
 		}
 		ClientSmokeTest.tick(client);
 	}

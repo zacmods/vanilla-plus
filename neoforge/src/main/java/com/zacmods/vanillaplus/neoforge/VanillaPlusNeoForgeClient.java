@@ -17,7 +17,6 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Hooks the player's side of the mod up to NeoForge's events. Only loaded in the player's game, never on a server. */
 final class VanillaPlusNeoForgeClient implements ClientPlatform {
@@ -52,11 +51,11 @@ final class VanillaPlusNeoForgeClient implements ClientPlatform {
 	@Override
 	public boolean canSend(MessageType<?> type) {
 		ClientPacketListener connection = Minecraft.getInstance().getConnection();
-		return connection != null && connection.isConnected(type.id());
+		return connection != null && VanillaPlusNeoForge.channel.isRemotePresent(connection.getConnection());
 	}
 
 	@Override
 	public void send(Message message) {
-		PacketDistributor.SERVER.noArg().send(new Payload<>(message));
+		VanillaPlusNeoForge.channel.sendToServer(message);
 	}
 }

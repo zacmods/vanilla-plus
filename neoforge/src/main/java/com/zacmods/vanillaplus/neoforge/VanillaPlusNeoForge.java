@@ -18,6 +18,7 @@ import com.zacmods.vanillaplus.network.Messages;
 import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -27,32 +28,38 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.TickEvent;
-import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlerEvent;
-import net.neoforged.neoforge.network.registration.IPayloadRegistrar;
+import net.neoforged.neoforge.network.NetworkRegistry;
+import net.neoforged.neoforge.network.PlayNetworkDirection;
+import net.neoforged.neoforge.network.simple.SimpleChannel;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /** NeoForge's entry point: hooks the mod up to NeoForge's events. */
 @Mod(VanillaPlus.MOD_ID)
 public final class VanillaPlusNeoForge implements Platform {
-	public VanillaPlusNeoForge(IEventBus modBus) {
-		VanillaPlus.init(this);
+	// Optional: players without the mod can still talk to the server, and the other way round.
+	static final SimpleChannel channel = NetworkRegistry.newSimpleChannel(VanillaPlus.id("main"), () -> "1", version -> true, version -> true);
+	private static int messageCount;
 
+	public VanillaPlusNeoForge() {
+		VanillaPlus.init(this);
+		Messages.TO_SERVER.forEach(VanillaPlusNeoForge::toServer);
+		Messages.TO_PLAYER.forEach(VanillaPlusNeoForge::toPlayer);
+
+		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modBus.addListener(VanillaPlusNeoForge::register);
-		modBus.addListener(VanillaPlusNeoForge::registerMessages);
 		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(Stacking::apply));
 		modBus.addListener(VanillaPlusNeoForge::fillCreativeTab);
 
@@ -71,7 +78,6 @@ public final class VanillaPlusNeoForge implements Platform {
 		game.addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> VanillaPlus.onDeath(event.getEntity(), event.getSource()));
 		game.addListener(VanillaPlusNeoForge::onEntityLoad);
 		game.addListener(VanillaPlusNeoForge::onEntityClick);
-		game.addListener(VanillaPlusNeoForge::onEnchantmentLevel);
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			VanillaPlusNeoForgeClient.init(modBus);
@@ -90,20 +96,14 @@ public final class VanillaPlusNeoForge implements Platform {
 		event.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
 	}
 
-	private static void registerMessages(RegisterPayloadHandlerEvent event) {
-		IPayloadRegistrar messages = event.registrar(VanillaPlus.MOD_ID).versioned("1").optional();
-		Messages.TO_SERVER.forEach(message -> toServer(messages, message));
-		Messages.TO_PLAYER.forEach(message -> toPlayer(messages, message));
+	private static <T extends Message> void toServer(Messages.ToServer<T> message) {
+		channel.messageBuilder(message.type().messageClass(), messageCount++, PlayNetworkDirection.PLAY_TO_SERVER).encoder(Message::write).decoder(message.type().reader()::apply)
+				.consumerMainThread((received, context) -> message.handler().accept(received, context.getSender())).add();
 	}
 
-	private static <T extends Message> void toServer(IPayloadRegistrar messages, Messages.ToServer<T> message) {
-		messages.<Payload<T>>play(message.type().id(), buffer -> new Payload<>(message.type().reader().apply(buffer)), sides -> sides.server((payload, context) ->
-				context.workHandler().execute(() -> context.player().ifPresent(player -> message.handler().accept(payload.message(), (ServerPlayer) player)))));
-	}
-
-	private static <T extends Message> void toPlayer(IPayloadRegistrar messages, Messages.ToPlayer<T> message) {
-		messages.<Payload<T>>play(message.type().id(), buffer -> new Payload<>(message.type().reader().apply(buffer)), sides -> sides.client((payload, context) ->
-				context.workHandler().execute(() -> message.handler().accept(payload.message()))));
+	private static <T extends Message> void toPlayer(Messages.ToPlayer<T> message) {
+		channel.messageBuilder(message.type().messageClass(), messageCount++, PlayNetworkDirection.PLAY_TO_CLIENT).encoder(Message::write).decoder(message.type().reader()::apply)
+				.consumerMainThread((received, context) -> message.handler().accept(received)).add();
 	}
 
 	/** Enchantment switches: hides books whose enchantments are all switched off. */
@@ -149,13 +149,6 @@ public final class VanillaPlusNeoForge implements Platform {
 		}
 	}
 
-	/** Enchantment switches: NeoForge asks items for their enchantments directly in places, skipping the method EnchantmentHelperMixin changes. */
-	private static void onEnchantmentLevel(GetEnchantmentLevelEvent event) {
-		if (EnchantmentSwitches.anyOff()) {
-			event.getEnchantments().keySet().removeIf(EnchantmentSwitches::isOff);
-		}
-	}
-
 	@Override
 	public Path configDir() {
 		return FMLPaths.CONFIGDIR.get();
@@ -163,12 +156,12 @@ public final class VanillaPlusNeoForge implements Platform {
 
 	@Override
 	public boolean canSend(ServerPlayer player, MessageType<?> type) {
-		// No channel: another mod's fake player
-		return player.connection.getConnection().channel() != null && player.connection.isConnected(type.id());
+		Connection connection = player.connection.getConnection();
+		return connection.channel() != null && channel.isRemotePresent(connection); // null: another mod's fake player
 	}
 
 	@Override
 	public void send(ServerPlayer player, Message message) {
-		PacketDistributor.PLAYER.with(player).send(new Payload<>(message));
+		channel.sendTo(message, player.connection.getConnection(), PlayNetworkDirection.PLAY_TO_CLIENT);
 	}
 }

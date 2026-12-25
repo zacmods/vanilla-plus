@@ -1,7 +1,5 @@
 package com.zacmods.vanillaplus.deathbox;
 
-import com.mojang.serialization.MapCodec;
-
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -20,15 +18,9 @@ import net.minecraft.world.phys.BlockHitResult;
  * Only its owner can open it (right- or left-click), and then it disappears and the items pop out.
  */
 public class DeathBoxBlock extends BaseEntityBlock {
-	public static final MapCodec<DeathBoxBlock> CODEC = simpleCodec(DeathBoxBlock::new);
 
 	public DeathBoxBlock(Properties properties) {
 		super(properties);
-	}
-
-	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return CODEC;
 	}
 
 	/** Older versions leave blocks like this one invisible unless they say otherwise. */

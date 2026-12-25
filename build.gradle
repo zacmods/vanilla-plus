@@ -74,7 +74,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	toolchain.languageVersion = JavaLanguageVersion.of(17) // what Minecraft 1.20.4 runs on (Gradle itself needs Java 25)
+	toolchain.languageVersion = JavaLanguageVersion.of(17) // what Minecraft 1.20.2 runs on (Gradle itself needs Java 25)
 	withSourcesJar()
 	sourceCompatibility = JavaVersion.VERSION_17
 	targetCompatibility = JavaVersion.VERSION_17

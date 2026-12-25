@@ -93,6 +93,10 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 jar {
+	// For the first NeoForge versions, which don't read the list in mods.toml
+	manifest {
+		attributes 'MixinConfigs': 'zacs_vanillaplus.mixins.json,zacs_vanillaplus.client.mixins.json,zacs_vanillaplus.neoforge.mixins.json'
+	}
 	from('../LICENSE') {
 		rename { "${it}_chocolate-box" }
 	}
