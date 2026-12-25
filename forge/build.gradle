@@ -49,7 +49,12 @@ minecraft {
 			workingDir = layout.projectDirectory.dir('run')
 			// Development runs only (the boot test): load every mixin target at startup so a broken mixin fails the test.
 			systemProperty 'zacs_vanillaplus.audit', 'true'
-			mixinConfigs.each { args "--mixin.config=$it" }
+			// This Forge version only finds the mod in its build folder when told where that is.
+			def built = layout.buildDirectory.dir('sourceSets').get().asFile
+			environment 'MOD_CLASSES', "zacs_vanillaplus%%$built/main"
+			with('gametest') {
+				environment 'MOD_CLASSES', "zacs_vanillaplus%%$built/main${File.pathSeparator}zacs_vanillaplus_test%%$built/gametest"
+			}
 		}
 		register('client') {
 			// Plays the real game for a minute: see loader-tests/client-test.sh
