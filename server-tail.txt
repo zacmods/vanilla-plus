@@ -1,0 +1,126 @@
+Calculating task graph as no cached configuration is available for tasks: runServer
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :writeServerLegacyClasspath
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 16
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/a1cdf9ee8858a02ab49e61e9a2144e3721cbbbb7/16.json
+100/3685 downloads
+200/3685 downloads
+300/3685 downloads
+400/3685 downloads
+500/3685 downloads
+600/3685 downloads
+700/3685 downloads
+800/3685 downloads
+900/3685 downloads
+1000/3685 downloads
+1100/3685 downloads
+1200/3685 downloads
+1300/3685 downloads
+1400/3685 downloads
+1500/3685 downloads
+1600/3685 downloads
+1700/3685 downloads
+1800/3685 downloads
+1900/3685 downloads
+2000/3685 downloads
+2100/3685 downloads
+2200/3685 downloads
+2300/3685 downloads
+2400/3685 downloads
+2500/3685 downloads
+2600/3685 downloads
+2700/3685 downloads
+2800/3685 downloads
+2900/3685 downloads
+3000/3685 downloads
+3100/3685 downloads
+3200/3685 downloads
+3300/3685 downloads
+3400/3685 downloads
+3500/3685 downloads
+3600/3685 downloads
+Downloaded 3685 files with a total size of 539 MiB
+
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[03:18:45] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserveruserdev, --gameDir, ., --fml.neoForgeVersion, 20.6.144, --fml.fmlVersion, 3.0.45, --fml.mcVersion, 1.20.6, --fml.neoFormVersion, 20240627.102356, --nogui]
+[03:18:45] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[03:18:45] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.2+main.4612c65f starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[03:18:45] [main/WARN] [ne.ne.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/vanilla-plus/vanilla-plus/neoforge/run/config/fml.toml is not correct. Correcting
+[03:18:45] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
+[03:18:45] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[03:18:45] [main/INFO] [ne.ne.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[03:18:45] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserveruserdev
+[03:18:45] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.13.4+mixin.0.8.5/8adf0cff1795a169141b9e16ad7b9f6e2527a990/sponge-mixin-0.13.4+mixin.0.8.5.jar%2388!/ Service=ModLauncher Env=SERVER
+[03:18:45] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[03:18:45] [main/INFO] [ne.ne.fm.lo.FMLServiceProvider/CORE]: Loading coremod script-engine for [neoforge]
+[03:18:47] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[03:18:47] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserveruserdev' with arguments [--gameDir, ., --nogui]
+[03:18:48] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[03:18:55] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03:18:55] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03:18:55] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[03:18:55] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[03:18:55] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[03:18:55] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 20.6.144, for MC 1.20.6
+[03:18:55] [modloading-sync-worker/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration file /home/runner/work/vanilla-plus/vanilla-plus/neoforge/run/config/neoforge-common.toml is not correct. Correcting
+[03:18:55] [modloading-sync-worker/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general was corrected from null to its default, SimpleCommentedConfig:{}. 
+[03:18:55] [modloading-sync-worker/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.logUntranslatedItemTagWarnings was corrected from null to its default, SILENCED. 
+[03:18:55] [modloading-sync-worker/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.logLegacyTagWarnings was corrected from null to its default, DEV_SHORT. 
+[03:18:55] [modloading-sync-worker/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.splitPacketMaxSizeLimitMb was corrected from null to its default, 128. 
+[03:18:55] [modloading-sync-worker/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.maxAdhocChannelLimit was corrected from null to its default, 2048. 
+[03:18:55] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[03:18:55] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-20.6.144.jar%23122!/assets/.mcassetsroot' uses unexpected schema
+[03:18:55] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-20.6.144.jar%23122!/data/.mcassetsroot' uses unexpected schema
+[03:18:56] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[03:18:57] [main/INFO] [minecraft/RecipeManager]: Loaded 1196 recipes
+[03:18:57] [main/INFO] [minecraft/AdvancementTree]: Loaded 1276 advancements
+[03:18:58] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.6
+[03:18:58] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[03:18:58] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[03:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[03:18:58] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[03:18:58] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[03:18:58] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[03:18:58] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[03:18:58] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[03:18:58] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration file /home/runner/work/vanilla-plus/vanilla-plus/neoforge/run/config/neoforge-server.toml is not correct. Correcting
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, neoforge:default_handler. 
+[03:18:58] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[03:18:58] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[03:19:04] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[03:19:04] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[03:19:04] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[03:19:05] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[03:19:05] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[03:19:06] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 12%
+[03:19:06] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 20%
+[03:19:07] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 30%
+[03:19:07] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[03:19:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 59%
+[03:19:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[03:19:09] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 95%
+[03:19:09] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 5057 ms
+[03:19:09] [Server thread/INFO] [minecraft/DedicatedServer]: Done (11.099s)! For help, type "help"
+[03:19:09] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: []
+[03:19:09] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[03:19:09] [Server thread/INFO] [zacs_vanillaplus/]: Mixin audit finished
+BOOT-TEST EXIT 143
