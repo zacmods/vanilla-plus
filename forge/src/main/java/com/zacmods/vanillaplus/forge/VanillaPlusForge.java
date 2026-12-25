@@ -108,8 +108,8 @@ public final class VanillaPlusForge implements Platform {
 	}
 
 	private static void register(RegisterEvent event) {
-		event.register(Registries.BLOCK, DeathBoxes.KEY.identifier(), () -> DeathBoxes.BLOCK);
-		event.register(Registries.BLOCK_ENTITY_TYPE, DeathBoxes.KEY.identifier(), () -> {
+		event.register(Registries.BLOCK, DeathBoxes.KEY.location(), () -> DeathBoxes.BLOCK);
+		event.register(Registries.BLOCK_ENTITY_TYPE, DeathBoxes.KEY.location(), () -> {
 			DeathBoxes.BLOCK_ENTITY = new BlockEntityType<>(DeathBoxBlockEntity::new, Set.of(DeathBoxes.BLOCK));
 			return DeathBoxes.BLOCK_ENTITY;
 		});

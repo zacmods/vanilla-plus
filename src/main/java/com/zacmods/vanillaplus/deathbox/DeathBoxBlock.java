@@ -2,7 +2,7 @@ package com.zacmods.vanillaplus.deathbox;
 
 import com.mojang.serialization.MapCodec;
 
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;

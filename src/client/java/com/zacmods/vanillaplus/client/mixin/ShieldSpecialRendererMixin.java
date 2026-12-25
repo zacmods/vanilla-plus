@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.minecraft.client.model.object.equipment.ShieldModel;
+import net.minecraft.client.model.ShieldModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.MaterialSet;
@@ -39,7 +39,7 @@ abstract class ShieldSpecialRendererMixin {
 			return;
 		}
 		Material sprite = ModelBakery.NO_PATTERN_SHIELD;
-		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), light, overlay,
+		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderType.entityTranslucent(sprite.atlasLocation()), light, overlay,
 				SeeThroughShield.TINT, materials.get(sprite), outlineColor, null);
 		ci.cancel();
 	}

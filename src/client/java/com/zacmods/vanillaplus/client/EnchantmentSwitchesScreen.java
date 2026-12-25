@@ -41,9 +41,9 @@ public class EnchantmentSwitchesScreen extends Screen {
 			return list;
 		}
 		minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(holder -> {
-			boolean ours = holder.key().identifier().getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID);
+			boolean ours = holder.key().location().getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID);
 			Component name = ours ? holder.value().description().copy().withStyle(net.minecraft.ChatFormatting.GOLD) : holder.value().description();
-			list.add(new Entry(holder.key().identifier().toString(), name, ours));
+			list.add(new Entry(holder.key().location().toString(), name, ours));
 		});
 		list.sort(Comparator.comparing((Entry e) -> !e.ours()).thenComparing(e -> e.name().getString()));
 		return list;

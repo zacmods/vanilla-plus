@@ -31,7 +31,7 @@ public final class Stacking {
 		if (config.stackableDiscs) {
 			// Every music disc, vanilla or from mods that follow the usual "music_disc_" naming.
 			for (var entry : BuiltInRegistries.ITEM.entrySet()) {
-				if (entry.getKey().identifier().getPath().startsWith("music_disc_")) {
+				if (entry.getKey().location().getPath().startsWith("music_disc_")) {
 					change.accept(entry.getValue());
 				}
 			}

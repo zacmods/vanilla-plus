@@ -9,7 +9,7 @@ import java.util.function.Consumer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Finds the tests in VanillaPlusGameTests, for NeoForge and Forge to register. (Fabric finds them by itself.) */
 public final class LoaderTests {
@@ -19,11 +19,11 @@ public final class LoaderTests {
 	}
 
 	/** The names match the test_instance files that loader-tests.gradle writes. */
-	public static void forEach(BiConsumer<Identifier, Consumer<GameTestHelper>> register) {
+	public static void forEach(BiConsumer<ResourceLocation, Consumer<GameTestHelper>> register) {
 		VanillaPlusGameTests tests = new VanillaPlusGameTests();
 		for (Method method : VanillaPlusGameTests.class.getMethods()) {
 			if (method.isAnnotationPresent(GameTest.class)) {
-				register.accept(Identifier.fromNamespaceAndPath(MOD_ID, method.getName().toLowerCase(Locale.ROOT)), helper -> run(tests, method, helper));
+				register.accept(ResourceLocation.fromNamespaceAndPath(MOD_ID, method.getName().toLowerCase(Locale.ROOT)), helper -> run(tests, method, helper));
 			}
 		}
 	}

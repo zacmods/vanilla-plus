@@ -40,7 +40,7 @@ public final class EnchantmentSwitches {
 		if (ids.isEmpty()) {
 			return false;
 		}
-		return enchantment.unwrapKey().map(key -> ids.contains(key.identifier().toString())).orElse(false);
+		return enchantment.unwrapKey().map(key -> ids.contains(key.location().toString())).orElse(false);
 	}
 
 	private static Set<String> disabledIds() {

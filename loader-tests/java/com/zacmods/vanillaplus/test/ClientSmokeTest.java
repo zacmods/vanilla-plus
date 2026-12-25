@@ -21,7 +21,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -94,7 +94,7 @@ public final class ClientSmokeTest {
 
 	private static void plan(Minecraft client) {
 		MinecraftServer server = client.getSingleplayerServer();
-		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("wolf"))
+		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.getValue(ResourceLocation.withDefaultNamespace("wolf"))
 				.create(server.getPlayerList().getPlayers().getFirst().level(), EntitySpawnReason.COMMAND);
 
 		step("the world loads", () -> { }, () -> true, 100);

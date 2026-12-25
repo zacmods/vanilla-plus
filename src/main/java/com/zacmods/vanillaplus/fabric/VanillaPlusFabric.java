@@ -52,7 +52,7 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 	public void onInitialize() {
 		VanillaPlus.init(this);
 		Registry.register(BuiltInRegistries.BLOCK, DeathBoxes.KEY, DeathBoxes.BLOCK);
-		DeathBoxes.BLOCK_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, DeathBoxes.KEY.identifier(),
+		DeathBoxes.BLOCK_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, DeathBoxes.KEY.location(),
 				FabricBlockEntityTypeBuilder.create(DeathBoxBlockEntity::new, DeathBoxes.BLOCK).build());
 		BlastFurnaceGlassCondition.register();
 		UncraftingCondition.register();

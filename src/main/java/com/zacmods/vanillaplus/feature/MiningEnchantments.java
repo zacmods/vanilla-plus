@@ -15,7 +15,7 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -41,7 +41,7 @@ import net.minecraft.world.phys.HitResult;
  */
 public final class MiningEnchantments {
 	/** Every ore, vanilla or modded: the "c:ores" tag that Fabric, NeoForge and Forge all share. */
-	private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores"));
+	private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "ores"));
 	/** True while this class is breaking the extra blocks, so they don't set off more mining. */
 	private static boolean breaking = false;
 	/** The face of the block each player is mining, remembered from just before the block broke. */
