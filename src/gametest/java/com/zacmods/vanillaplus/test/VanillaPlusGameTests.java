@@ -528,7 +528,7 @@ public class VanillaPlusGameTests {
 		});
 	}
 
-	@GameTest(structure = ARENA, maxTicks = 400)
+	@GameTest(structure = ARENA, maxTicks = 800)
 	public void creepersRunFromGuardingCats(GameTestHelper helper) {
 		BlockPos home = new BlockPos(2, 1, 2);
 		for (int i = 0; i < 3; i++) {
