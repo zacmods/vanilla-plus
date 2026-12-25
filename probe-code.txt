@@ -1,0 +1,18 @@
+=== net.minecraft.server.level.ServerLevel wakeUpAllPlayers
+  private void wakeUpAllPlayers();
+    Code:
+         0: aload_0
+         1: getfield      #553                // Field sleepStatus:Lnet/minecraft/server/players/SleepStatus;
+         4: invokevirtual #881                // Method net/minecraft/server/players/SleepStatus.removeAllSleepers:()V
+         7: aload_0
+         8: getfield      #225                // Field players:Ljava/util/List;
+        11: invokeinterface #885,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        16: invokedynamic #898,  0            // InvokeDynamic #7:test:()Ljava/util/function/Predicate;
+        21: invokeinterface #904,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        26: invokestatic  #910                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+        29: invokeinterface #914,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        34: checkcast     #781                // class java/util/List
+        37: invokedynamic #923,  0            // InvokeDynamic #8:accept:()Ljava/util/function/Consumer;
+        42: invokeinterface #924,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        47: return
+
