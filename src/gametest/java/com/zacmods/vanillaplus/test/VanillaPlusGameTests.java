@@ -6,7 +6,6 @@ import com.mojang.authlib.GameProfile;
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
-import com.zacmods.vanillaplus.feature.FrogLegs;
 import com.zacmods.vanillaplus.feature.Pets;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
@@ -15,7 +14,6 @@ import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -132,14 +130,23 @@ public class VanillaPlusGameTests {
 		ServerPlayer player = player(helper, "AnvilTest");
 		AnvilMenu menu = new AnvilMenu(0, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(BlockPos.ZERO)));
 		ItemStack sword = enchanted(helper, Items.DIAMOND_SWORD, Enchantments.SHARPNESS, 3);
-		sword.set(DataComponents.REPAIR_COST, 63);
+		sword.setRepairCost(63);
 		ItemStack other = enchanted(helper, Items.DIAMOND_SWORD, Enchantments.UNBREAKING, 3);
-		other.set(DataComponents.REPAIR_COST, 63);
+		other.setRepairCost(63);
 		menu.getSlot(AnvilMenu.INPUT_SLOT).set(sword);
 		menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(other);
 		menu.createResult();
 		check(helper, !menu.getSlot(AnvilMenu.RESULT_SLOT).getItem().isEmpty(), "anvil gave no result (Too Expensive)");
 		check(helper, menu.getCost() <= 39, "anvil cost " + menu.getCost() + " is over 39");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void enchantingTableOffersToolEnchantmentsOnTheRightTools(GameTestHelper helper) {
+		var onAxe = net.minecraft.world.item.enchantment.EnchantmentHelper.getAvailableEnchantmentResults(30, new ItemStack(Items.DIAMOND_AXE), false).stream().map(e -> e.enchantment).toList();
+		var onPickaxe = net.minecraft.world.item.enchantment.EnchantmentHelper.getAvailableEnchantmentResults(30, new ItemStack(Items.DIAMOND_PICKAXE), false).stream().map(e -> e.enchantment).toList();
+		check(helper, onAxe.contains(ModEnchantments.LUMBERJACK) && !onAxe.contains(ModEnchantments.VEIN_MINER) && !onAxe.contains(ModEnchantments.AREA_MINER), "an axe should be offered Lumberjack only");
+		check(helper, !onPickaxe.contains(ModEnchantments.LUMBERJACK) && onPickaxe.contains(ModEnchantments.VEIN_MINER) && onPickaxe.contains(ModEnchantments.AREA_MINER), "a pickaxe should be offered Vein Miner and Area Miner");
 		helper.succeed();
 	}
 
@@ -196,8 +203,7 @@ public class VanillaPlusGameTests {
 			helper.assertBlockPresent(DeathBoxes.BLOCK, spot);
 			helper.assertItemEntityNotPresent(Items.DIAMOND);
 			BlockPos abs = helper.absolutePos(spot);
-			helper.getLevel().getBlockState(abs).useWithoutItem(helper.getLevel(), player,
-					new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
+			helper.getLevel().getBlockState(abs).use(helper.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
 		});
 		helper.runAfterDelay(15, () -> {
 			helper.assertBlockNotPresent(DeathBoxes.BLOCK, spot);
@@ -309,14 +315,12 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA)
 	public void frogLegsAddsJumpBoost(GameTestHelper helper) {
 		ServerPlayer player = player(helper, "FrogTest");
-		double before = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
+		float before = player.getJumpBoostPower();
 		player.setItemSlot(EquipmentSlot.LEGS, enchanted(helper, Items.IRON_LEGGINGS, ModEnchantments.FROG_LEGS, 2));
-		FrogLegs.tick(player);
-		double after = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
-		check(helper, Math.abs(after - before - 0.2) < 0.001, "Frog Legs II should add 0.2 jump strength, added " + (after - before));
+		float added = player.getJumpBoostPower() - before;
+		check(helper, Math.abs(added - 0.2F) < 0.001F, "Frog Legs II should add 0.2 jump power, added " + added);
 		player.setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
-		FrogLegs.tick(player);
-		check(helper, Math.abs(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH) - before) < 0.001, "jump boost should go when the leggings come off");
+		check(helper, player.getJumpBoostPower() == before, "jump boost should go when the leggings come off");
 		helper.succeed();
 	}
 
@@ -397,7 +401,7 @@ public class VanillaPlusGameTests {
 	public void switchedOffEnchantmentLeavesLootAndTrades(GameTestHelper helper) {
 		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
 		var mending = Enchantments.MENDING;
-		net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(book, e -> e.set(mending, 1));
+		net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(java.util.Map.of(mending, 1), book);
 		java.util.List<String> off = com.zacmods.vanillaplus.VanillaPlusConfig.get().disabledEnchantments;
 		off.add("minecraft:mending");
 		ItemStack cleaned;
@@ -406,8 +410,8 @@ public class VanillaPlusGameTests {
 		} finally {
 			off.remove("minecraft:mending");
 		}
-		var stored = cleaned.get(DataComponents.STORED_ENCHANTMENTS);
-		check(helper, stored != null && !stored.isEmpty() && stored.keySet().stream().noneMatch(e -> e.value() == mending), "the Mending book should have been given another enchantment, got " + stored);
+		var stored = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(cleaned);
+		check(helper, !stored.isEmpty() && !stored.containsKey(mending), "the Mending book should have been given another enchantment, got " + stored);
 		helper.succeed();
 	}
 
@@ -445,7 +449,7 @@ public class VanillaPlusGameTests {
 		helper.setBlock(b.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HINGE, right).setValue(net.minecraft.world.level.block.DoorBlock.HALF, upper));
 		ServerPlayer player = player(helper, "DoorTest");
 		BlockPos abs = helper.absolutePos(a);
-		helper.getLevel().getBlockState(abs).useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false));
+		helper.getLevel().getBlockState(abs).use(helper.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false));
 		check(helper, helper.getBlockState(a).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "the clicked door should open");
 		check(helper, helper.getBlockState(b).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), "its partner should open too");
 		helper.succeed();
@@ -565,7 +569,7 @@ public class VanillaPlusGameTests {
 
 	private static void click(GameTestHelper helper, ServerPlayer player, BlockPos pos) {
 		BlockPos abs = helper.absolutePos(pos);
-		helper.getLevel().getBlockState(abs).useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
+		helper.getLevel().getBlockState(abs).use(helper.getLevel(), player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
 	}
 
 	private static void placeDoor(GameTestHelper helper, net.minecraft.world.level.block.Block block, BlockPos pos, Direction facing, net.minecraft.world.level.block.state.properties.DoorHingeSide hinge) {

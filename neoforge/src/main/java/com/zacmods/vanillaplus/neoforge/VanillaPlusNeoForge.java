@@ -1,7 +1,6 @@
 package com.zacmods.vanillaplus.neoforge;
 
 import java.nio.file.Path;
-import java.util.function.Consumer;
 
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
@@ -13,25 +12,26 @@ import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.Pets;
 import com.zacmods.vanillaplus.feature.Stacking;
 import com.zacmods.vanillaplus.feature.StayPose;
-import com.zacmods.vanillaplus.feature.TrashSlot;
-import com.zacmods.vanillaplus.feature.XpRepair;
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
+import com.zacmods.vanillaplus.network.Messages;
 import com.zacmods.vanillaplus.platform.Platform;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.TickEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -39,32 +39,31 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlerEvent;
+import net.neoforged.neoforge.network.registration.IPayloadRegistrar;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /** NeoForge's entry point: hooks the mod up to NeoForge's events. */
 @Mod(VanillaPlus.MOD_ID)
 public final class VanillaPlusNeoForge implements Platform {
-	/** What the player's game does with these messages; set by VanillaPlusNeoForgeClient. */
-	static Consumer<ItemStack> onTrashContents = stack -> { };
-	static Consumer<StayPose> onStayPose = pose -> { };
-
 	public VanillaPlusNeoForge(IEventBus modBus) {
 		VanillaPlus.init(this);
 
 		modBus.addListener(VanillaPlusNeoForge::register);
 		modBus.addListener(VanillaPlusNeoForge::registerMessages);
-		modBus.addListener(VanillaPlusNeoForge::changeStackSizes);
+		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(Stacking::apply));
 		modBus.addListener(VanillaPlusNeoForge::fillCreativeTab);
 
 		IEventBus game = NeoForge.EVENT_BUS;
 		game.addListener((ServerStartedEvent event) -> VanillaPlus.onServerStarted());
 		game.addListener((ServerStoppingEvent event) -> HelmetLight.removeAll(event.getServer()));
-		game.addListener((ServerTickEvent.Post event) -> VanillaPlus.onServerTick(event.getServer()));
+		game.addListener((TickEvent.ServerTickEvent event) -> {
+			if (event.phase == TickEvent.Phase.END) {
+				VanillaPlus.onServerTick(event.getServer());
+			}
+		});
 		game.addListener(VanillaPlusNeoForge::onJoin);
 		game.addListener(VanillaPlusNeoForge::onLeave);
 		game.addListener(VanillaPlusNeoForge::onStartTracking);
@@ -73,6 +72,10 @@ public final class VanillaPlusNeoForge implements Platform {
 		game.addListener(VanillaPlusNeoForge::onEntityLoad);
 		game.addListener(VanillaPlusNeoForge::onEntityClick);
 		game.addListener(VanillaPlusNeoForge::onEnchantmentLevel);
+
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			VanillaPlusNeoForgeClient.init(modBus);
+		}
 	}
 
 	private static void register(RegisterEvent event) {
@@ -87,18 +90,20 @@ public final class VanillaPlusNeoForge implements Platform {
 		event.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
 	}
 
-	private static void registerMessages(RegisterPayloadHandlersEvent event) {
-		PayloadRegistrar messages = event.registrar("1").optional();
-		messages.playToServer(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, context) -> XpRepair.onRequest((ServerPlayer) context.player()));
-		messages.playToServer(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, context) -> TrashSlot.onClick((ServerPlayer) context.player()));
-		messages.playToServer(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, context) -> Crawling.onRequest((ServerPlayer) context.player(), payload.crawl()));
-		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC, (payload, context) -> onTrashContents.accept(payload.stack()));
-		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC, (payload, context) -> Crawling.apply(payload));
-		messages.playToClient(StayPose.TYPE, StayPose.CODEC, (payload, context) -> onStayPose.accept(payload));
+	private static void registerMessages(RegisterPayloadHandlerEvent event) {
+		IPayloadRegistrar messages = event.registrar(VanillaPlus.MOD_ID).versioned("1").optional();
+		Messages.TO_SERVER.forEach(message -> toServer(messages, message));
+		Messages.TO_PLAYER.forEach(message -> toPlayer(messages, message));
 	}
 
-	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
-		Stacking.forEachItem(item -> event.modify(item, components -> components.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE)));
+	private static <T extends Message> void toServer(IPayloadRegistrar messages, Messages.ToServer<T> message) {
+		messages.<Payload<T>>play(message.type().id(), buffer -> new Payload<>(message.type().reader().apply(buffer)), sides -> sides.server((payload, context) ->
+				context.workHandler().execute(() -> context.player().ifPresent(player -> message.handler().accept(payload.message(), (ServerPlayer) player)))));
+	}
+
+	private static <T extends Message> void toPlayer(IPayloadRegistrar messages, Messages.ToPlayer<T> message) {
+		messages.<Payload<T>>play(message.type().id(), buffer -> new Payload<>(message.type().reader().apply(buffer)), sides -> sides.client((payload, context) ->
+				context.workHandler().execute(() -> message.handler().accept(payload.message()))));
 	}
 
 	/** Enchantment switches: hides books whose enchantments are all switched off. */
@@ -147,7 +152,7 @@ public final class VanillaPlusNeoForge implements Platform {
 	/** Enchantment switches: NeoForge asks items for their enchantments directly in places, skipping the method EnchantmentHelperMixin changes. */
 	private static void onEnchantmentLevel(GetEnchantmentLevelEvent event) {
 		if (EnchantmentSwitches.anyOff()) {
-			event.getEnchantments().removeIf(EnchantmentSwitches::isOff);
+			event.getEnchantments().keySet().removeIf(EnchantmentSwitches::isOff);
 		}
 	}
 
@@ -157,13 +162,13 @@ public final class VanillaPlusNeoForge implements Platform {
 	}
 
 	@Override
-	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+	public boolean canSend(ServerPlayer player, MessageType<?> type) {
 		// No channel: another mod's fake player
-		return player.connection.getConnection().channel() != null && player.connection.hasChannel(type);
+		return player.connection.getConnection().channel() != null && player.connection.isConnected(type.id());
 	}
 
 	@Override
-	public void send(ServerPlayer player, CustomPacketPayload payload) {
-		PacketDistributor.sendToPlayer(player, payload);
+	public void send(ServerPlayer player, Message message) {
+		PacketDistributor.PLAYER.with(player).send(new Payload<>(message));
 	}
 }

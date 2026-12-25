@@ -23,13 +23,13 @@ abstract class EntityRendererMixin<T extends Entity> {
 	protected abstract boolean shouldShowName(T entity);
 
 	@Shadow
-	protected abstract void renderNameTag(T entity, Component name, PoseStack poseStack, MultiBufferSource buffers, int light, float partialTick);
+	protected abstract void renderNameTag(T entity, Component name, PoseStack poseStack, MultiBufferSource buffers, int light);
 
 	/** A mob whose name isn't showing gets a name tag that is only the bar. */
 	@Inject(method = "render", at = @At("TAIL"))
 	private void zacs_vanillaplus$healthBar(T entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, CallbackInfo ci) {
 		if (!shouldShowName(entity) && HealthBar.of(entity) != null) {
-			renderNameTag(entity, CommonComponents.EMPTY, poseStack, buffers, light, partialTick);
+			renderNameTag(entity, CommonComponents.EMPTY, poseStack, buffers, light);
 		}
 	}
 

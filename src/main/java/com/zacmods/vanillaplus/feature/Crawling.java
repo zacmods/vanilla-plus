@@ -4,15 +4,12 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
 import com.zacmods.vanillaplus.platform.Platform;
 
-import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -29,25 +26,33 @@ public final class Crawling {
 	private static final Set<UUID> CRAWLING = ConcurrentHashMap.newKeySet();
 
 	/** Sent by the player's game when they press the key: start (true) or stop (false) crawling. */
-	public record Request(boolean crawl) implements CustomPacketPayload {
-		public static final CustomPacketPayload.Type<Request> TYPE = new CustomPacketPayload.Type<>(VanillaPlus.id("crawl"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Request> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Request::crawl, Request::new);
+	public record Request(boolean crawl) implements Message {
+		public static final MessageType<Request> TYPE = new MessageType<>("crawl", Request.class, buffer -> new Request(buffer.readBoolean()));
 
 		@Override
-		public Type<? extends CustomPacketPayload> type() {
+		public MessageType<?> type() {
 			return TYPE;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf buffer) {
+			buffer.writeBoolean(crawl);
 		}
 	}
 
 	/** Sent by the server to every player: this player started or stopped crawling. */
-	public record State(UUID player, boolean crawling) implements CustomPacketPayload {
-		public static final CustomPacketPayload.Type<State> TYPE = new CustomPacketPayload.Type<>(VanillaPlus.id("crawl_state"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, State> CODEC = StreamCodec.composite(
-				UUIDUtil.STREAM_CODEC, State::player, ByteBufCodecs.BOOL, State::crawling, State::new);
+	public record State(UUID player, boolean crawling) implements Message {
+		public static final MessageType<State> TYPE = new MessageType<>("crawl_state", State.class, buffer -> new State(buffer.readUUID(), buffer.readBoolean()));
 
 		@Override
-		public Type<? extends CustomPacketPayload> type() {
+		public MessageType<?> type() {
 			return TYPE;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf buffer) {
+			buffer.writeUUID(player);
+			buffer.writeBoolean(crawling);
 		}
 	}
 

@@ -11,6 +11,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -49,7 +50,7 @@ public final class DeathDrops {
 			double w = entity.getBbWidth() / 3.0;
 			double h = entity.getBbHeight() / 3.0;
 			// Low is the original amount; Medium doubles it, High quadruples it.
-			int count = Math.clamp((int) (entity.getBbWidth() * entity.getBbHeight() * 25), 12, 60) * multiplier;
+			int count = Mth.clamp((int) (entity.getBbWidth() * entity.getBbHeight() * 25), 12, 60) * multiplier;
 			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()),
 					entity.getX(), entity.getY() + entity.getBbHeight() / 2.0, entity.getZ(), count, w, h, w, 0.15);
 		}

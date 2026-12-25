@@ -4,30 +4,32 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-import com.zacmods.vanillaplus.VanillaPlus;
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
 import com.zacmods.vanillaplus.platform.Platform;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.TamableAnimal;
 
 /** Server to player's game: this pet lies down (or no longer does), so the dog can be drawn that way. */
-public record StayPose(int entity, boolean lying) implements CustomPacketPayload {
-	public static final Type<StayPose> TYPE = new Type<>(VanillaPlus.id("stay_pose"));
-	public static final StreamCodec<RegistryFriendlyByteBuf, StayPose> CODEC = StreamCodec.composite(
-			ByteBufCodecs.VAR_INT, StayPose::entity, ByteBufCodecs.BOOL, StayPose::lying, StayPose::new);
+public record StayPose(int entity, boolean lying) implements Message {
+	public static final MessageType<StayPose> TYPE = new MessageType<>("stay_pose", StayPose.class, buffer -> new StayPose(buffer.readVarInt(), buffer.readBoolean()));
 
 	/** The player's game only: the pets the server says are lying down. */
 	private static final Set<Entity> LYING = Collections.newSetFromMap(new WeakHashMap<>());
 
 	@Override
-	public Type<? extends CustomPacketPayload> type() {
+	public MessageType<?> type() {
 		return TYPE;
+	}
+
+	@Override
+	public void write(FriendlyByteBuf buffer) {
+		buffer.writeVarInt(entity);
+		buffer.writeBoolean(lying);
 	}
 
 	/** Tells the players around that a pet lies down or gets up. */

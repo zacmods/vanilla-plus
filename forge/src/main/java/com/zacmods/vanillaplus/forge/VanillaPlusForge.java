@@ -1,7 +1,6 @@
 package com.zacmods.vanillaplus.forge;
 
 import java.nio.file.Path;
-import java.util.function.Consumer;
 
 import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
@@ -13,23 +12,20 @@ import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.Pets;
 import com.zacmods.vanillaplus.feature.Stacking;
 import com.zacmods.vanillaplus.feature.StayPose;
-import com.zacmods.vanillaplus.feature.TrashSlot;
-import com.zacmods.vanillaplus.feature.XpRepair;
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
+import com.zacmods.vanillaplus.network.Messages;
 import com.zacmods.vanillaplus.platform.Platform;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.GatherComponentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -40,47 +36,41 @@ import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.network.Channel;
 import net.minecraftforge.network.ChannelBuilder;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.SimpleChannel;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /** Forge's entry point: hooks the mod up to Forge's events. */
 @Mod(VanillaPlus.MOD_ID)
 public final class VanillaPlusForge implements Platform {
-	/** What the player's game does with these messages; set by VanillaPlusForgeClient. */
-	static Consumer<ItemStack> onTrashContents = stack -> { };
-	static Consumer<StayPose> onStayPose = pose -> { };
+	static SimpleChannel channel;
 
-	static Channel<CustomPacketPayload> channel;
-
-	public VanillaPlusForge(FMLJavaModLoadingContext context) {
+	public VanillaPlusForge() {
 		VanillaPlus.init(this);
 		// Optional: players without the mod can still talk to the server, and the other way round.
-		channel = ChannelBuilder.named(VanillaPlus.id("main")).networkProtocolVersion(1).optional().payloadChannel()
-				.play()
-				.serverbound()
-				.addMain(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, from) -> XpRepair.onRequest(from.getSender()))
-				.addMain(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, from) -> TrashSlot.onClick(from.getSender()))
-				.addMain(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, from) -> Crawling.onRequest(from.getSender(), payload.crawl()))
-				.clientbound()
-				.addMain(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC, (payload, from) -> onTrashContents.accept(payload.stack()))
-				.addMain(Crawling.State.TYPE, Crawling.State.CODEC, (payload, from) -> Crawling.apply(payload))
-				.addMain(StayPose.TYPE, StayPose.CODEC, (payload, from) -> onStayPose.accept(payload))
-				.build();
+		channel = ChannelBuilder.named(VanillaPlus.id("main")).networkProtocolVersion(1).optional().simpleChannel();
+		Messages.TO_SERVER.forEach(VanillaPlusForge::toServer);
+		Messages.TO_PLAYER.forEach(VanillaPlusForge::toPlayer);
 
-		IEventBus modBus = context.getModEventBus();
+		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modBus.addListener(VanillaPlusForge::register);
 		modBus.addListener(VanillaPlusForge::fillCreativeTab);
+		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(Stacking::apply));
 
 		IEventBus game = MinecraftForge.EVENT_BUS;
-		game.addListener(VanillaPlusForge::changeStackSize);
 		game.addListener((ServerStartedEvent event) -> VanillaPlus.onServerStarted());
 		game.addListener((ServerStoppingEvent event) -> HelmetLight.removeAll(event.getServer()));
-		game.addListener((TickEvent.ServerTickEvent.Post event) -> VanillaPlus.onServerTick(event.getServer()));
+		game.addListener((TickEvent.ServerTickEvent event) -> {
+			if (event.phase == TickEvent.Phase.END) {
+				VanillaPlus.onServerTick(event.getServer());
+			}
+		});
 		game.addListener(VanillaPlusForge::onJoin);
 		game.addListener(VanillaPlusForge::onLeave);
 		game.addListener(VanillaPlusForge::onStartTracking);
@@ -116,13 +106,14 @@ public final class VanillaPlusForge implements Platform {
 		event.register(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
 	}
 
-	/** Forge asks once per item what it is like. */
-	private static void changeStackSize(GatherComponentsEvent.Item event) {
-		Stacking.forEachItem(item -> {
-			if (item == event.getOwner()) {
-				event.register(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE);
-			}
-		});
+	private static <T extends Message> void toServer(Messages.ToServer<T> message) {
+		channel.messageBuilder(message.type().messageClass(), NetworkDirection.PLAY_TO_SERVER).encoder(Message::write).decoder(message.type().reader())
+				.consumerMainThread((received, context) -> message.handler().accept(received, context.getSender())).add();
+	}
+
+	private static <T extends Message> void toPlayer(Messages.ToPlayer<T> message) {
+		channel.messageBuilder(message.type().messageClass(), NetworkDirection.PLAY_TO_CLIENT).encoder(Message::write).decoder(message.type().reader())
+				.consumerMainThread((received, context) -> message.handler().accept(received)).add();
 	}
 
 	/** Enchantment switches: hides books whose enchantments are all switched off. */
@@ -160,15 +151,15 @@ public final class VanillaPlusForge implements Platform {
 	}
 
 	@Override
-	public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+	public boolean canSend(ServerPlayer player, MessageType<?> type) {
 		Connection connection = player.connection.getConnection();
 		return connection.channel() != null && channel.isRemotePresent(connection); // null: another mod's fake player
 	}
 
 	@Override
-	public void send(ServerPlayer player, CustomPacketPayload payload) {
-		if (canSend(player, payload.type())) {
-			channel.send(payload, player.connection.getConnection());
+	public void send(ServerPlayer player, Message message) {
+		if (canSend(player, message.type())) {
+			channel.send(message, player.connection.getConnection());
 		}
 	}
 }

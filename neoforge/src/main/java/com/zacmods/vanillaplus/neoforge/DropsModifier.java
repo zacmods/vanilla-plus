@@ -1,6 +1,6 @@
 package com.zacmods.vanillaplus.neoforge;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import com.zacmods.vanillaplus.VanillaPlus;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 
 /** Runs on everything any loot table gives. Switched on by data/neoforge/loot_modifiers/global_loot_modifiers.json. */
 final class DropsModifier implements IGlobalLootModifier {
-	static final MapCodec<DropsModifier> CODEC = MapCodec.unit(new DropsModifier());
+	static final Codec<DropsModifier> CODEC = Codec.unit(new DropsModifier());
 
 	private DropsModifier() {
 	}
@@ -23,7 +23,7 @@ final class DropsModifier implements IGlobalLootModifier {
 	}
 
 	@Override
-	public MapCodec<? extends IGlobalLootModifier> codec() {
+	public Codec<? extends IGlobalLootModifier> codec() {
 		return CODEC;
 	}
 }

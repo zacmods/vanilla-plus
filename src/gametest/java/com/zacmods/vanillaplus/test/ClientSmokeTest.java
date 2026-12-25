@@ -95,7 +95,7 @@ public final class ClientSmokeTest {
 	private static void plan(Minecraft client) {
 		MinecraftServer server = client.getSingleplayerServer();
 		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation("wolf"))
-				.create(server.getPlayerList().getPlayers().getFirst().level());
+				.create(server.getPlayerList().getPlayers().get(0).level());
 
 		step("the world loads", () -> { }, () -> true, 100);
 		step("a dog on Stay is shown lying down", () -> server.execute(() -> {
@@ -163,7 +163,7 @@ public final class ClientSmokeTest {
 	}
 
 	private static ServerPlayer player(MinecraftServer server) {
-		return server.getPlayerList().getPlayers().getFirst();
+		return server.getPlayerList().getPlayers().get(0);
 	}
 
 	private static boolean dogLies(Minecraft client) {

@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:snowball",
+		"item": "minecraft:snowball",
 		"count": 4
 	},
 	"fabric:load_conditions": [

@@ -9,6 +9,8 @@ import java.util.UUID;
 import com.zacmods.vanillaplus.Experience;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.mixin.DisplayAccessor;
+import com.zacmods.vanillaplus.mixin.TextDisplayAccessor;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,6 +21,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
@@ -92,8 +95,8 @@ public final class DeathBoxes {
 		Display.TextDisplay label = EntityType.TEXT_DISPLAY.create(level);
 		UUID labelId = null;
 		if (label != null) {
-			label.setText(Component.literal(player.getGameProfile().getName()));
-			label.setBillboardConstraints(Display.BillboardConstraints.CENTER);
+			((TextDisplayAccessor) label).zacs_vanillaplus$setText(Component.literal(player.getGameProfile().getName()));
+			((DisplayAccessor) label).zacs_vanillaplus$setBillboardConstraints(Display.BillboardConstraints.CENTER);
 			label.setPos(pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5);
 			label.addTag(LABEL_TAG);
 			if (level.addFreshEntity(label)) {
@@ -120,7 +123,7 @@ public final class DeathBoxes {
 	static BlockPos findSpot(ServerLevel level, BlockPos died) {
 		int minY = level.getMinBuildHeight();
 		int maxY = level.getMaxBuildHeight() - 1;
-		BlockPos start = new BlockPos(died.getX(), Math.clamp(died.getY(), minY + 1, maxY - 1), died.getZ());
+		BlockPos start = new BlockPos(died.getX(), Mth.clamp(died.getY(), minY + 1, maxY - 1), died.getZ());
 		if (start.getY() == died.getY() && fits(level, start, false)) {
 			return start;
 		}

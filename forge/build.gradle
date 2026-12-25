@@ -4,7 +4,8 @@
 // code here. The mod's version number comes from ../gradle.properties.
 plugins {
 	id 'java'
-	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+	id 'net.minecraftforge.gradle' version '[7.0.29,8)'
+	id 'net.minecraftforge.renamer' version '1.1.8'
 }
 
 def shared = new Properties()
@@ -17,7 +18,7 @@ base {
 	archivesName = 'chocolate-box-forge'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 def mixinConfigs = ['zacs_vanillaplus.mixins.json', 'zacs_vanillaplus.client.mixins.json', 'zacs_vanillaplus.forge.mixins.json']
 
@@ -73,6 +74,22 @@ repositories {
 
 dependencies {
 	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+	annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+// Before 1.20.5, Forge runs Minecraft with other names for its methods and fields than the ones in the code
+// here, so the finished jar is a renamed copy ("renameJar"). The "-unobfuscated" one is only for development.
+renamer.mappings(minecraft.dependency.toSrg)
+renamer.enableMixinRefmaps {
+	mixinConfigs.each { config it }
+	refMap = 'zacs_vanillaplus.refmap.json'
+}
+renamer.classes(tasks.named('jar', Jar)) {
+	archiveClassifier = ''
+	mappings renamer.mixin.generatedMappings
+}
+tasks.named('assemble') {
+	dependsOn 'renameJar'
 }
 
 tasks.register('gameTests') {
@@ -86,10 +103,9 @@ processResources {
 	filesMatching('META-INF/mods.toml') {
 		expand values
 	}
-	// Forge's copy of Mixin doesn't know the name JAVA_21 yet and would refuse the file. JAVA_21 is the newest
-	// it knows, and it runs Java 25 mixins fine under it.
+	// The names of Minecraft's code that the mixins use, for the finished jar (see "renamer" below).
 	filesMatching('*.mixins.json') {
-		filter { line -> line.replace('JAVA_21', 'JAVA_21') }
+		filter { line -> line.replace('"required": true,', '"required": true, "refmap": "zacs_vanillaplus.refmap.json",') }
 	}
 }
 
@@ -99,6 +115,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 jar {
+	archiveClassifier = 'unobfuscated'
 	manifest {
 		attributes 'MixinConfigs': mixinConfigs.join(',')
 	}

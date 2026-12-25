@@ -16,6 +16,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 /** One on/off button per enchantment, vanilla and modded, a page at a time. */
 public class EnchantmentSwitchesScreen extends Screen {
@@ -55,7 +56,7 @@ public class EnchantmentSwitchesScreen extends Screen {
 		boolean remoteServer = minecraft.level != null && !minecraft.hasSingleplayerServer();
 		List<Entry> all = entries();
 		int pages = Math.max(1, (all.size() + PER_PAGE - 1) / PER_PAGE);
-		page = Math.clamp(page, 0, pages - 1);
+		page = Mth.clamp(page, 0, pages - 1);
 		List<String> off = VanillaPlusConfig.get().disabledEnchantments;
 		int buttonWidth = 136;
 		int gap = 4;

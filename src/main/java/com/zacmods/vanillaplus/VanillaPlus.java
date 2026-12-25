@@ -5,7 +5,6 @@ import java.util.List;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.DeathDrops;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
-import com.zacmods.vanillaplus.feature.FrogLegs;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.NightVision;
 import com.zacmods.vanillaplus.feature.Pegasus;
@@ -59,7 +58,6 @@ public final class VanillaPlus {
 		boolean lightTick = server.getTickCount() % 4 == 0;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			Pegasus.tick(player);
-			FrogLegs.tick(player);
 			if (lightTick) {
 				HelmetLight.tick(player);
 			}

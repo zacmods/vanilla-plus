@@ -11,6 +11,8 @@ import java.nio.file.Path;
 
 import com.zacmods.vanillaplus.platform.Platform;
 
+import net.minecraft.util.Mth;
+
 /**
  * Every toggle and number the player can change. Stored in config/zacs_vanillaplus.json.
  * <p>
@@ -206,11 +208,11 @@ public final class VanillaPlusConfig {
 	}
 
 	private void clamp() {
-		veinMinerMaxBlocks = Math.clamp(veinMinerMaxBlocks, 1, 512);
-		lumberjackMaxBlocks = Math.clamp(lumberjackMaxBlocks, 1, 512);
-		anvilMaxCost = Math.clamp(anvilMaxCost, 1, 39);
-		petGuardRadius = Math.clamp(petGuardRadius, 4, 32);
-		deathBoxXpPercent = Math.clamp(deathBoxXpPercent, 0, 100);
-		rainbowSheepPercent = Math.clamp(rainbowSheepPercent, 0, 100);
+		veinMinerMaxBlocks = Mth.clamp(veinMinerMaxBlocks, 1, 512);
+		lumberjackMaxBlocks = Mth.clamp(lumberjackMaxBlocks, 1, 512);
+		anvilMaxCost = Mth.clamp(anvilMaxCost, 1, 39);
+		petGuardRadius = Mth.clamp(petGuardRadius, 4, 32);
+		deathBoxXpPercent = Mth.clamp(deathBoxXpPercent, 0, 100);
+		rainbowSheepPercent = Mth.clamp(rainbowSheepPercent, 0, 100);
 	}
 }

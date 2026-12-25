@@ -7,16 +7,15 @@ import java.util.function.Predicate;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import java.util.List;
+import java.util.Map;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 /**
@@ -31,10 +30,6 @@ public final class EnchantmentSwitches {
 	private static Set<String> disabled = Set.of();
 
 	private EnchantmentSwitches() {
-	}
-
-	public static boolean isOff(Holder<Enchantment> enchantment) {
-		return isOff(enchantment.value());
 	}
 
 	public static boolean isOff(Enchantment enchantment) {
@@ -69,29 +64,31 @@ public final class EnchantmentSwitches {
 		if (stack.isEmpty() || !anyOff()) {
 			return stack;
 		}
-		ItemEnchantments on = stack.get(DataComponents.ENCHANTMENTS);
-		ItemEnchantments stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
-		boolean hasOff = (on != null && on.keySet().stream().anyMatch(e -> isOff(e)))
-				|| (stored != null && stored.keySet().stream().anyMatch(e -> isOff(e)));
-		if (!hasOff) {
+		Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);
+		if (!enchantments.keySet().removeIf(EnchantmentSwitches::isOff)) {
 			return stack;
 		}
-		EnchantmentHelper.updateEnchantments(stack, enchantments -> enchantments.removeIf(e -> isOff(e)));
-		if (stack.is(Items.ENCHANTED_BOOK) && EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty()) {
-			List<Enchantment> choices = BuiltInRegistries.ENCHANTMENT.stream().filter(e -> pool.test(e) && !isOff(e)).toList();
-			if (choices.isEmpty()) {
-				return stack.transmuteCopy(Items.BOOK, stack.getCount());
+		if (stack.is(Items.ENCHANTED_BOOK)) {
+			if (enchantments.isEmpty()) {
+				List<Enchantment> choices = BuiltInRegistries.ENCHANTMENT.stream().filter(e -> pool.test(e) && !isOff(e)).toList();
+				if (choices.isEmpty()) {
+					return new ItemStack(Items.BOOK, stack.getCount());
+				}
+				Enchantment pick = choices.get(random.nextInt(choices.size()));
+				enchantments.put(pick, 1 + random.nextInt(pick.getMaxLevel()));
 			}
-			Enchantment pick = choices.get(random.nextInt(choices.size()));
-			int level = 1 + random.nextInt(pick.getMaxLevel());
-			EnchantmentHelper.updateEnchantments(stack, enchantments -> enchantments.set(pick, level));
+			stack.removeTagKey(EnchantedBookItem.TAG_STORED_ENCHANTMENTS); // setting them only ever adds to a book
 		}
+		EnchantmentHelper.setEnchantments(enchantments, stack);
 		return stack;
 	}
 
 	/** An enchanted book whose enchantments are all switched off (hidden from the creative menu). */
 	public static boolean onlySwitchedOff(ItemStack stack) {
-		ItemEnchantments stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
-		return stack.is(Items.ENCHANTED_BOOK) && stored != null && !stored.isEmpty() && stored.keySet().stream().allMatch(e -> isOff(e));
+		if (!stack.is(Items.ENCHANTED_BOOK)) {
+			return false;
+		}
+		Map<Enchantment, Integer> stored = EnchantmentHelper.getEnchantments(stack);
+		return !stored.isEmpty() && stored.keySet().stream().allMatch(EnchantmentSwitches::isOff);
 	}
 }

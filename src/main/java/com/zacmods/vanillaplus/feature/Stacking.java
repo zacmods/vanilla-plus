@@ -1,8 +1,7 @@
 package com.zacmods.vanillaplus.feature;
 
-import java.util.function.Consumer;
-
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.mixin.ItemAccessor;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -13,34 +12,38 @@ import net.minecraft.world.item.Items;
  * so these settings need a restart, and a server and its players should have them set the same way.
  */
 public final class Stacking {
-	public static final int STACK_SIZE = 16;
+	private static final int STACK_SIZE = 16;
 
 	private Stacking() {
 	}
 
-	/** Hands over every item whose stack size changes. The loader's own code then sets it to STACK_SIZE. */
-	public static void forEachItem(Consumer<Item> change) {
+	/** Once every item is registered. Safe to call again. */
+	public static void apply() {
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		if (config.stackableBuckets) {
-			change.accept(Items.WATER_BUCKET);
-			change.accept(Items.LAVA_BUCKET);
+			stackHigher(Items.WATER_BUCKET);
+			stackHigher(Items.LAVA_BUCKET);
 		}
 		if (config.stackableSaddles) {
-			change.accept(Items.SADDLE);
+			stackHigher(Items.SADDLE);
 		}
 		if (config.stackableDiscs) {
 			// Every music disc, vanilla or from mods that follow the usual "music_disc_" naming.
 			for (var entry : BuiltInRegistries.ITEM.entrySet()) {
 				if (entry.getKey().location().getPath().startsWith("music_disc_")) {
-					change.accept(entry.getValue());
+					stackHigher(entry.getValue());
 				}
 			}
 		}
 		if (config.stackableSoups) {
-			change.accept(Items.MUSHROOM_STEW);
-			change.accept(Items.RABBIT_STEW);
-			change.accept(Items.BEETROOT_SOUP);
-			change.accept(Items.SUSPICIOUS_STEW);
+			stackHigher(Items.MUSHROOM_STEW);
+			stackHigher(Items.RABBIT_STEW);
+			stackHigher(Items.BEETROOT_SOUP);
+			stackHigher(Items.SUSPICIOUS_STEW);
 		}
+	}
+
+	private static void stackHigher(Item item) {
+		((ItemAccessor) item).zacs_vanillaplus$setMaxStackSize(STACK_SIZE);
 	}
 }

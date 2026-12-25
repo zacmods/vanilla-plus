@@ -6,6 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -35,7 +36,7 @@ public final class HealthBar {
 		if (max <= 0 || (health >= max && mc.crosshairPickEntity != mob)) {
 			return null;
 		}
-		int filled = Math.clamp(Math.round(SEGMENTS * health / max), health > 0 ? 1 : 0, SEGMENTS);
+		int filled = Mth.clamp(Math.round(SEGMENTS * health / max), health > 0 ? 1 : 0, SEGMENTS);
 		return Component.literal("|".repeat(filled)).withStyle(ChatFormatting.RED)
 				.append(Component.literal("|".repeat(SEGMENTS - filled)).withStyle(ChatFormatting.DARK_GRAY));
 	}

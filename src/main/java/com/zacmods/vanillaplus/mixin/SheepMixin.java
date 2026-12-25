@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.MobSpawnType;
@@ -22,7 +23,7 @@ abstract class SheepMixin {
 	 */
 	@Inject(method = "finalizeSpawn", at = @At("TAIL"))
 	private void zacs_vanillaplus$rainbow(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-			SpawnGroupData data, CallbackInfoReturnable<SpawnGroupData> cir) {
+			SpawnGroupData data, CompoundTag tag, CallbackInfoReturnable<SpawnGroupData> cir) {
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		Sheep sheep = (Sheep) (Object) this;
 		if (config.rainbowSheepPercent > 0 && !sheep.hasCustomName() && level.getRandom().nextInt(100) < config.rainbowSheepPercent) {

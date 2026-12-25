@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:quartz",
+		"item": "minecraft:quartz",
 		"count": 4
 	},
 	"fabric:load_conditions": [

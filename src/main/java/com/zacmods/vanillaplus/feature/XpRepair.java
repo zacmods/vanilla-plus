@@ -5,14 +5,12 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.zacmods.vanillaplus.Experience;
-import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -35,14 +33,17 @@ public final class XpRepair {
 	private static final Map<UUID, Integer> LAST_USE = new HashMap<>();
 
 	/** Sent by the player's game when they press the key. It carries no data. */
-	public record Request() implements CustomPacketPayload {
+	public record Request() implements Message {
 		public static final Request INSTANCE = new Request();
-		public static final CustomPacketPayload.Type<Request> TYPE = new CustomPacketPayload.Type<>(VanillaPlus.id("xp_repair"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Request> CODEC = StreamCodec.unit(INSTANCE);
+		public static final MessageType<Request> TYPE = new MessageType<>("xp_repair", Request.class, buffer -> INSTANCE);
 
 		@Override
-		public Type<? extends CustomPacketPayload> type() {
+		public MessageType<?> type() {
 			return TYPE;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf buffer) {
 		}
 	}
 

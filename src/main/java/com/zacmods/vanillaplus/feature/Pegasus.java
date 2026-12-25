@@ -34,13 +34,13 @@ public final class Pegasus {
 			wanted = BONUS_PER_LEVEL * ModEnchantments.level(player, EquipmentSlot.FEET, ModEnchantments.PEGASUS);
 		}
 		AttributeModifier current = speed.getModifier(MODIFIER_ID);
-		double have = current == null ? 0.0 : current.amount();
+		double have = current == null ? 0.0 : current.getAmount();
 		if (have == wanted) {
 			return;
 		}
 		speed.removeModifier(MODIFIER_ID);
 		if (wanted > 0.0) {
-			speed.addTransientModifier(new AttributeModifier(MODIFIER_ID, "Pegasus", wanted, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+			speed.addTransientModifier(new AttributeModifier(MODIFIER_ID, "Pegasus", wanted, AttributeModifier.Operation.MULTIPLY_BASE));
 		}
 	}
 }

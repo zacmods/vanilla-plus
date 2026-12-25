@@ -8,6 +8,7 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.StayPose;
 import com.zacmods.vanillaplus.feature.XpRepair;
+import com.zacmods.vanillaplus.network.Messages;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -36,6 +37,13 @@ public final class VanillaPlusClient {
 	private static StringWidget deaths;
 
 	private VanillaPlusClient() {
+	}
+
+	/** First thing at startup, on the player's side. */
+	public static void init(ClientPlatform platform) {
+		ClientPlatform.set(platform);
+		Messages.onTrashContents = message -> TrashSlotWidget.show(message.stack());
+		Messages.onStayPose = VanillaPlusClient::applyStayPose;
 	}
 
 	public static void onTick(Minecraft client) {

@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:clay_ball",
+		"item": "minecraft:clay_ball",
 		"count": 4
 	},
 	"fabric:load_conditions": [

@@ -29,7 +29,7 @@ jobs:
         with:
           distribution: temurin
           java-version: |
-              21
+              17
               25
       - uses: gradle/actions/setup-gradle@v4
       - name: Boot a dedicated server
@@ -82,7 +82,7 @@ jobs:
         with:
           distribution: temurin
           java-version: |
-              21
+              17
               25
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
@@ -144,7 +144,7 @@ jobs:
         with:
           distribution: temurin
           java-version: |
-              21
+              17
               25
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display

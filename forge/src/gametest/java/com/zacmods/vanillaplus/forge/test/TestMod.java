@@ -19,10 +19,14 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 public final class TestMod {
 	private static boolean opened;
 
-	public TestMod(FMLJavaModLoadingContext context) {
-		context.getModEventBus().addListener((RegisterGameTestsEvent event) -> event.register(AllTests.class));
+	public TestMod() {
+		FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterGameTestsEvent event) -> event.register(AllTests.class));
 		if (FMLEnvironment.dist == Dist.CLIENT && Boolean.getBoolean("zacs_vanillaplus.clienttest")) {
-			MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
+			MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+				if (event.phase == TickEvent.Phase.END) {
+					tick(Minecraft.getInstance());
+				}
+			});
 			MinecraftForge.EVENT_BUS.addListener((ScreenEvent.Init.Post event) -> ClientSmokeTest.screenOpened(Minecraft.getInstance(), event.getScreen(), event.getListenersList()));
 		}
 	}
@@ -31,7 +35,7 @@ public final class TestMod {
 	private static void tick(Minecraft client) {
 		if (!opened && client.screen instanceof TitleScreen && client.getOverlay() == null) {
 			opened = true;
-			client.createWorldOpenFlows().openWorld("clienttest", () -> { });
+			client.createWorldOpenFlows().checkForBackupAndLoad("clienttest", () -> { });
 		}
 		ClientSmokeTest.tick(client);
 	}

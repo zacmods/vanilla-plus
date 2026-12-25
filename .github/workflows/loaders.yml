@@ -35,7 +35,9 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: |
+            17
+            21
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
         run: |
@@ -138,7 +140,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          bash loader-tests/installed-server.sh "$LOADER" 2>&1 | tee installed.log
+          GAME_JAVA="$JAVA_HOME_17_X64" bash loader-tests/installed-server.sh "$LOADER" 2>&1 | tee installed.log
       - name: Publish a report
         if: always()
         run: |

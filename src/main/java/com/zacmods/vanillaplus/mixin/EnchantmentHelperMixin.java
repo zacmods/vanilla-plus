@@ -2,6 +2,7 @@ package com.zacmods.vanillaplus.mixin;
 
 import java.util.List;
 
+import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,7 +46,7 @@ abstract class EnchantmentHelperMixin {
 
 	/** The enchanting table (and loot that enchants "with levels") picks from this list. */
 	@Inject(method = "getAvailableEnchantmentResults", at = @At("RETURN"))
-	private static void zacs_vanillaplus$notOffered(CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
-		cir.getReturnValue().removeIf(offer -> EnchantmentSwitches.isOff(offer.enchantment));
+	private static void zacs_vanillaplus$notOffered(int power, ItemStack stack, boolean treasure, CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
+		cir.getReturnValue().removeIf(offer -> EnchantmentSwitches.isOff(offer.enchantment) || !ModEnchantments.mayOffer(offer.enchantment, stack));
 	}
 }

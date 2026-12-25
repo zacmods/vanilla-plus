@@ -1,13 +1,15 @@
 package com.zacmods.vanillaplus.client;
 
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
+
 
 /** Sending messages from the player's game to the server, which each mod loader does its own way. */
 public interface ClientPlatform {
 	/** Whether the server has the mod, and so understands this message. */
-	boolean canSend(CustomPacketPayload.Type<?> type);
+	boolean canSend(MessageType<?> type);
 
-	void send(CustomPacketPayload payload);
+	void send(Message message);
 
 	static ClientPlatform get() {
 		return Holder.instance;

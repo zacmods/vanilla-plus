@@ -25,7 +25,7 @@ public class FakePlayer extends ServerPlayer {
 	private FakePlayer(ServerLevel level, GameProfile profile) {
 		super(level.getServer(), level, profile, ClientInformation.createDefault());
 		connection = new ServerGamePacketListenerImpl(level.getServer(), new net.minecraft.network.Connection(PacketFlow.SERVERBOUND) { }, this,
-				CommonListenerCookie.createInitial(profile, false)) {
+				CommonListenerCookie.createInitial(profile)) {
 			@Override
 			public void send(Packet<?> packet) {
 			}

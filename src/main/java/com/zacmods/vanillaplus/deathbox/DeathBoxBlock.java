@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -32,7 +33,7 @@ public class DeathBoxBlock extends BaseEntityBlock {
 
 	/** Older versions leave blocks like this one invisible unless they say otherwise. */
 	@Override
-	protected RenderShape getRenderShape(BlockState state) {
+	public RenderShape getRenderShape(BlockState state) {
 		return RenderShape.MODEL;
 	}
 
@@ -42,7 +43,7 @@ public class DeathBoxBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DeathBoxBlockEntity box) {
 			box.open(player);
 		}
@@ -50,7 +51,7 @@ public class DeathBoxBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+	public void attack(BlockState state, Level level, BlockPos pos, Player player) {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DeathBoxBlockEntity box) {
 			box.open(player);
 		}

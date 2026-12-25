@@ -43,6 +43,8 @@ public final class MiningEnchantments {
 	/** Every ore, vanilla or modded. Fabric and NeoForge call the tag "c:ores"; Forge calls it "forge:ores". */
 	private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, new ResourceLocation("c", "ores"));
 	private static final TagKey<Block> FORGE_ORES = TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "ores"));
+	/** A little farther than anyone can reach. */
+	private static final double REACH = 6.0;
 	/** True while this class is breaking the extra blocks, so they don't set off more mining. */
 	private static boolean breaking = false;
 	/** The face of the block each player is mining, remembered from just before the block broke. */
@@ -57,7 +59,7 @@ public final class MiningEnchantments {
 			return;
 		}
 		Direction face = null;
-		HitResult hit = player.pick(player.blockInteractionRange() + 1.0, 1.0F, false);
+		HitResult hit = player.pick(REACH, 1.0F, false);
 		if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK && blockHit.getBlockPos().equals(pos)) {
 			face = blockHit.getDirection();
 		}

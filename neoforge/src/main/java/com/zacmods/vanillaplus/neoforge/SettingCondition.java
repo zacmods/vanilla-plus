@@ -2,7 +2,7 @@ package com.zacmods.vanillaplus.neoforge;
 
 import java.util.function.Predicate;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -12,7 +12,7 @@ final class SettingCondition implements ICondition {
 	static final SettingCondition BLAST_FURNACE_GLASS = new SettingCondition(config -> config.blastFurnaceGlass);
 	static final SettingCondition UNCRAFTING = new SettingCondition(config -> config.uncrafting);
 
-	final MapCodec<SettingCondition> codec = MapCodec.unit(this);
+	final Codec<SettingCondition> codec = Codec.unit(this);
 	private final Predicate<VanillaPlusConfig> setting;
 
 	private SettingCondition(Predicate<VanillaPlusConfig> setting) {
@@ -25,7 +25,7 @@ final class SettingCondition implements ICondition {
 	}
 
 	@Override
-	public MapCodec<? extends ICondition> codec() {
+	public Codec<? extends ICondition> codec() {
 		return codec;
 	}
 }

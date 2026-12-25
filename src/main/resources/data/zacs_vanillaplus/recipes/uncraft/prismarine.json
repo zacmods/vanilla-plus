@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:prismarine_shard",
+		"item": "minecraft:prismarine_shard",
 		"count": 4
 	},
 	"fabric:load_conditions": [

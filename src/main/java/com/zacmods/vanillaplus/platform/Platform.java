@@ -2,8 +2,10 @@ package com.zacmods.vanillaplus.platform;
 
 import java.nio.file.Path;
 
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
+
+import com.zacmods.vanillaplus.network.Message;
+import com.zacmods.vanillaplus.network.MessageType;
 
 /**
  * The few things each mod loader does its own way. The rest of the mod only talks to this, so the same code
@@ -14,9 +16,9 @@ public interface Platform {
 	Path configDir();
 
 	/** Whether this player's game has the mod, and so understands this message. */
-	boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type);
+	boolean canSend(ServerPlayer player, MessageType<?> type);
 
-	void send(ServerPlayer player, CustomPacketPayload payload);
+	void send(ServerPlayer player, Message message);
 
 	static Platform get() {
 		return Holder.instance;

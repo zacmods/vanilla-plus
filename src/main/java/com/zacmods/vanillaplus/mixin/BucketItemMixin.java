@@ -19,7 +19,7 @@ abstract class BucketItemMixin {
 	 */
 	@Inject(method = "getEmptySuccessItem", at = @At("HEAD"), cancellable = true)
 	private static void zacs_vanillaplus$pourOneFromStack(ItemStack stack, Player player, CallbackInfoReturnable<ItemStack> cir) {
-		if (stack.getCount() > 1 && !player.hasInfiniteMaterials()) {
+		if (stack.getCount() > 1 && !player.getAbilities().instabuild) {
 			stack.shrink(1);
 			ItemStack empty = new ItemStack(Items.BUCKET);
 			if (!player.getInventory().add(empty)) {

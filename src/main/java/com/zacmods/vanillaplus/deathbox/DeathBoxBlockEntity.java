@@ -9,7 +9,6 @@ import com.mojang.serialization.DynamicOps;
 import com.zacmods.vanillaplus.VanillaPlus;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -86,9 +85,9 @@ public class DeathBoxBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-		super.saveAdditional(tag, registries);
-		DynamicOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
+	protected void saveAdditional(CompoundTag tag) {
+		super.saveAdditional(tag);
+		DynamicOps<Tag> ops = NbtOps.INSTANCE;
 		write(tag, ops, "Items", ItemStack.CODEC.listOf(), items.stream().filter(s -> !s.isEmpty()).toList());
 		write(tag, ops, "Experience", Codec.INT, experience);
 		write(tag, ops, "Owner", UUIDUtil.CODEC, owner);
@@ -97,9 +96,9 @@ public class DeathBoxBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-		super.loadAdditional(tag, registries);
-		DynamicOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
+	public void load(CompoundTag tag) {
+		super.load(tag);
+		DynamicOps<Tag> ops = NbtOps.INSTANCE;
 		items = new ArrayList<>(read(tag, ops, "Items", ItemStack.CODEC.listOf(), List.of()));
 		experience = read(tag, ops, "Experience", Codec.INT, 0);
 		owner = read(tag, ops, "Owner", UUIDUtil.CODEC, null);

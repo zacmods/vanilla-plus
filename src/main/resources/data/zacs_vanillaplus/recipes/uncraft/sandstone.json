@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:sand",
+		"item": "minecraft:sand",
 		"count": 4
 	},
 	"fabric:load_conditions": [

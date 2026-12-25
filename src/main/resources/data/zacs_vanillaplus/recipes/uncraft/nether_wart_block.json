@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:nether_wart",
+		"item": "minecraft:nether_wart",
 		"count": 9
 	},
 	"fabric:load_conditions": [

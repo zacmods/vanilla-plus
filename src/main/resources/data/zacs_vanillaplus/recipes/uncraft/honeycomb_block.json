@@ -7,7 +7,7 @@
 		}
 	],
 	"result": {
-		"id": "minecraft:honeycomb",
+		"item": "minecraft:honeycomb",
 		"count": 4
 	},
 	"fabric:load_conditions": [
