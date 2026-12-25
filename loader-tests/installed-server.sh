@@ -22,6 +22,8 @@ for version in $(sed -n 's/^installed_test_versions=//p' "$FOLDER/gradle.propert
 	else
 		curl -fsSL --retry 3 -o installer.jar "$url" && java -jar installer.jar --installServer > install.log 2>&1
 	fi || { echo "FAIL $version: couldn't install the server"; [ -f install.log ] && tail -20 install.log; FAILED=1; continue; }
+	# The first Forge versions for 1.20.3 come without a run.sh
+	[ -f run.sh ] || echo "java @user_jvm_args.txt -jar $(ls forge-*.jar | head -1) \"\$@\"" > run.sh
 	cp "$JAR" mods/; echo "eula=true" > eula.txt; printf 'online-mode=false\nserver-port=25599\n' > server.properties
 	printf '\n-Dzacs_vanillaplus.audit=true\n' >> user_jvm_args.txt # the file may not end in a new line
 	(timeout -k 20 300 bash run.sh nogui > server.log 2>&1 < /dev/null; echo "SERVER EXIT $?" >> server.log) &
