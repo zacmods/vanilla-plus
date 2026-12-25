@@ -87,7 +87,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			// Trash slot: open the inventory, delete a held item, screenshot the slot showing it.
 			world.getServer().runCommand("give @a minecraft:oak_log 20");
 			context.waitTicks(5);
-			context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(context.computeOnClient(client -> client.player)));
+			context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
 			context.waitTicks(5);
 			context.takeScreenshot("vanillaplus_inventory_trash_empty");
 			world.getServer().runOnServer(server -> {

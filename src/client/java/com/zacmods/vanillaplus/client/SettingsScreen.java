@@ -123,8 +123,9 @@ public class SettingsScreen extends Screen {
 			button = onOff;
 		} else {
 			button = CycleButton.<T>builder(value -> Component.translatable("setting.zacs_vanillaplus." + setting.key() + "."
-							+ ((Enum<?>) value).name().toLowerCase(Locale.ROOT)), setting.get().get())
+							+ ((Enum<?>) value).name().toLowerCase(Locale.ROOT)))
 					.withValues(setting.values())
+					.withInitialValue(setting.get().get())
 					.create(x, y, width, 20, label, (b, value) -> setting.set().accept(value));
 		}
 		if (setting.gameplay() && remoteServer) {
