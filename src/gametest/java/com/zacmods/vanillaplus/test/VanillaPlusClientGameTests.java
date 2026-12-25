@@ -29,7 +29,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder()
 				.adjustSettings(creator -> creator.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL)).create()) {
-			world.getClientLevel().waitForChunksRender();
+			world.getClientWorld().waitForChunksRender();
 			world.getServer().runCommand("time set 1000");
 			world.getServer().runCommand("gamerule doDaylightCycle false");
 

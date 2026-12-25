@@ -19,7 +19,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -59,13 +59,13 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		DefaultItemComponentEvents.MODIFY.register(context -> Stacking.forEachItem(
 				item -> context.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE))));
 
-		PayloadTypeRegistry.serverboundPlay().register(XpRepair.Request.TYPE, XpRepair.Request.CODEC);
+		PayloadTypeRegistry.playC2S().register(XpRepair.Request.TYPE, XpRepair.Request.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(XpRepair.Request.TYPE, (payload, context) -> XpRepair.onRequest(context.player()));
-		PayloadTypeRegistry.serverboundPlay().register(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
+		PayloadTypeRegistry.playC2S().register(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC);
+		PayloadTypeRegistry.playS2C().register(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(TrashSlot.Click.TYPE, (payload, context) -> TrashSlot.onClick(context.player()));
-		PayloadTypeRegistry.serverboundPlay().register(Crawling.Request.TYPE, Crawling.Request.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(Crawling.State.TYPE, Crawling.State.CODEC);
+		PayloadTypeRegistry.playC2S().register(Crawling.Request.TYPE, Crawling.Request.CODEC);
+		PayloadTypeRegistry.playS2C().register(Crawling.State.TYPE, Crawling.State.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Crawling.Request.TYPE, (payload, context) -> Crawling.onRequest(context.player(), payload.crawl()));
 
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Crawling.sendAll(handler.getPlayer()));
@@ -82,7 +82,7 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 
 		ServerLivingEntityEvents.AFTER_DEATH.register(VanillaPlus::onDeath);
 		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> VanillaPlus.modifyLoot(context, drops));
-		CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((tab, output) -> {
+		ItemGroupEvents.MODIFY_ENTRIES_ALL.register((tab, output) -> {
 			if (EnchantmentSwitches.anyOff()) {
 				output.getDisplayStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);
 				output.getSearchTabStacks().removeIf(EnchantmentSwitches::onlySwitchedOff);

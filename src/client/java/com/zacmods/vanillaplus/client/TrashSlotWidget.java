@@ -5,7 +5,7 @@ import com.zacmods.vanillaplus.client.mixin.AbstractContainerScreenAccessor;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -63,7 +63,7 @@ public final class TrashSlotWidget {
 	}
 
 	/** Drawn after the screen itself. */
-	public static void draw(Screen screen, GuiGraphicsExtractor graphics) {
+	public static void draw(Screen screen, GuiGraphics graphics) {
 		if (!active()) {
 			return;
 		}
@@ -77,8 +77,8 @@ public final class TrashSlotWidget {
 		graphics.fill(x + 1, y + 1, x + SIZE - 1, y + SIZE - 1, 0xFF8B8B8B);
 		if (!shown.isEmpty()) {
 			graphics.nextStratum(); // the item goes on a layer above the slot background, or the background is lost
-			graphics.item(shown, x + 1, y + 1);
-			graphics.itemDecorations(Minecraft.getInstance().font, shown, x + 1, y + 1);
+			graphics.renderItem(shown, x + 1, y + 1);
+			graphics.renderItemDecorations(Minecraft.getInstance().font, shown, x + 1, y + 1);
 		} else {
 			// A little bin: lid, handle and body with stripes.
 			int c = 0xFF4A4A4A;

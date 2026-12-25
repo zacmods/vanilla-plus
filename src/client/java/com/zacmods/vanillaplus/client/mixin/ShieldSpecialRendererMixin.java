@@ -15,8 +15,8 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
-import net.minecraft.client.resources.model.sprite.SpriteGetter;
-import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.client.resources.model.MaterialSet;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.util.Unit;
 
@@ -24,7 +24,7 @@ import net.minecraft.util.Unit;
 abstract class ShieldSpecialRendererMixin {
 	@Shadow
 	@Final
-	private SpriteGetter sprites;
+	private MaterialSet sprites;
 	@Shadow
 	@Final
 	private ShieldModel model;
@@ -37,7 +37,7 @@ abstract class ShieldSpecialRendererMixin {
 		if (!SeeThroughShield.active()) {
 			return;
 		}
-		SpriteId sprite = Sheets.SHIELD_BASE_NO_PATTERN;
+		Material sprite = Sheets.SHIELD_BASE_NO_PATTERN;
 		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), light, overlay,
 				SeeThroughShield.TINT, sprites.get(sprite), outlineColor, null);
 		ci.cancel();

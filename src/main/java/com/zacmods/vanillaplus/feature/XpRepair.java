@@ -62,12 +62,12 @@ public final class XpRepair {
 		LAST_USE.put(player.getUUID(), now);
 		int spent = repair(player);
 		if (spent > 0) {
-			player.sendOverlayMessage(Component.translatable("message.zacs_vanillaplus.xp_repair.done", spent));
+			player.displayClientMessage(Component.translatable("message.zacs_vanillaplus.xp_repair.done", spent), true);
 			player.level().playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F);
 		} else if (Experience.total(player) == 0) {
-			player.sendOverlayMessage(Component.translatable("message.zacs_vanillaplus.xp_repair.no_xp"));
+			player.displayClientMessage(Component.translatable("message.zacs_vanillaplus.xp_repair.no_xp"), true);
 		} else {
-			player.sendOverlayMessage(Component.translatable("message.zacs_vanillaplus.xp_repair.nothing"));
+			player.displayClientMessage(Component.translatable("message.zacs_vanillaplus.xp_repair.nothing"), true);
 		}
 	}
 

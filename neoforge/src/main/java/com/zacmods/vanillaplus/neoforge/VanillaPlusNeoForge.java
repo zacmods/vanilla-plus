@@ -97,7 +97,7 @@ public final class VanillaPlusNeoForge implements Platform {
 	}
 
 	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
-		Stacking.forEachItem(item -> event.modify(item, (components, context, self) -> components.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE)));
+		Stacking.forEachItem(item -> event.modify(item, components -> components.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE)));
 	}
 
 	/** Enchantment switches: hides books whose enchantments are all switched off. */

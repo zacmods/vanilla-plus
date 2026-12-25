@@ -79,12 +79,12 @@ public final class Pets {
 		}
 		boolean stay = !isStaying(pet);
 		setStay(pet, stay);
-		player.sendOverlayMessage(Component.translatable(stay ? "message.zacs_vanillaplus.pet.stay" : "message.zacs_vanillaplus.pet.sit", pet.getDisplayName()));
+		player.displayClientMessage(Component.translatable(stay ? "message.zacs_vanillaplus.pet.stay" : "message.zacs_vanillaplus.pet.sit", pet.getDisplayName()), true);
 		return InteractionResult.SUCCESS;
 	}
 
 	public static boolean isStaying(TamableAnimal pet) {
-		return pet.entityTags().contains(STAY_TAG);
+		return pet.getTags().contains(STAY_TAG);
 	}
 
 	/**
@@ -122,7 +122,7 @@ public final class Pets {
 	}
 
 	public static BlockPos getHome(TamableAnimal pet) {
-		for (String tag : pet.entityTags()) {
+		for (String tag : pet.getTags()) {
 			if (tag.startsWith(HOME_TAG_PREFIX)) {
 				String[] xyz = tag.substring(HOME_TAG_PREFIX.length()).split(",");
 				if (xyz.length == 3) {
@@ -143,7 +143,7 @@ public final class Pets {
 	}
 
 	public static void clearHome(TamableAnimal pet) {
-		for (String tag : pet.entityTags().toArray(new String[0])) {
+		for (String tag : pet.getTags().toArray(new String[0])) {
 			if (tag.startsWith(HOME_TAG_PREFIX)) {
 				pet.removeTag(tag);
 			}

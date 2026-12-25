@@ -8,7 +8,7 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -29,7 +29,7 @@ public final class InfoHud {
 	private InfoHud() {
 	}
 
-	public static void extract(GuiGraphicsExtractor graphics) {
+	public static void extract(GuiGraphics graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null) {
 			return;
@@ -42,7 +42,7 @@ public final class InfoHud {
 			lines.add(formatTime(LocalTime.now().getHour(), LocalTime.now().getMinute(), config.clock24Hour));
 		}
 		if (config.showGameTime) {
-			long ticks = mc.level.getDefaultClockTime();
+			long ticks = mc.level.getDayTime();
 			long day = ticks / 24000L + 1;
 			int timeOfDay = (int) (ticks % 24000L);
 			int hour = (timeOfDay / 1000 + 6) % 24; // tick 0 is 6:00 in the morning
@@ -67,7 +67,7 @@ public final class InfoHud {
 		int y = 4;
 		for (String line : lines) {
 			graphics.fill(2, y - 2, 6 + font.width(line), y + 9, BACKGROUND);
-			graphics.text(font, line, 4, y, WHITE);
+			graphics.drawString(font, line, 4, y, WHITE);
 			y += 12;
 		}
 
@@ -79,11 +79,11 @@ public final class InfoHud {
 			int width = Math.max(BAR_WIDTH, Math.max(font.width(name), font.width(numbers))) + 8;
 			int top = graphics.guiHeight() / 2 - 20;
 			graphics.fill(2, top, 2 + width, top + 34, BACKGROUND);
-			graphics.text(font, name, 6, top + 4, WHITE);
+			graphics.drawString(font, name, 6, top + 4, WHITE);
 			int filled = max <= 0 ? 0 : Math.round(BAR_WIDTH * Math.min(1.0F, health / max));
 			graphics.fill(6, top + 15, 6 + BAR_WIDTH, top + 20, BAR_BACK);
 			graphics.fill(6, top + 15, 6 + filled, top + 20, BAR_FRONT);
-			graphics.text(font, numbers, 6, top + 23, GRAY);
+			graphics.drawString(font, numbers, 6, top + 23, GRAY);
 		}
 	}
 

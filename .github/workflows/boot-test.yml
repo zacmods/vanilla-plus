@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Boot a dedicated server
         id: boot
@@ -52,6 +52,7 @@ jobs:
       - name: Publish report to the ci/server branch
         if: always()
         run: |
+          MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           mkdir -p out
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: server boot ${{ steps.boot.outcome }}"
@@ -59,9 +60,9 @@ jobs:
           } > out/server.txt
           tail -150 server.log > out/server-tail.txt 2>/dev/null || true
           cp compile.log out/ 2>/dev/null || true
-          cd out && git init -q && git checkout -q -b ci/server && git add . \
+          cd out && git init -q && git checkout -q -b "ci/server-$MC" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "server boot report for $GITHUB_SHA" \
-            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/server
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/server-$MC"
       - name: Fail if the server did not boot cleanly
         if: steps.boot.outcome != 'success'
         run: exit 1
@@ -73,7 +74,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
         run: |
@@ -112,15 +113,16 @@ jobs:
       - name: Publish report to the ci/client branch
         if: always()
         run: |
+          MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           mkdir -p out
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: client boot ${{ steps.boot.outcome }}"
             grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_vanillaplus' client.log | head -300 || true
           } > out/client.txt
           tail -150 client.log > out/client-tail.txt 2>/dev/null || true
-          cd out && git init -q && git checkout -q -b ci/client && git add . \
+          cd out && git init -q && git checkout -q -b "ci/client-$MC" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "client boot report for $GITHUB_SHA" \
-            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/client
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/client-$MC"
       - name: Fail if the client did not boot cleanly
         if: steps.boot.outcome != 'success'
         run: exit 1
@@ -132,7 +134,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Install a virtual display
         run: |
@@ -153,11 +155,12 @@ jobs:
       - name: Publish screenshots to the ci/screens branch
         if: always()
         run: |
+          MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           mkdir -p out
           echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: client game test ${{ steps.shots.outcome }}" > out/result.txt
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|AssertionError|at com\.zacmods|zacs_vanillaplus' clienttest.log | grep -vE 'narrator|flite|Realms|SignedJWT|OpenAL|SoundSystem' | head -150 >> out/result.txt || true
           tail -80 clienttest.log > out/clienttest-tail.txt || true
           find . -path ./out -prune -o -name '*.png' -path '*screenshots*' -newer build.gradle -print -exec cp {} out/ \; || true
-          cd out && git init -q && git checkout -q -b ci/screens && git add . \
+          cd out && git init -q && git checkout -q -b "ci/screens-$MC" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "client screenshots for $GITHUB_SHA" \
-            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/screens
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/screens-$MC"

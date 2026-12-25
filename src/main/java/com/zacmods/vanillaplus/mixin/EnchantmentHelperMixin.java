@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemInstance;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
@@ -20,7 +20,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 @Mixin(EnchantmentHelper.class)
 abstract class EnchantmentHelperMixin {
 	@Inject(method = "getItemEnchantmentLevel", at = @At("HEAD"), cancellable = true)
-	private static void zacs_vanillaplus$offOnItem(Holder<Enchantment> enchantment, ItemInstance item, CallbackInfoReturnable<Integer> cir) {
+	private static void zacs_vanillaplus$offOnItem(Holder<Enchantment> enchantment, ItemStack item, CallbackInfoReturnable<Integer> cir) {
 		if (EnchantmentSwitches.isOff(enchantment)) {
 			cir.setReturnValue(0);
 		}

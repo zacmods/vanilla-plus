@@ -10,7 +10,7 @@ import com.zacmods.vanillaplus.feature.TrashSlot;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -25,16 +25,16 @@ public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlat
 	@Override
 	public void onInitializeClient() {
 		ClientPlatform.set(this);
-		VanillaPlusClient.KEYS.forEach(KeyMappingHelper::registerKeyMapping);
+		VanillaPlusClient.KEYS.forEach(KeyBindingHelper::registerKeyBinding);
 		ClientTickEvents.END_CLIENT_TICK.register(VanillaPlusClient::onTick);
 		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> VanillaPlusClient.onDisconnect());
 		HudElementRegistry.addLast(VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics));
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-			VanillaPlusClient.onScreenInit(client, screen, Screens.getWidgets(screen)::add);
+			VanillaPlusClient.onScreenInit(client, screen, Screens.getButtons(screen)::add);
 			if (TrashSlotWidget.appliesTo(screen)) {
-				ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> TrashSlotWidget.draw(s, graphics));
+				ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, delta) -> TrashSlotWidget.draw(s, graphics));
 				ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> !TrashSlotWidget.click(s, event.x(), event.y()));
 			}
 		});

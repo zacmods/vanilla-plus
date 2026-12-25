@@ -48,7 +48,7 @@ public class DeathBoxBlockEntity extends BlockEntity {
 			return;
 		}
 		if (owner != null && !owner.equals(player.getUUID())) {
-			player.sendOverlayMessage(Component.translatable("message.zacs_vanillaplus.death_box.not_yours", ownerName));
+			player.displayClientMessage(Component.translatable("message.zacs_vanillaplus.death_box.not_yours", ownerName), true);
 			return;
 		}
 		// Empty the box before anything drops, so nothing can be taken twice.

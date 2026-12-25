@@ -2,7 +2,7 @@
 	"required": true,
 	"minVersion": "0.8.5",
 	"package": "com.zacmods.vanillaplus.mixin",
-	"compatibilityLevel": "JAVA_25",
+	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"AbstractFurnaceBlockEntityMixin",
 		"AbstractVillagerMixin",
@@ -11,7 +11,7 @@
 		"CompoundContainerAccessor",
 		"DoorBlockMixin",
 		"EnchantmentHelperMixin",
-		"FarmlandBlockMixin",
+		"FarmBlockMixin",
 		"FurnaceFuelSlotMixin",
 		"LeavesBlockMixin",
 		"LivingEntityMixin",

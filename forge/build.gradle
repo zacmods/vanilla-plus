@@ -17,7 +17,7 @@ base {
 	archivesName = 'chocolate-box-forge'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def mixinConfigs = ['zacs_vanillaplus.mixins.json', 'zacs_vanillaplus.client.mixins.json', 'zacs_vanillaplus.forge.mixins.json']
 
@@ -87,15 +87,16 @@ processResources {
 	filesMatching('META-INF/mods.toml') {
 		expand values
 	}
-	// Forge's copy of Mixin doesn't know the name JAVA_25 yet and would refuse the file. JAVA_21 is the newest
+	// Forge's copy of Mixin doesn't know the name JAVA_21 yet and would refuse the file. JAVA_21 is the newest
 	// it knows, and it runs Java 25 mixins fine under it.
 	filesMatching('*.mixins.json') {
-		filter { line -> line.replace('JAVA_25', 'JAVA_21') }
+		filter { line -> line.replace('JAVA_21', 'JAVA_21') }
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
+	options.compilerArgs << '-Xmaxerrs' << '1000'
 }
 
 jar {

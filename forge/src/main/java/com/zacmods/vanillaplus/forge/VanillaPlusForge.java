@@ -13,10 +13,12 @@ import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.Pets;
+import com.zacmods.vanillaplus.feature.Stacking;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.platform.Platform;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -29,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.GatherComponentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -74,6 +77,7 @@ public final class VanillaPlusForge implements Platform {
 				.build();
 
 		RegisterEvent.getBus(context.getModBusGroup()).addListener(VanillaPlusForge::register);
+		GatherComponentsEvent.Item.BUS.addListener(VanillaPlusForge::changeStackSize);
 		BuildCreativeModeTabContentsEvent.BUS.addListener(VanillaPlusForge::fillCreativeTab);
 
 		ServerStartedEvent.BUS.addListener(event -> VanillaPlus.onServerStarted());
@@ -112,6 +116,15 @@ public final class VanillaPlusForge implements Platform {
 		event.register(ForgeRegistries.Keys.CONDITION_SERIALIZERS, VanillaPlus.id("blast_furnace_glass"), () -> SettingCondition.BLAST_FURNACE_GLASS.codec);
 		event.register(ForgeRegistries.Keys.CONDITION_SERIALIZERS, VanillaPlus.id("uncrafting"), () -> SettingCondition.UNCRAFTING.codec);
 		event.register(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, VanillaPlus.id("drops"), () -> DropsModifier.CODEC);
+	}
+
+	/** Forge asks once per item what it is like. */
+	private static void changeStackSize(GatherComponentsEvent.Item event) {
+		Stacking.forEachItem(item -> {
+			if (item == event.getOwner()) {
+				event.register(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE);
+			}
+		});
 	}
 
 	/** Enchantment switches: hides books whose enchantments are all switched off. */

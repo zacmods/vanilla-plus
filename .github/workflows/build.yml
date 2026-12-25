@@ -19,7 +19,7 @@ jobs:
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
-          java-version: '25'
+          java-version: '21'
           distribution: 'microsoft'
       - name: setup gradle (with dependency cache)
         uses: gradle/actions/setup-gradle@v6
@@ -69,6 +69,7 @@ jobs:
       - name: publish report to the ci/build branch
         if: always()
         run: |
+          MC=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: build ${{ steps.build.outcome }}"
             grep -E "error:|warning: \[|What went wrong|FAILURE" -A4 build.log | head -600 || true
@@ -79,10 +80,10 @@ jobs:
           ls -la build/libs > out/libs.txt 2>&1 || true
           cd out
           git init -q
-          git checkout -q -b ci/build
+          git checkout -q -b "ci/build-$MC"
           git add .
           git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "build report for $GITHUB_SHA"
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/build
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/build-$MC"
       - name: capture build artifacts
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v7
