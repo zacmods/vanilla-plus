@@ -21,6 +21,9 @@ import net.minecraft.world.inventory.DataSlot;
  * <p>
  * Enchantment levels still stop at their normal max, and enchanting a whole stack of items at once stays
  * blocked, as in vanilla.
+ * <p>
+ * Newer NeoForge versions move vanilla's code from createResult to createResultInternal, so both names are listed;
+ * only the ones that exist (and hold the code) are changed.
  */
 @Mixin(AnvilMenu.class)
 abstract class AnvilMenuMixin {
@@ -29,12 +32,12 @@ abstract class AnvilMenuMixin {
 	private DataSlot cost;
 
 	/** Both places vanilla compares the cost with 40: with the setting on, no cost is ever that high. */
-	@ModifyConstant(method = "createResult", constant = @Constant(intValue = 40))
+	@ModifyConstant(method = {"createResult", "createResultInternal"}, constant = @Constant(intValue = 40))
 	private int zacs_vanillaplus$noTooExpensive(int limit) {
 		return VanillaPlusConfig.get().noTooExpensive && !enchantingAStack() ? Integer.MAX_VALUE : limit;
 	}
 
-	@Inject(method = "createResult", at = @At("TAIL"))
+	@Inject(method = {"createResult", "createResultInternal"}, at = @At("TAIL"))
 	private void zacs_vanillaplus$capCost(CallbackInfo ci) {
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		AnvilMenu self = (AnvilMenu) (Object) this;
