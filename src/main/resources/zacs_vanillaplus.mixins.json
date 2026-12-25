@@ -12,6 +12,7 @@
 		"EnchantmentHelperMixin",
 		"FarmBlockMixin",
 		"FurnaceFuelSlotMixin",
+		"ItemComponentsAccessor",
 		"LeavesBlockMixin",
 		"LivingEntityMixin",
 		"MobAccessor",

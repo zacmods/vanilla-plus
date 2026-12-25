@@ -1,4 +1,4 @@
-package com.zacmods.vanillaplus.fabric.mixin;
+package com.zacmods.vanillaplus.mixin;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

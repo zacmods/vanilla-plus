@@ -17,7 +17,6 @@ import com.zacmods.vanillaplus.feature.TrashSlot;
 import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.platform.Platform;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
@@ -29,11 +28,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -60,7 +59,7 @@ public final class VanillaPlusNeoForge implements Platform {
 
 		modBus.addListener(VanillaPlusNeoForge::register);
 		modBus.addListener(VanillaPlusNeoForge::registerMessages);
-		modBus.addListener(VanillaPlusNeoForge::changeStackSizes);
+		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(Stacking::apply));
 		modBus.addListener(VanillaPlusNeoForge::fillCreativeTab);
 
 		IEventBus game = NeoForge.EVENT_BUS;
@@ -101,10 +100,6 @@ public final class VanillaPlusNeoForge implements Platform {
 		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC, (payload, context) -> onTrashContents.accept(payload.stack()));
 		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC, (payload, context) -> Crawling.apply(payload));
 		messages.playToClient(StayPose.TYPE, StayPose.CODEC, (payload, context) -> onStayPose.accept(payload));
-	}
-
-	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
-		Stacking.forEachItem(item -> event.modify(item, components -> components.set(DataComponents.MAX_STACK_SIZE, Stacking.STACK_SIZE)));
 	}
 
 	/** Enchantment switches: hides books whose enchantments are all switched off. */

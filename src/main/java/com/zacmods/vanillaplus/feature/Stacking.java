@@ -3,7 +3,10 @@ package com.zacmods.vanillaplus.feature;
 import java.util.function.Consumer;
 
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.mixin.ItemComponentsAccessor;
 
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -16,6 +19,12 @@ public final class Stacking {
 	public static final int STACK_SIZE = 16;
 
 	private Stacking() {
+	}
+
+	/** For the loaders without an event for this on Minecraft 1.20.5 (Fabric, NeoForge). Safe to call again. */
+	public static void apply() {
+		forEachItem(item -> ((ItemComponentsAccessor) item).zacs_vanillaplus$setComponents(
+				DataComponentMap.builder().addAll(item.components()).set(DataComponents.MAX_STACK_SIZE, STACK_SIZE).build()));
 	}
 
 	/** Hands over every item whose stack size changes. The loader's own code then sets it to STACK_SIZE. */
