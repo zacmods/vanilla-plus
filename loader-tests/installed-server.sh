@@ -32,7 +32,7 @@ for version in $(sed -n 's/^installed_test_versions=//p' "$FOLDER/gradle.propert
 		&& ! grep -E '/(ERROR|WARN)\]' server.log | grep zacs_vanillaplus | grep -qiE "fail|couldn|invalid|unknown|missing"; then
 		echo "PASS $(basename "$JAR") on $LOADER $version"
 	else
-		echo "FAIL $(basename "$JAR") on $LOADER $version"; grep -vE '^\s+at ' server.log | tail -40; FAILED=1
+		echo "FAIL $(basename "$JAR") on $LOADER $version"; grep -E '/(ERROR|WARN)\]|Invalid(Injection|Mixin)|Crash Report' server.log | cut -c1-600 | head -30; grep -vE '^\s+at ' server.log | tail -40; FAILED=1
 	fi
 	cd "$ROOT" || exit 1
 done
