@@ -1,0 +1,75 @@
+=== net.minecraft.world.level.block.BaseEntityBlock getRenderShape
+  protected net.minecraft.world.level.block.RenderShape getRenderShape(net.minecraft.world.level.block.state.BlockState);
+    Code:
+         0: getstatic     #32                 // Field net/minecraft/world/level/block/RenderShape.INVISIBLE:Lnet/minecraft/world/level/block/RenderShape;
+         3: areturn
+
+=== net.minecraft.world.item.SuspiciousStewItem finishUsingItem
+  public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_1
+         1: getstatic     #58                 // Field net/minecraft/core/component/DataComponents.SUSPICIOUS_STEW_EFFECTS:Lnet/minecraft/core/component/DataComponentType;
+         4: getstatic     #62                 // Field net/minecraft/world/item/component/SuspiciousStewEffects.EMPTY:Lnet/minecraft/world/item/component/SuspiciousStewEffects;
+         7: invokevirtual #68                 // Method net/minecraft/world/item/ItemStack.getOrDefault:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #15                 // class net/minecraft/world/item/component/SuspiciousStewEffects
+        13: astore        4
+        15: aload         4
+        17: invokevirtual #72                 // Method net/minecraft/world/item/component/SuspiciousStewEffects.effects:()Ljava/util/List;
+        20: invokeinterface #78,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        25: astore        5
+        27: aload         5
+        29: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          62
+        37: aload         5
+        39: invokeinterface #87,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        44: checkcast     #13                 // class net/minecraft/world/item/component/SuspiciousStewEffects$Entry
+        47: astore        6
+        49: aload_3
+        50: aload         6
+        52: invokevirtual #91                 // Method net/minecraft/world/item/component/SuspiciousStewEffects$Entry.createEffectInstance:()Lnet/minecraft/world/effect/MobEffectInstance;
+        55: invokevirtual #147                // Method net/minecraft/world/entity/LivingEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+        58: pop
+        59: goto          27
+        62: aload_0
+        63: aload_1
+        64: aload_2
+        65: aload_3
+        66: invokespecial #149                // Method net/minecraft/world/item/Item.finishUsingItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;
+        69: pop
+        70: aload_3
+        71: invokevirtual #152                // Method net/minecraft/world/entity/LivingEntity.hasInfiniteMaterials:()Z
+        74: ifeq          79
+        77: aload_1
+        78: areturn
+        79: new           #64                 // class net/minecraft/world/item/ItemStack
+        82: dup
+        83: getstatic     #158                // Field net/minecraft/world/item/Items.BOWL:Lnet/minecraft/world/item/Item;
+        86: invokespecial #161                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+        89: areturn
+}
+=== net.minecraft.world.item.BowlFoodItem finishUsingItem
+  public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokespecial #23                 // Method net/minecraft/world/item/Item.finishUsingItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;
+         7: astore        4
+         9: aload_3
+        10: instanceof    #25                 // class net/minecraft/world/entity/player/Player
+        13: ifeq          33
+        16: aload_3
+        17: checkcast     #25                 // class net/minecraft/world/entity/player/Player
+        20: astore        5
+        22: aload         5
+        24: invokevirtual #29                 // Method net/minecraft/world/entity/player/Player.hasInfiniteMaterials:()Z
+        27: ifeq          33
+        30: aload         4
+        32: areturn
+        33: new           #31                 // class net/minecraft/world/item/ItemStack
+        36: dup
+        37: getstatic     #37                 // Field net/minecraft/world/item/Items.BOWL:Lnet/minecraft/world/item/Item;
+        40: invokespecial #40                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+        43: areturn
+}
