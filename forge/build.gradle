@@ -53,7 +53,6 @@ minecraft {
 		register('client') {
 			// Plays the real game for a minute: see loader-tests/client-test.sh
 			with('gametest') {
-				args '--quickPlaySingleplayer', 'clienttest'
 				systemProperty 'zacs_vanillaplus.clienttest', 'true'
 			}
 		}
