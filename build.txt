@@ -1,0 +1,17 @@
+commit a2cde9457082b3b500fd2fc609088a27ec30ffea on mc/1.21.10: build success, installed servers success
+PASS chocolate-box-1.0.1+1.21.10.jar on fabric 0.134.1+1.21.9
+PASS chocolate-box-1.0.1+1.21.10.jar on fabric 0.138.4+1.21.10
+---- game tests ----
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :processGametestResources
+> Task :compileGametestJava
+> Task :gametestClasses
+> Task :runGameTest
+	- fabric-gametest-api-v1 3.1.21+33df5e6e6f
+	- zacs_vanillaplus_test 1.0.0
+[03:04:09] [main/INFO] (FabricGameTestRunner) Starting test server
+[03:04:11] [Server thread/INFO] (Minecraft) Started game test server
+[03:04:16] [Server thread/INFO] (Minecraft) ========= 38 GAME TESTS COMPLETE IN 4.752 s ======================
+[03:04:16] [Server thread/INFO] (Minecraft) All 38 required tests passed :)
+[03:04:16] [Server thread/INFO] (Minecraft) Game test server shutting down
