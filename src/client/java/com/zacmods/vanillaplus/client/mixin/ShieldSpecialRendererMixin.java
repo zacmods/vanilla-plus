@@ -11,35 +11,36 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.model.object.equipment.ShieldModel;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
-import net.minecraft.client.resources.model.MaterialSet;
 import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.MaterialSet;
+import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.ItemDisplayContext;
 
 @Mixin(ShieldSpecialRenderer.class)
 abstract class ShieldSpecialRendererMixin {
 	@Shadow
 	@Final
-	private MaterialSet sprites;
+	private MaterialSet materials;
 	@Shadow
 	@Final
 	private ShieldModel model;
 
 	/** While blocking in first person, draw the plain shield half see-through instead. */
-	@Inject(method = "submit(Lnet/minecraft/core/component/DataComponentMap;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V",
+	@Inject(method = "submit(Lnet/minecraft/core/component/DataComponentMap;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V",
 			at = @At("HEAD"), cancellable = true)
-	private void zacs_vanillaplus$seeThrough(DataComponentMap components, PoseStack poseStack, SubmitNodeCollector collector,
+	private void zacs_vanillaplus$seeThrough(DataComponentMap components, ItemDisplayContext displayContext, PoseStack poseStack, SubmitNodeCollector collector,
 			int light, int overlay, boolean foil, int outlineColor, CallbackInfo ci) {
 		if (!SeeThroughShield.active()) {
 			return;
 		}
-		Material sprite = Sheets.SHIELD_BASE_NO_PATTERN;
+		Material sprite = ModelBakery.NO_PATTERN_SHIELD;
 		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), light, overlay,
-				SeeThroughShield.TINT, sprites.get(sprite), outlineColor, null);
+				SeeThroughShield.TINT, materials.get(sprite), outlineColor, null);
 		ci.cancel();
 	}
 }

@@ -1,6 +1,7 @@
 package com.zacmods.vanillaplus.neoforge;
 
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Set;
 
 import com.zacmods.vanillaplus.VanillaPlus;
@@ -24,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -103,7 +105,16 @@ public final class VanillaPlusNeoForge implements Platform {
 	/** Enchantment switches: hides books whose enchantments are all switched off. */
 	private static void fillCreativeTab(BuildCreativeModeTabContentsEvent event) {
 		if (EnchantmentSwitches.anyOff()) {
-			event.removeIf(EnchantmentSwitches::onlySwitchedOff, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			for (ItemStack stack : List.copyOf(event.getParentEntries())) {
+				if (EnchantmentSwitches.onlySwitchedOff(stack)) {
+					event.remove(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+				}
+			}
+			for (ItemStack stack : List.copyOf(event.getSearchEntries())) {
+				if (EnchantmentSwitches.onlySwitchedOff(stack)) {
+					event.remove(stack, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+				}
+			}
 		}
 	}
 
