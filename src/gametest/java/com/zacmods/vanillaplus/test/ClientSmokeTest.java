@@ -119,6 +119,7 @@ public final class ClientSmokeTest {
 			server.execute(() -> {
 				ServerPlayer player = player(server);
 				player.connection.teleport(player.getX(), player.getY(), player.getZ(), 180.0F, 0.0F); // away from the dog, or the click would be for it
+				player.getInventory().clearContent(); // it may have picked something up
 				player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
 			});
 			client.options.keyUse.setDown(true);

@@ -54,14 +54,10 @@ minecraft {
 			environment 'MOD_CLASSES', "zacs_vanillaplus%%$built/main"
 			with('gametest') {
 				environment 'MOD_CLASSES', "zacs_vanillaplus%%$built/main${File.pathSeparator}zacs_vanillaplus_test%%$built/gametest"
+				systemProperty 'zacs_vanillaplus.clienttest', 'true' // for the client: plays the real game for a minute, see loader-tests/client-test.sh
 			}
 		}
-		register('client') {
-			// Plays the real game for a minute: see loader-tests/client-test.sh
-			with('gametest') {
-				systemProperty 'zacs_vanillaplus.clienttest', 'true'
-			}
-		}
+		register('client')
 		register('server') {
 			args '--nogui'
 		}
