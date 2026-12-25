@@ -156,12 +156,12 @@ public final class VanillaPlusNeoForge implements Platform {
 
 	@Override
 	public boolean canSend(ServerPlayer player, MessageType<?> type) {
-		Connection connection = player.connection.getConnection();
+		Connection connection = player.connection.connection;
 		return connection.channel() != null && channel.isRemotePresent(connection); // null: another mod's fake player
 	}
 
 	@Override
 	public void send(ServerPlayer player, Message message) {
-		channel.sendTo(message, player.connection.getConnection(), PlayNetworkDirection.PLAY_TO_CLIENT);
+		channel.sendTo(message, player.connection.connection, PlayNetworkDirection.PLAY_TO_CLIENT);
 	}
 }
