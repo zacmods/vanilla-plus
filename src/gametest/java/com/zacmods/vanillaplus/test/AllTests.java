@@ -2,30 +2,31 @@ package com.zacmods.vanillaplus.test;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
-
+import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.gametest.framework.TestFunction;
 
-/** Finds the tests in VanillaPlusGameTests, for NeoForge and Forge to register. (Fabric finds them by itself.) */
-public final class LoaderTests {
+/** Finds the tests in VanillaPlusGameTests and gives them to the game, the same way on every mod loader. */
+public class AllTests {
 	public static final String MOD_ID = "zacs_vanillaplus_test";
 
-	private LoaderTests() {
-	}
-
-	/** The names match the test_instance files that loader-tests.gradle writes. */
-	public static void forEach(BiConsumer<ResourceLocation, Consumer<GameTestHelper>> register) {
+	@GameTestGenerator
+	public Collection<TestFunction> tests() {
 		VanillaPlusGameTests tests = new VanillaPlusGameTests();
+		List<TestFunction> found = new ArrayList<>();
 		for (Method method : VanillaPlusGameTests.class.getMethods()) {
-			if (method.isAnnotationPresent(GameTest.class)) {
-				register.accept(ResourceLocation.fromNamespaceAndPath(MOD_ID, method.getName().toLowerCase(Locale.ROOT)), helper -> run(tests, method, helper));
+			GameTest test = method.getAnnotation(GameTest.class);
+			if (test != null) {
+				found.add(new TestFunction("defaultBatch", MOD_ID + "." + method.getName().toLowerCase(Locale.ROOT), test.structure(),
+						test.maxTicks(), 0L, true, helper -> run(tests, method, helper)));
 			}
 		}
+		return found;
 	}
 
 	private static void run(VanillaPlusGameTests tests, Method method, GameTestHelper helper) {

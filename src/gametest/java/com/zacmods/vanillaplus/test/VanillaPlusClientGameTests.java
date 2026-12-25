@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.Cat;
 import com.zacmods.vanillaplus.feature.Pets;
 import net.minecraft.world.entity.TamableAnimal;
@@ -38,7 +38,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			world.getServer().runOnServer(server -> {
 				ServerLevel level = server.overworld();
 				Pig pig = new Pig(EntityType.PIG, level);
-				pig.snapTo(pigPos.getX() + 0.5, pigPos.getY(), pigPos.getZ() + 0.5, 0, 0);
+				pig.moveTo(pigPos.getX() + 0.5, pigPos.getY(), pigPos.getZ() + 0.5, 0, 0);
 				pig.setNoAi(true);
 				pig.setHealth(7.0F);
 				level.addFreshEntity(pig);
@@ -182,7 +182,7 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 
 	private static <T extends TamableAnimal> void spawnPet(ServerLevel level, EntityType<T> type, BlockPos pos, net.minecraft.world.entity.player.Player owner, boolean stay) {
 		T pet = type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-		pet.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 180.0F, 0.0F);
+		pet.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 180.0F, 0.0F);
 		pet.setYHeadRot(180.0F);
 		pet.setYBodyRot(180.0F);
 		pet.tame(owner);

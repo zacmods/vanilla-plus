@@ -6,7 +6,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"com.zacmods.vanillaplus.test.VanillaPlusGameTests"
+			"com.zacmods.vanillaplus.test.AllTests"
 		],
 		"fabric-client-gametest": [
 			"com.zacmods.vanillaplus.test.VanillaPlusClientGameTests"

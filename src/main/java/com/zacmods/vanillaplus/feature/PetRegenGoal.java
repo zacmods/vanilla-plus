@@ -30,7 +30,7 @@ public class PetRegenGoal extends Goal {
 	@Override
 	public boolean canUse() {
 		return VanillaPlusConfig.get().petRegen && pet.isAlive() && pet.getHealth() < pet.getMaxHealth()
-				&& pet instanceof OwnableEntity ownable && ownable.getOwnerReference() != null;
+				&& pet instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null;
 	}
 
 	@Override

@@ -26,7 +26,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -105,7 +105,7 @@ public final class ClientSmokeTest {
 				server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
 			}
 			player.connection.teleport(player.getX(), player.getY(), player.getZ(), 0.0F, 25.0F);
-			dog.snapTo(player.getX(), player.getY(), player.getZ() + 3.0, 90.0F, 0.0F);
+			dog.moveTo(player.getX(), player.getY(), player.getZ() + 3.0, 90.0F, 0.0F);
 			dog.tame(player);
 			Pets.setStay(dog, true);
 			player.level().addFreshEntity(dog);

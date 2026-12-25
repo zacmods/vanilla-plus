@@ -11,7 +11,6 @@ import com.zacmods.vanillaplus.feature.Pets;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
 import net.fabricmc.fabric.api.entity.FakePlayer;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -19,7 +18,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,7 +25,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Cat;
-import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.Spider;
@@ -77,7 +75,7 @@ public class VanillaPlusGameTests {
 	}
 
 	private static void check(GameTestHelper helper, boolean condition, String message) {
-		helper.assertTrue(condition, Component.literal(message));
+		helper.assertTrue(condition, message);
 	}
 
 	@GameTest(structure = ARENA)
@@ -361,7 +359,7 @@ public class VanillaPlusGameTests {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		helper.setBlock(pos, Blocks.FURNACE);
 		if (!(helper.getLevel().getBlockEntity(helper.absolutePos(pos)) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace)) {
-			throw helper.assertionException(Component.literal("no furnace"));
+			throw new net.minecraft.gametest.framework.GameTestAssertException("no furnace");
 		}
 		int fuel = 1; // the fuel slot
 		check(helper, furnace.canPlaceItem(fuel, new ItemStack(Items.LAVA_BUCKET)), "an empty fuel slot should take a lava bucket");

@@ -3,7 +3,7 @@ package com.zacmods.vanillaplus.client;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ShieldItem;
 
 /**
  * See-through shields: while you're blocking, your own shield is drawn half see-through in first person,
@@ -22,7 +22,7 @@ public final class SeeThroughShield {
 	public static void beginFirstPerson() {
 		Minecraft mc = Minecraft.getInstance();
 		drawingFirstPerson = VanillaPlusConfig.get().seeThroughShield && mc.player != null && mc.player.isUsingItem()
-				&& mc.player.getUseItem().has(DataComponents.BLOCKS_ATTACKS);
+				&& mc.player.getUseItem().getItem() instanceof ShieldItem;
 	}
 
 	public static void endFirstPerson() {

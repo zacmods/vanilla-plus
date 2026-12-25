@@ -1,11 +1,11 @@
-package net.fabricmc.fabric.api.gametest.v1;
+package com.zacmods.vanillaplus.test;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Stands in for Fabric API's annotation of the same name, so the same test file compiles on NeoForge and Forge. */
+/** Marks a test in VanillaPlusGameTests. AllTests hands them to the game. (The loaders each read the game's own annotation differently.) */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface GameTest {
