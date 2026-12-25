@@ -491,7 +491,7 @@ public class VanillaPlusGameTests {
 		helper.setBlock(farm, Blocks.FARMLAND);
 		var zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, farm.above());
 		BlockPos abs = helper.absolutePos(farm);
-		Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getLevel().getBlockState(abs), abs, zombie, 3.0);
+		Blocks.FARMLAND.fallOn(helper.getLevel(), helper.getLevel().getBlockState(abs), abs, zombie, 3.0F);
 		helper.assertBlockPresent(Blocks.FARMLAND, farm);
 		helper.succeed();
 	}
