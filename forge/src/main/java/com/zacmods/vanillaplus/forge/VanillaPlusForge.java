@@ -78,11 +78,11 @@ public final class VanillaPlusForge implements Platform {
 
 		RegisterEvent.getBus(context.getModBusGroup()).addListener(VanillaPlusForge::register);
 		GatherComponentsEvent.Item.BUS.addListener(VanillaPlusForge::changeStackSize);
-		BuildCreativeModeTabContentsEvent.BUS.addListener(VanillaPlusForge::fillCreativeTab);
+		BuildCreativeModeTabContentsEvent.getBus(context.getModBusGroup()).addListener(VanillaPlusForge::fillCreativeTab);
 
 		ServerStartedEvent.BUS.addListener(event -> VanillaPlus.onServerStarted());
 		ServerStoppingEvent.BUS.addListener(event -> HelmetLight.removeAll(event.getServer()));
-		TickEvent.ServerTickEvent.Post.BUS.addListener(event -> VanillaPlus.onServerTick(event.server()));
+		TickEvent.ServerTickEvent.Post.BUS.addListener(event -> VanillaPlus.onServerTick(event.getServer()));
 		PlayerEvent.PlayerLoggedInEvent.BUS.addListener(VanillaPlusForge::onJoin);
 		PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(VanillaPlusForge::onLeave);
 		PlayerEvent.StartTracking.BUS.addListener(VanillaPlusForge::onStartTracking);
@@ -103,7 +103,7 @@ public final class VanillaPlusForge implements Platform {
 		});
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
-			VanillaPlusForgeClient.init();
+			VanillaPlusForgeClient.init(context.getModBusGroup());
 		}
 	}
 

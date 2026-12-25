@@ -16,19 +16,20 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 
 /** Hooks the player's side of the mod up to Forge's events. Only loaded in the player's game, never on a server. */
 final class VanillaPlusForgeClient implements ClientPlatform {
 	private VanillaPlusForgeClient() {
 	}
 
-	static void init() {
+	static void init(BusGroup modBus) {
 		ClientPlatform.set(new VanillaPlusForgeClient());
 		VanillaPlusForge.onTrashContents = TrashSlotWidget::show;
 		VanillaPlusForge.onStayPose = VanillaPlusForgeClient::applyStayPose;
 
-		RegisterKeyMappingsEvent.BUS.addListener(event -> VanillaPlusClient.KEYS.forEach(event::register));
-		AddGuiOverlayLayersEvent.BUS.addListener(event -> event.getLayeredDraw().add(ForgeLayeredDraw.POST_SLEEP_STACK,
+		RegisterKeyMappingsEvent.getBus(modBus).addListener(event -> VanillaPlusClient.KEYS.forEach(event::register));
+		AddGuiOverlayLayersEvent.getBus(modBus).addListener(event -> event.getLayeredDraw().add(ForgeLayeredDraw.POST_SLEEP_STACK,
 				VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics)));
 		TickEvent.ClientTickEvent.Post.BUS.addListener(event -> VanillaPlusClient.onTick(Minecraft.getInstance()));
 		ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> VanillaPlusClient.onDisconnect());
