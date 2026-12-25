@@ -22,7 +22,7 @@ public final class TestMod {
 				LoaderTests.forEach((name, test) -> event.register(Registries.TEST_FUNCTION, name, () -> test));
 			}
 		});
-		if (FMLEnvironment.getDist() == Dist.CLIENT && Boolean.getBoolean("zacs_vanillaplus.clienttest")) {
+		if (FMLEnvironment.dist == Dist.CLIENT && Boolean.getBoolean("zacs_vanillaplus.clienttest")) {
 			NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> ClientSmokeTest.tick(Minecraft.getInstance()));
 		}
 	}

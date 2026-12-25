@@ -37,7 +37,7 @@ public class DeathBoxBlockEntity extends BlockEntity {
 		this.items = new ArrayList<>(items);
 		this.experience = experience;
 		this.owner = player.getUUID();
-		this.ownerName = player.getGameProfile().name();
+		this.ownerName = player.getGameProfile().getName();
 		this.label = label;
 		setChanged();
 	}

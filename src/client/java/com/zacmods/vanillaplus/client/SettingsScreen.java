@@ -52,7 +52,6 @@ public class SettingsScreen extends Screen {
 				new Category("mobs", List.of(
 						toggle("pet_commands", true, () -> c.petCommands, v -> c.petCommands = v),
 						toggle("pet_regen", true, () -> c.petRegen, v -> c.petRegen = v),
-						toggle("golem_filters", true, () -> c.copperGolemFilters, v -> c.copperGolemFilters = v),
 						toggle("wandering_trader", true, () -> c.wanderingTrader, v -> c.wanderingTrader = v),
 						toggle("rainbow_sheep", true, () -> c.rainbowSheepPercent > 0, v -> c.rainbowSheepPercent = v ? Math.max(1, c.rainbowSheepPercent) : 0),
 						new Setting<>("warden_drop", true, WardenDrop.values(), () -> c.wardenDrop, v -> c.wardenDrop = v),
@@ -92,13 +91,13 @@ public class SettingsScreen extends Screen {
 		int left = width / 2 - buttonWidth - 2;
 		int top = 36;
 		addRenderableWidget(Button.builder(Component.translatable("screen.zacs_vanillaplus.enchantments.button"),
-				b -> minecraft.setScreenAndShow(new EnchantmentSwitchesScreen(this))).bounds(left, top, buttonWidth, 20).build());
+				b -> minecraft.setScreen(new EnchantmentSwitchesScreen(this))).bounds(left, top, buttonWidth, 20).build());
 		List<Category> categories = categories();
 		for (int i = 0; i < categories.size(); i++) {
 			Category category = categories.get(i);
 			int slot = i + 1; // the Enchantments button takes the first slot
 			addRenderableWidget(Button.builder(Component.translatable("screen.zacs_vanillaplus.category." + category.key()),
-					b -> minecraft.setScreenAndShow(new SettingsCategoryScreen(this, category)))
+					b -> minecraft.setScreen(new SettingsCategoryScreen(this, category)))
 					.bounds(left + (slot % 2) * (buttonWidth + 4), top + (slot / 2) * 24, buttonWidth, 20).build());
 		}
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 100, height - 28, 200, 20).build());
@@ -107,7 +106,7 @@ public class SettingsScreen extends Screen {
 	@Override
 	public void onClose() {
 		VanillaPlusConfig.save();
-		minecraft.setScreenAndShow(parent);
+		minecraft.setScreen(parent);
 	}
 
 	/** An on/off or multiple-choice button for one setting, greyed out where the server decides it. */

@@ -94,7 +94,7 @@ public final class DeathBoxes {
 		Display.TextDisplay label = EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
 		UUID labelId = null;
 		if (label != null) {
-			label.setText(Component.literal(player.getGameProfile().name()));
+			label.setText(Component.literal(player.getGameProfile().getName()));
 			label.setBillboardConstraints(Display.BillboardConstraints.CENTER);
 			label.setPos(pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5);
 			label.addTag(LABEL_TAG);

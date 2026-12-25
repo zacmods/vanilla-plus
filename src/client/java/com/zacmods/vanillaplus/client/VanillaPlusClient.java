@@ -22,11 +22,11 @@ import net.minecraft.stats.Stats;
 /** The player's side of the mod, the same on every mod loader. Each loader's client entry point calls these. */
 public final class VanillaPlusClient {
 	/** Repair with XP: fixes Mending items in hand and worn. M by default; change it in Controls. */
-	private static final KeyMapping XP_REPAIR = new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_M, KeyMapping.Category.MISC);
+	private static final KeyMapping XP_REPAIR = new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_M, KeyMapping.CATEGORY_MISC);
 	/** Crawl: press to crawl, press again to stand up. V by default. */
-	public static final KeyMapping CRAWL = new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.Category.MISC);
+	public static final KeyMapping CRAWL = new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.CATEGORY_MISC);
 	/** Zoom: hold to look through a spyglass. Z by default. */
-	public static final KeyMapping ZOOM = new KeyMapping("key.zacs_vanillaplus.zoom", InputConstants.KEY_Z, KeyMapping.Category.MISC);
+	public static final KeyMapping ZOOM = new KeyMapping("key.zacs_vanillaplus.zoom", InputConstants.KEY_Z, KeyMapping.CATEGORY_MISC);
 	/** For the loader to register. */
 	public static final List<KeyMapping> KEYS = List.of(XP_REPAIR, CRAWL, ZOOM);
 
@@ -74,7 +74,7 @@ public final class VanillaPlusClient {
 			add.accept(deaths);
 		}
 		add.accept(Button.builder(Component.translatable("screen.zacs_vanillaplus.settings.button"),
-				b -> client.setScreenAndShow(new SettingsScreen(screen))).bounds(6, screen.height - 26, 98, 20).build());
+				b -> client.setScreen(new SettingsScreen(screen))).bounds(6, screen.height - 26, 98, 20).build());
 	}
 
 	private static Component deathText(Minecraft client) {

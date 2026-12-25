@@ -37,6 +37,6 @@ public class SettingsCategoryScreen extends Screen {
 	@Override
 	public void onClose() {
 		VanillaPlusConfig.save();
-		minecraft.setScreenAndShow(parent);
+		minecraft.setScreen(parent);
 	}
 }

@@ -35,7 +35,7 @@ public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlat
 			VanillaPlusClient.onScreenInit(client, screen, Screens.getButtons(screen)::add);
 			if (TrashSlotWidget.appliesTo(screen)) {
 				ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, delta) -> TrashSlotWidget.draw(s, graphics));
-				ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> !TrashSlotWidget.click(s, event.x(), event.y()));
+				ScreenMouseEvents.allowMouseClick(screen).register((s, mouseX, mouseY, button) -> !TrashSlotWidget.click(s, mouseX, mouseY));
 			}
 		});
 	}

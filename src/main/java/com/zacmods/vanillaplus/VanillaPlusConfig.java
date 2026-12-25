@@ -74,10 +74,6 @@ public final class VanillaPlusConfig {
 	/** How much blood when a mob dies. */
 	public BloodLevel blood = BloodLevel.LOW;
 
-	// --- Mobs ---
-	/** Copper golems treat item frames on chests as filters. */
-	public boolean copperGolemFilters = true;
-
 	// --- Pets ---
 	public boolean petCommands = true;
 	/** Tamed pets slowly heal on their own, faster on Stay. */

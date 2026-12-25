@@ -11,36 +11,31 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.model.ShieldModel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.client.resources.model.MaterialSet;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemDisplayContext;
 
 @Mixin(ShieldSpecialRenderer.class)
 abstract class ShieldSpecialRendererMixin {
 	@Shadow
 	@Final
-	private MaterialSet materials;
-	@Shadow
-	@Final
 	private ShieldModel model;
 
 	/** While blocking in first person, draw the plain shield half see-through instead. */
-	@Inject(method = "submit(Lnet/minecraft/core/component/DataComponentMap;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V",
+	@Inject(method = "render(Lnet/minecraft/core/component/DataComponentMap;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IIZ)V",
 			at = @At("HEAD"), cancellable = true)
-	private void zacs_vanillaplus$seeThrough(DataComponentMap components, ItemDisplayContext displayContext, PoseStack poseStack, SubmitNodeCollector collector,
-			int light, int overlay, boolean foil, int outlineColor, CallbackInfo ci) {
+	private void zacs_vanillaplus$seeThrough(DataComponentMap components, ItemDisplayContext displayContext, PoseStack poseStack,
+			MultiBufferSource buffers, int light, int overlay, boolean foil, CallbackInfo ci) {
 		if (!SeeThroughShield.active()) {
 			return;
 		}
-		Material sprite = ModelBakery.NO_PATTERN_SHIELD;
-		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderType.entityTranslucent(sprite.atlasLocation()), light, overlay,
-				SeeThroughShield.TINT, materials.get(sprite), outlineColor, null);
+		poseStack.pushPose();
+		poseStack.scale(1.0F, -1.0F, -1.0F); // the model is stored upside down, as vanilla's own drawing allows for
+		model.renderToBuffer(poseStack, ModelBakery.NO_PATTERN_SHIELD.buffer(buffers, RenderType::entityTranslucent), light, overlay, SeeThroughShield.TINT);
+		poseStack.popPose();
 		ci.cancel();
 	}
 }

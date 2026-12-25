@@ -93,6 +93,6 @@ public class EnchantmentSwitchesScreen extends Screen {
 	@Override
 	public void onClose() {
 		VanillaPlusConfig.save();
-		minecraft.setScreenAndShow(parent);
+		minecraft.setScreen(parent);
 	}
 }

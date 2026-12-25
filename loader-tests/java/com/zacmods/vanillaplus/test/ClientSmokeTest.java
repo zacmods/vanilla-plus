@@ -118,7 +118,7 @@ public final class ClientSmokeTest {
 
 		step("an item in hand on the inventory screen", () -> {
 			inventory = new InventoryScreen(client.player);
-			client.setScreenAndShow(inventory);
+			client.setScreen(inventory);
 			server.execute(() -> {
 				player(server).containerMenu.setCarried(new ItemStack(Items.DIAMOND, 3));
 				player(server).containerMenu.sendAllDataToRemote();
@@ -128,9 +128,9 @@ public final class ClientSmokeTest {
 		shot("trash_slot");
 		step("clicking the trash slot gives it back", () -> clickTrash(client), () -> carried(client, server, 3), 20);
 
-		step("the pause menu opens", () -> client.setScreenAndShow(new PauseScreen(true)), () -> true, 20);
+		step("the pause menu opens", () -> client.setScreen(new PauseScreen(true)), () -> true, 20);
 		shot("pause_menu");
-		step("the settings open", () -> client.setScreenAndShow(new SettingsScreen(new PauseScreen(true))), () -> true, 20);
+		step("the settings open", () -> client.setScreen(new SettingsScreen(new PauseScreen(true))), () -> true, 20);
 		shot("settings");
 	}
 
