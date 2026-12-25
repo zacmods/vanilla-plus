@@ -352,6 +352,17 @@ public class VanillaPlusGameTests {
 	}
 
 	@GameTest(structure = ARENA)
+	public void eatingOneStewKeepsTheRest(GameTestHelper helper) {
+		for (Item item : new Item[] {Items.MUSHROOM_STEW, Items.RABBIT_STEW, Items.BEETROOT_SOUP, Items.SUSPICIOUS_STEW}) {
+			ServerPlayer player = player(helper, "StewTest");
+			ItemStack left = new ItemStack(item, 3).finishUsingItem(helper.getLevel(), player);
+			check(helper, left.is(item) && left.getCount() == 2, "eating one " + item + " from a stack of 3 should leave 2, left " + left);
+			check(helper, player.getInventory().countItem(Items.BOWL) == 1, "eating " + item + " should give back one bowl");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
 	public void furnaceTakesOneLavaBucketAtATime(GameTestHelper helper) {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		helper.setBlock(pos, Blocks.FURNACE);

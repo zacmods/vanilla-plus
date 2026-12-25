@@ -169,7 +169,8 @@ jobs:
           (set +e; timeout -k 30 600 ./gradlew runServer --args="--nogui" --console=plain > world.log 2>&1; echo "BOOT-TEST EXIT $?" >> world.log) &
           for i in $(seq 1 280); do grep -qE 'Done \([0-9.]+s\)|BOOT-TEST EXIT' world.log && break; sleep 2; done
           pkill -f 'devlaunchinjector|KnotServer|runServer' || true; sleep 5
-          bash loader-tests/client-test.sh . runClientTest 2>&1 | tee play.log
+          # (With CI set, Loom would start the game on a hidden display of its own.)
+          env -u CI bash loader-tests/client-test.sh . runClientTest 2>&1 | tee play.log
       - name: Publish screenshots to the ci/screens branch
         if: always()
         run: |

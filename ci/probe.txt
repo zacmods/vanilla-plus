@@ -1,3 +1,8 @@
-net.minecraft.client.renderer.special.ShieldSpecialRenderer
-net.minecraft.client.renderer.GameRenderer
-net.minecraft.client.model.animal.wolf.WolfModel
+net.minecraft.world.item.BowlFoodItem
+net.minecraft.world.item.SuspiciousStewItem
+net.minecraft.world.food.FoodProperties
+net.minecraft.world.level.block.BaseEntityBlock
+net.minecraft.world.item.enchantment.Enchantment
+net.minecraft.world.item.Item
+net.minecraft.world.item.enchantment.EnchantmentHelper
+net.minecraft.world.entity.LivingEntity

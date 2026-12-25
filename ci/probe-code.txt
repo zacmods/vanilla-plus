@@ -1,1 +1,3 @@
-net.minecraft.server.level.ServerLevel wakeUpAllPlayers
+net.minecraft.world.level.block.BaseEntityBlock getRenderShape
+net.minecraft.world.item.SuspiciousStewItem finishUsingItem
+net.minecraft.world.item.BowlFoodItem finishUsingItem
