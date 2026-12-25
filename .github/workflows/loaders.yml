@@ -16,6 +16,11 @@ permissions:
 env:
   MOD_ID: zacs_vanillaplus
 
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   loader:
     runs-on: ubuntu-latest
