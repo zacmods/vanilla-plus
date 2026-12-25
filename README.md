@@ -1,4 +1,4 @@
-# Chocolate Box (Fabric, NeoForge and Forge, Minecraft 1.21 and 1.21.1)
+# Chocolate Box (Fabric, NeoForge and Forge, Minecraft 1.20.5 and 1.20.6; Forge: 1.20.6 only)
 
 An assortment of small quality-of-life treats. Nearly everything is a toggle: press **Esc** and click
 **Chocolate Box** (bottom left of the pause menu). Settings are grouped into Enchantments,
@@ -21,7 +21,7 @@ The mod ID, `zacs_vanillaplus`, comes from its earlier name, Zac's Vanilla+.
 | Area Miner I–III | Pickaxes, shovels | Mines 3x3 (I), 3 tall by 5 wide (II) or 5x5 (III), flat against the face you hit. |
 
 Sneak to mine a single block with Vein Miner, Lumberjack or Area Miner. Vein Miner and Area Miner can't go on the same pickaxe.
-All five turn up in the enchanting table, in loot and from librarians.
+All of them turn up in the enchanting table, in loot and from librarians.
 
 ## Everything else
 
@@ -68,7 +68,7 @@ GitHub Actions builds the jar on every push (artifact `vanilla-plus-jar`) and ru
 - a boot test that starts a real server and client,
 - a client test that plays the real game and takes screenshots of the on-screen parts.
 
-Short reports are pushed to the `ci/build-1.21.1`, `ci/server-1.21.1`, `ci/client-1.21.1` and `ci/screens-1.21.1` branches.
+Short reports are pushed to the `ci/build-1.20.6`, `ci/server-1.20.6`, `ci/client-1.20.6` and `ci/screens-1.20.6` branches.
 
 ### NeoForge and Forge
 
@@ -79,5 +79,5 @@ NeoForge and Forge versions are in `neoforge/` and `forge/`, each a Gradle build
     ./gradlew -p forge build
 
 GitHub Actions builds both on every push (artifacts `neoforge-jar` and `forge-jar`), starts each in a real
-server and client, and pushes a report to a branch such as `ci/neoforge-1.21.1`. The loader versions are in each
+server and client, and pushes a report to a branch such as `ci/neoforge-1.20.6`. The loader versions are in each
 folder's `gradle.properties`; the mod's own version comes from the main `gradle.properties`.

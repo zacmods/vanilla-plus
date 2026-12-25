@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 
 /** Things that happen when a mob dies: the Warden's extra drop, the wither skull chance and blood particles. */
 public final class DeathDrops {
-	/** Mobs that don't bleed (skeletons, golems, slimes, blazes...). data/zacs_vanillaplus/tags/entity_type/no_blood.json */
+	/** Mobs that don't bleed (skeletons, golems, slimes, blazes...). data/zacs_vanillaplus/tags/entity_types/no_blood.json */
 	public static final TagKey<EntityType<?>> NO_BLOOD = TagKey.create(Registries.ENTITY_TYPE, VanillaPlus.id("no_blood"));
 
 	private DeathDrops() {

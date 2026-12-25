@@ -11,11 +11,11 @@ import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 
 /** One on/off button per enchantment, vanilla and modded, a page at a time. */
 public class EnchantmentSwitchesScreen extends Screen {
@@ -37,13 +37,11 @@ public class EnchantmentSwitchesScreen extends Screen {
 
 	private List<Entry> entries() {
 		List<Entry> list = new ArrayList<>();
-		if (minecraft.level == null) {
-			return list;
-		}
-		minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(holder -> {
-			boolean ours = holder.key().location().getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID);
-			Component name = ours ? holder.value().description().copy().withStyle(net.minecraft.ChatFormatting.GOLD) : holder.value().description();
-			list.add(new Entry(holder.key().location().toString(), name, ours));
+		BuiltInRegistries.ENCHANTMENT.entrySet().forEach(entry -> {
+			ResourceLocation id = entry.getKey().location();
+			boolean ours = id.getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID);
+			MutableComponent name = Component.translatable(entry.getValue().getDescriptionId());
+			list.add(new Entry(id.toString(), ours ? name.withStyle(net.minecraft.ChatFormatting.GOLD) : name, ours));
 		});
 		list.sort(Comparator.comparing((Entry e) -> !e.ours()).thenComparing(e -> e.name().getString()));
 		return list;

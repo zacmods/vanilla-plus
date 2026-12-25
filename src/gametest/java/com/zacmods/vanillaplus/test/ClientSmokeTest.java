@@ -93,7 +93,7 @@ public final class ClientSmokeTest {
 
 	private static void plan(Minecraft client) {
 		MinecraftServer server = client.getSingleplayerServer();
-		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace("wolf"))
+		dog = (Wolf) BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation("wolf"))
 				.create(server.getPlayerList().getPlayers().getFirst().level());
 
 		step("the world loads", () -> { }, () -> true, 100);

@@ -1,11 +1,9 @@
 package com.zacmods.vanillaplus.forge;
 
 import java.nio.file.Path;
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
+import com.zacmods.vanillaplus.ModEnchantments;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
@@ -14,6 +12,7 @@ import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.Pets;
 import com.zacmods.vanillaplus.feature.Stacking;
+import com.zacmods.vanillaplus.feature.StayPose;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.platform.Platform;
@@ -25,8 +24,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
@@ -48,15 +45,12 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.network.Channel;
 import net.minecraftforge.network.ChannelBuilder;
-import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /** Forge's entry point: hooks the mod up to Forge's events. */
 @Mod(VanillaPlus.MOD_ID)
 public final class VanillaPlusForge implements Platform {
-	/** The player's game only: the pets the server says are lying down. */
-	static final Set<Entity> LYING = Collections.newSetFromMap(new WeakHashMap<>());
 	/** What the player's game does with these messages; set by VanillaPlusForgeClient. */
 	static Consumer<ItemStack> onTrashContents = stack -> { };
 	static Consumer<StayPose> onStayPose = pose -> { };
@@ -111,6 +105,7 @@ public final class VanillaPlusForge implements Platform {
 	}
 
 	private static void register(RegisterEvent event) {
+		ModEnchantments.ALL.forEach((name, enchantment) -> event.register(Registries.ENCHANTMENT, VanillaPlus.id(name), () -> enchantment));
 		event.register(Registries.BLOCK, DeathBoxes.KEY.location(), () -> DeathBoxes.BLOCK);
 		event.register(Registries.BLOCK_ENTITY_TYPE, DeathBoxes.KEY.location(), () -> {
 			DeathBoxes.BLOCK_ENTITY = BlockEntityType.Builder.of(DeathBoxBlockEntity::new, DeathBoxes.BLOCK).build(null);
@@ -153,15 +148,10 @@ public final class VanillaPlusForge implements Platform {
 		}
 	}
 
-	/** A pet came into a player's view: tell their game if it's lying down. */
 	private static void onStartTracking(PlayerEvent.StartTracking event) {
-		if (event.getEntity() instanceof ServerPlayer player && isStaying(event.getTarget()) && Platform.get().canSend(player, StayPose.TYPE)) {
-			Platform.get().send(player, new StayPose(event.getTarget().getId(), true));
+		if (event.getEntity() instanceof ServerPlayer player) {
+			StayPose.onStartTracking(player, event.getTarget());
 		}
-	}
-
-	private static boolean isStaying(Entity entity) {
-		return entity instanceof TamableAnimal pet && Pets.isPet(pet) && Pets.isStaying(pet);
 	}
 
 	@Override
@@ -180,15 +170,5 @@ public final class VanillaPlusForge implements Platform {
 		if (canSend(player, payload.type())) {
 			channel.send(payload, player.connection.getConnection());
 		}
-	}
-
-	@Override
-	public void setStayPose(Entity pet, boolean lying) {
-		channel.send(new StayPose(pet.getId(), lying), PacketDistributor.TRACKING_ENTITY.with(pet));
-	}
-
-	@Override
-	public boolean hasStayPose(Entity pet) {
-		return pet.level().isClientSide() ? LYING.contains(pet) : isStaying(pet);
 	}
 }

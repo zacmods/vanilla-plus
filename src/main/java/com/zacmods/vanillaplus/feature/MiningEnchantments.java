@@ -40,8 +40,9 @@ import net.minecraft.world.phys.HitResult;
  * Sneak to mine a single block.
  */
 public final class MiningEnchantments {
-	/** Every ore, vanilla or modded: the "c:ores" tag that Fabric, NeoForge and Forge all share. */
-	private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "ores"));
+	/** Every ore, vanilla or modded. Fabric and NeoForge call the tag "c:ores"; Forge calls it "forge:ores". */
+	private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, new ResourceLocation("c", "ores"));
+	private static final TagKey<Block> FORGE_ORES = TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "ores"));
 	/** True while this class is breaking the extra blocks, so they don't set off more mining. */
 	private static boolean breaking = false;
 	/** The face of the block each player is mining, remembered from just before the block broke. */
@@ -81,13 +82,13 @@ public final class MiningEnchantments {
 		}
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		List<BlockPos> extra = List.of();
-		if (state.is(ORES) && ModEnchantments.level(level, tool, ModEnchantments.VEIN_MINER) > 0) {
+		if ((state.is(ORES) || state.is(FORGE_ORES)) && ModEnchantments.level(tool, ModEnchantments.VEIN_MINER) > 0) {
 			extra = vein(level, pos, state.getBlock(), config.veinMinerMaxBlocks - 1);
-		} else if (state.is(BlockTags.LOGS) && ModEnchantments.level(level, tool, ModEnchantments.LUMBERJACK) > 0) {
+		} else if (state.is(BlockTags.LOGS) && ModEnchantments.level(tool, ModEnchantments.LUMBERJACK) > 0) {
 			extra = vein(level, pos, state.getBlock(), config.lumberjackMaxBlocks - 1);
 		}
 		if (extra.isEmpty() && face != null) {
-			int areaLevel = ModEnchantments.level(level, tool, ModEnchantments.AREA_MINER);
+			int areaLevel = ModEnchantments.level(tool, ModEnchantments.AREA_MINER);
 			if (areaLevel > 0) {
 				extra = area(level, pos, state, face, player.getDirection(), Math.min(areaLevel, 3), tool);
 			}

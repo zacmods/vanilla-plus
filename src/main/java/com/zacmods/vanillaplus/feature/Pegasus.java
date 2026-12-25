@@ -1,9 +1,10 @@
 package com.zacmods.vanillaplus.feature;
 
-import com.zacmods.vanillaplus.ModEnchantments;
-import com.zacmods.vanillaplus.VanillaPlus;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 
-import net.minecraft.resources.ResourceLocation;
+import com.zacmods.vanillaplus.ModEnchantments;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -16,7 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
  * Not while riding, swimming, flying or gliding. Stacks with Speed potions like any other speed bonus.
  */
 public final class Pegasus {
-	private static final ResourceLocation MODIFIER_ID = VanillaPlus.id("pegasus");
+	private static final UUID MODIFIER_ID = UUID.nameUUIDFromBytes("zacs_vanillaplus:pegasus".getBytes(StandardCharsets.UTF_8));
 	private static final double BONUS_PER_LEVEL = 0.15;
 
 	private Pegasus() {
@@ -39,7 +40,7 @@ public final class Pegasus {
 		}
 		speed.removeModifier(MODIFIER_ID);
 		if (wanted > 0.0) {
-			speed.addTransientModifier(new AttributeModifier(MODIFIER_ID, wanted, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+			speed.addTransientModifier(new AttributeModifier(MODIFIER_ID, "Pegasus", wanted, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 		}
 	}
 }

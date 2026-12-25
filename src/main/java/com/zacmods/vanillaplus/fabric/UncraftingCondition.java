@@ -14,7 +14,7 @@ import net.minecraft.core.HolderLookup;
 
 /**
  * Data condition "zacs_vanillaplus:uncrafting": true when the Uncrafting setting is on. The recipes in
- * data/zacs_vanillaplus/recipe/uncraft/ only load when it is, so switching takes effect after /reload.
+ * data/zacs_vanillaplus/recipes/uncraft/ only load when it is, so switching takes effect after /reload.
  */
 public final class UncraftingCondition implements ResourceCondition {
 	private static final UncraftingCondition INSTANCE = new UncraftingCondition();

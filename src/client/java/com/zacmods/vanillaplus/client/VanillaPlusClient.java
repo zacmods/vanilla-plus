@@ -6,6 +6,7 @@ import java.util.function.Consumer;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.StayPose;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
 import net.minecraft.client.KeyMapping;
@@ -18,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.entity.Entity;
 
 /** The player's side of the mod, the same on every mod loader. Each loader's client entry point calls these. */
 public final class VanillaPlusClient {
@@ -52,6 +54,15 @@ public final class VanillaPlusClient {
 		Zoom.tick(client, ZOOM);
 		if (deaths != null) {
 			deaths.setMessage(deathText(client));
+		}
+	}
+
+	/** The server says a pet lies down or got up. */
+	public static void applyStayPose(StayPose pose) {
+		var level = Minecraft.getInstance().level;
+		Entity pet = level == null ? null : level.getEntity(pose.entity());
+		if (pet != null) {
+			StayPose.apply(pet, pose.lying());
 		}
 	}
 

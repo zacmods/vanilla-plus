@@ -9,7 +9,6 @@ import com.zacmods.vanillaplus.client.VanillaPlusClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.world.entity.Entity;
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -27,7 +26,7 @@ final class VanillaPlusForgeClient implements ClientPlatform {
 	static void init(IEventBus modBus) {
 		ClientPlatform.set(new VanillaPlusForgeClient());
 		VanillaPlusForge.onTrashContents = TrashSlotWidget::show;
-		VanillaPlusForge.onStayPose = VanillaPlusForgeClient::applyStayPose;
+		VanillaPlusForge.onStayPose = VanillaPlusClient::applyStayPose;
 
 		modBus.addListener((RegisterKeyMappingsEvent event) -> VanillaPlusClient.KEYS.forEach(event::register));
 		modBus.addListener((AddGuiOverlayLayersEvent event) -> event.getLayeredDraw().add(ForgeLayeredDraw.POST_SLEEP_STACK,
@@ -47,19 +46,6 @@ final class VanillaPlusForgeClient implements ClientPlatform {
 				event.setCanceled(true); // the click was ours
 			}
 		});
-	}
-
-	private static void applyStayPose(StayPose pose) {
-		var level = Minecraft.getInstance().level;
-		Entity pet = level == null ? null : level.getEntity(pose.entity());
-		if (pet == null) {
-			return;
-		}
-		if (pose.lying()) {
-			VanillaPlusForge.LYING.add(pet);
-		} else {
-			VanillaPlusForge.LYING.remove(pet);
-		}
 	}
 
 	@Override

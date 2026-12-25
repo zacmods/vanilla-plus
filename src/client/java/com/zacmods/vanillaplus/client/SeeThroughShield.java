@@ -11,8 +11,8 @@ import net.minecraft.world.item.ShieldItem;
  * shield is left off while it's see-through.
  */
 public final class SeeThroughShield {
-	/** Half see-through: alpha 0x80 on a white tint. */
-	public static final int TINT = 0x80FFFFFF;
+	/** Half see-through. */
+	public static final float ALPHA = 0.5F;
 	private static boolean drawingFirstPerson;
 
 	private SeeThroughShield() {

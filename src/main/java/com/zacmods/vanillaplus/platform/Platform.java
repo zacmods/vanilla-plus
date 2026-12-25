@@ -4,7 +4,6 @@ import java.nio.file.Path;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 
 /**
  * The few things each mod loader does its own way. The rest of the mod only talks to this, so the same code
@@ -18,12 +17,6 @@ public interface Platform {
 	boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type);
 
 	void send(ServerPlayer player, CustomPacketPayload payload);
-
-	/** Marks a pet as lying down on Stay, and tells the players who can see it. Not saved. */
-	void setStayPose(Entity pet, boolean lying);
-
-	/** Whether the pet is marked as lying down. Works on both the server and the player's game. */
-	boolean hasStayPose(Entity pet);
 
 	static Platform get() {
 		return Holder.instance;

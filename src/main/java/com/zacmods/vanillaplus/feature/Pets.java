@@ -2,7 +2,6 @@ package com.zacmods.vanillaplus.feature;
 
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.mixin.MobAccessor;
-import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -46,7 +45,7 @@ public final class Pets {
 			((MobAccessor) mob).zacs_vanillaplus$goalSelector().addGoal(0, new PetRegenGoal(mob));
 		}
 		if (entity instanceof TamableAnimal pet && isPet(pet) && isStaying(pet)) {
-			Platform.get().setStayPose(pet, true);
+			StayPose.tell(pet, true);
 		}
 		if (entity instanceof Wolf wolf) {
 			((MobAccessor) wolf).zacs_vanillaplus$goalSelector().addGoal(1, new PetGuardGoal(wolf));
@@ -92,13 +91,13 @@ public final class Pets {
 	 * saved: the Stay tag is what's saved, and this is set from it whenever the pet loads.
 	 */
 	public static boolean isStayingForDisplay(Entity pet) {
-		return Platform.get().hasStayPose(pet);
+		return StayPose.isLying(pet);
 	}
 
 	/** Stay on: lie down and don't move. Stay off: back to Sit (guarding). */
 	public static void setStay(TamableAnimal pet, boolean stay) {
 		if (stay) {
-			Platform.get().setStayPose(pet, true);
+			StayPose.tell(pet, true);
 			pet.addTag(STAY_TAG);
 			clearHome(pet);
 			pet.getNavigation().stop();
@@ -106,7 +105,7 @@ public final class Pets {
 			pet.setOrderedToSit(true);
 			pet.setInSittingPose(true);
 		} else {
-			Platform.get().setStayPose(pet, false);
+			StayPose.tell(pet, false);
 			pet.removeTag(STAY_TAG);
 		}
 		if (pet instanceof Cat cat) {

@@ -24,7 +24,7 @@ abstract class PlayerMixin {
 	}
 
 	/** Death box: the experience went into the box, so no orbs drop. */
-	@Inject(method = "getBaseExperienceReward", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "getExperienceReward", at = @At("HEAD"), cancellable = true)
 	private void zacs_vanillaplus$noOrbs(CallbackInfoReturnable<Integer> cir) {
 		if (DeathBoxes.takeXpStored((Player) (Object) this)) {
 			cir.setReturnValue(0);

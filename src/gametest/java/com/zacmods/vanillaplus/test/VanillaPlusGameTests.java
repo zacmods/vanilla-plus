@@ -16,9 +16,7 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -26,7 +24,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.warden.Warden;
@@ -46,9 +43,9 @@ public class VanillaPlusGameTests {
 	/** An empty 12x8x12 area with a stone floor, so tests don't spill into each other. */
 	private static final String ARENA = "zacs_vanillaplus_test:arena";
 
-	private static ItemStack enchanted(GameTestHelper helper, Item item, ResourceKey<Enchantment> key, int level) {
+	private static ItemStack enchanted(GameTestHelper helper, Item item, Enchantment enchantment, int level) {
 		ItemStack stack = new ItemStack(item);
-		stack.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key), level);
+		stack.enchant(enchantment, level);
 		return stack;
 	}
 
@@ -371,7 +368,7 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA)
 	public void switchedOffEnchantmentDoesNothing(GameTestHelper helper) {
 		ItemStack boots = enchanted(helper, Items.IRON_BOOTS, Enchantments.FROST_WALKER, 2);
-		var frostWalker = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FROST_WALKER);
+		var frostWalker = Enchantments.FROST_WALKER;
 		java.util.List<String> off = com.zacmods.vanillaplus.VanillaPlusConfig.get().disabledEnchantments;
 		off.add("minecraft:frost_walker");
 		int whileOff;
@@ -387,20 +384,19 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA)
 	public void switchedOffEnchantmentLeavesLootAndTrades(GameTestHelper helper) {
-		var registries = helper.getLevel().registryAccess();
 		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
-		var mending = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.MENDING);
+		var mending = Enchantments.MENDING;
 		net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(book, e -> e.set(mending, 1));
 		java.util.List<String> off = com.zacmods.vanillaplus.VanillaPlusConfig.get().disabledEnchantments;
 		off.add("minecraft:mending");
 		ItemStack cleaned;
 		try {
-			cleaned = com.zacmods.vanillaplus.feature.EnchantmentSwitches.clean(book, registries, helper.getLevel().getRandom(), net.minecraft.tags.EnchantmentTags.TRADEABLE);
+			cleaned = com.zacmods.vanillaplus.feature.EnchantmentSwitches.clean(book, helper.getLevel().getRandom(), Enchantment::isTradeable);
 		} finally {
 			off.remove("minecraft:mending");
 		}
 		var stored = cleaned.get(DataComponents.STORED_ENCHANTMENTS);
-		check(helper, stored != null && !stored.isEmpty() && !stored.keySet().contains(mending), "the Mending book should have been given another enchantment, got " + stored);
+		check(helper, stored != null && !stored.isEmpty() && stored.keySet().stream().noneMatch(e -> e.value() == mending), "the Mending book should have been given another enchantment, got " + stored);
 		helper.succeed();
 	}
 

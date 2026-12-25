@@ -8,9 +8,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 
@@ -27,7 +27,7 @@ abstract class AbstractVillagerMixin {
 			return;
 		}
 		for (MerchantOffer offer : cir.getReturnValue()) {
-			EnchantmentSwitches.clean(offer.getResult(), level.registryAccess(), level.getRandom(), EnchantmentTags.TRADEABLE);
+			EnchantmentSwitches.clean(offer.getResult(), level.getRandom(), Enchantment::isTradeable);
 		}
 	}
 }

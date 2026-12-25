@@ -20,10 +20,10 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
 
 /**
@@ -38,7 +38,7 @@ public final class VanillaPlus {
 	}
 
 	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+		return new ResourceLocation(MOD_ID, path);
 	}
 
 	/** First thing at startup. */
@@ -88,7 +88,7 @@ public final class VanillaPlus {
 	public static void modifyLoot(LootContext context, List<ItemStack> drops) {
 		DeathDrops.witherSkull(context, drops);
 		if (EnchantmentSwitches.anyOff()) {
-			drops.replaceAll(stack -> EnchantmentSwitches.clean(stack, context.getLevel().registryAccess(), context.getRandom(), EnchantmentTags.ON_RANDOM_LOOT));
+			drops.replaceAll(stack -> EnchantmentSwitches.clean(stack, context.getRandom(), Enchantment::isDiscoverable));
 		}
 	}
 }

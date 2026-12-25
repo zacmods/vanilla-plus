@@ -73,14 +73,10 @@ public final class XpRepair {
 
 	/** Repairs Mending items in hand and worn, paying with experience. Returns the points spent. */
 	public static int repair(ServerPlayer player) {
-		var mending = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.MENDING);
-		if (mending.isEmpty()) {
-			return 0;
-		}
 		int spent = 0;
 		for (EquipmentSlot slot : ORDER) {
 			ItemStack stack = player.getItemBySlot(slot);
-			if (stack.isEmpty() || !stack.isDamaged() || EnchantmentHelper.getItemEnchantmentLevel(mending.get(), stack) <= 0) {
+			if (stack.isEmpty() || !stack.isDamaged() || EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, stack) <= 0) {
 				continue;
 			}
 			int available = Experience.total(player);

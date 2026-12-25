@@ -9,7 +9,6 @@ import com.zacmods.vanillaplus.client.VanillaPlusClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -29,7 +28,7 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 		modBus.addListener((RegisterKeyMappingsEvent event) -> VanillaPlusClient.KEYS.forEach(event::register));
 		modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(VanillaPlus.id("info"), (graphics, delta) -> InfoHud.extract(graphics)));
 		VanillaPlusNeoForge.onTrashContents = TrashSlotWidget::show;
-		VanillaPlusNeoForge.onStayPose = VanillaPlusNeoForgeClient::applyStayPose;
+		VanillaPlusNeoForge.onStayPose = VanillaPlusClient::applyStayPose;
 
 		IEventBus game = NeoForge.EVENT_BUS;
 		game.addListener((ClientTickEvent.Post event) -> VanillaPlusClient.onTick(Minecraft.getInstance()));
@@ -45,19 +44,6 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 				event.setCanceled(true); // the click was ours
 			}
 		});
-	}
-
-	private static void applyStayPose(StayPose pose) {
-		var level = Minecraft.getInstance().level;
-		Entity pet = level == null ? null : level.getEntity(pose.entity());
-		if (pet == null) {
-			return;
-		}
-		if (pose.lying()) {
-			VanillaPlusNeoForge.LYING.add(pet);
-		} else {
-			VanillaPlusNeoForge.LYING.remove(pet);
-		}
 	}
 
 	@Override

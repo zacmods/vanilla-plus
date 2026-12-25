@@ -5,6 +5,7 @@ import com.zacmods.vanillaplus.client.InfoHud;
 import com.zacmods.vanillaplus.client.TrashSlotWidget;
 import com.zacmods.vanillaplus.client.VanillaPlusClient;
 import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.StayPose;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -28,6 +29,7 @@ public class VanillaPlusFabricClient implements ClientModInitializer, ClientPlat
 		ClientTickEvents.END_CLIENT_TICK.register(VanillaPlusClient::onTick);
 		ClientPlayNetworking.registerGlobalReceiver(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
+		ClientPlayNetworking.registerGlobalReceiver(StayPose.TYPE, (payload, context) -> VanillaPlusClient.applyStayPose(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> VanillaPlusClient.onDisconnect());
 		HudRenderCallback.EVENT.register((graphics, delta) -> InfoHud.extract(graphics));
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {

@@ -33,7 +33,7 @@ abstract class ShieldRendererMixin {
 		}
 		poseStack.pushPose();
 		poseStack.scale(1.0F, -1.0F, -1.0F); // the model is stored upside down, as vanilla's own drawing allows for
-		shieldModel.renderToBuffer(poseStack, ModelBakery.NO_PATTERN_SHIELD.buffer(buffers, RenderType::entityTranslucent), light, overlay, SeeThroughShield.TINT);
+		shieldModel.renderToBuffer(poseStack, ModelBakery.NO_PATTERN_SHIELD.buffer(buffers, RenderType::entityTranslucent), light, overlay, 1.0F, 1.0F, 1.0F, SeeThroughShield.ALPHA);
 		poseStack.popPose();
 		ci.cancel();
 	}
