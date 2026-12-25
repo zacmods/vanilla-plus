@@ -548,6 +548,7 @@ public class VanillaPlusGameTests {
 	public void petsHealOnTheirOwn(GameTestHelper helper) {
 		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 2));
 		dog.tame(player(helper, "RegenTest"));
+		dog.setInvulnerable(true); // mobs from the tests next door could get at it
 		dog.setHealth(4.0F);
 		Wolf stray = helper.spawn(EntityType.WOLF, new BlockPos(6, 1, 6)); // not a pet: doesn't heal
 		stray.setHealth(4.0F);
