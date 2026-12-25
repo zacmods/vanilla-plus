@@ -75,7 +75,10 @@ abstract class DescribeNeoForge implements ComponentMetadataRule {
 			}
 		}
 		def capability = { variant, String name ->
-			variant.withCapabilities { it.addCapability('net.neoforged', name, version) }
+			variant.withCapabilities {
+				it.removeCapability('net.neoforged', 'neoforge')
+				it.addCapability('net.neoforged', name, version)
+			}
 		}
 		['neoforge-moddev-config', 'neoforge-moddev-bundle'].each { name ->
 			details.addVariant(name) { variant ->
@@ -115,9 +118,12 @@ abstract class DescribeNeoForge implements ComponentMetadataRule {
 }
 
 dependencies.components.withModule('net.neoforged:neoforge', DescribeNeoForge)
-// NeoForge asks for a newer one than Minecraft insists on.
+// Parts of NeoForge ask for newer logging libraries than the ones Minecraft insists on.
 configurations.configureEach {
-	resolutionStrategy.eachDependency { if (it.requested.group == 'org.slf4j') it.useVersion('2.0.7') }
+	resolutionStrategy.eachDependency {
+		if (it.requested.group == 'org.slf4j') it.useVersion('2.0.7')
+		if (it.requested.group == 'org.apache.logging.log4j') it.useVersion('2.19.0')
+	}
 }
 
 neoForge {
