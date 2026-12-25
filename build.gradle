@@ -96,3 +96,10 @@ tasks.register('printClasspath') {
 		println probeClasspath.asPath
 	}
 }
+
+// The client test needs the game on the display it was given, not on a hidden one of Loom's own.
+tasks.matching { it.name == 'runClientTest' }.configureEach {
+	if (it.hasProperty('useXvfb')) {
+		it.useXvfb = false
+	}
+}
