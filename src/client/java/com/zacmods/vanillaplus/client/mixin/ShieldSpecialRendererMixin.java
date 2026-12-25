@@ -39,8 +39,11 @@ abstract class ShieldSpecialRendererMixin {
 			return;
 		}
 		Material sprite = ModelBakery.NO_PATTERN_SHIELD;
+		poseStack.pushPose();
+		poseStack.scale(1.0F, -1.0F, -1.0F); // the model is stored upside down; vanilla turns it the same way
 		collector.submitModel(model, Unit.INSTANCE, poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), light, overlay,
 				SeeThroughShield.TINT, materials.get(sprite), outlineColor, null);
+		poseStack.popPose();
 		ci.cancel();
 	}
 }
