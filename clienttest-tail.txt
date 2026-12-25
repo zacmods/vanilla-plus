@@ -1,0 +1,80 @@
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.RenderChunkRegion
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.ServerWatchdog
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider$BlockStateGeneratorCollector
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.GiveGiftToHero
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.BlockLootSubProvider
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.HangingSignEditScreen
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.npc.VillagerTrades$EmeraldsForVillagerTypeItem
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.DeltaTracker$DefaultValue
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.HashCache
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.WorkAtComposter
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientLevel$EntityCallbacks
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.registries.RegistryPatchGenerator
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap$TrackedEntity
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.PlayerChunkSender
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.DimensionSpecialEffects
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.HashCache$ProviderCache
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.DedicatedServerProperties
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.PathfindingContext
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.codec.IdDispatchCodec
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.DataProvider
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ClientboundCustomQueryPacket
+[03:06:27] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.EntityLootSubProvider
+[03:06:27] [Server thread/INFO] (zacs_vanillaplus) Mixin audit finished
+[03:06:27] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[03:06:27] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[03:06:27] [Render thread/INFO] (Minecraft) Preparing spawn area: 55%
+[03:06:27] [Render thread/INFO] (Minecraft) Time elapsed: 2 ms
+[03:06:28] [Server thread/INFO] (Minecraft) Player0[local:E:7205c8e2] logged in with entity id 1 at (0.5, -60.0, 6.5)
+[03:06:28] [Server thread/INFO] (Minecraft) Player0 joined the game
+[03:06:28] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[03:06:31] [Server thread/INFO] (Minecraft) Set the time to 1000
+[03:06:31] [Server thread/INFO] (Minecraft) Gamerule doDaylightCycle is now set to: false
+[03:06:32] [Server thread/INFO] (Minecraft) Replaced a slot on Player0 with [Shield]
+[03:06:33] [Server thread/INFO] (Minecraft) Replaced a slot on Player0 with [Air]
+[03:06:36] [Server thread/INFO] (Minecraft) Gave 20 [Oak Log] to Player0
+[03:06:36] [Render thread/INFO] (Minecraft) Loaded 5 advancements
+[03:06:37] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:06:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:06:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:06:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:06:38] [Server thread/INFO] (Minecraft) Teleported Player0 to 3.500000, -59.000000, 6.500000
+[03:06:38] [Server thread/INFO] (Minecraft) Player0 has made the advancement [Diamonds!]
+[03:06:38] [Server thread/INFO] (Minecraft) Gave 5 [Diamond] to Player0
+[03:06:38] [Server thread/INFO] (Minecraft) Gave 1 [Iron Sword] to Player0
+[03:06:38] [Server thread/INFO] (Minecraft) Gave 12 experience levels to Player0
+[03:06:38] [Server thread/INFO] (Minecraft) Player0 was killed
+[03:06:38] [Server thread/INFO] (Minecraft) Killed Player0
+[03:06:38] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Diamonds!]
+[03:06:38] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 was killed
+[03:06:38] [Render thread/INFO] (Minecraft) [System] [CHAT] Your items are in a box at 3, -60, 6.
+[03:06:38] [Render thread/INFO] (Minecraft) Loaded 26 advancements
+[03:06:40] [Server thread/INFO] (Minecraft) Teleported Player0 to 3.500000, -60.000000, 3.500000
+[03:06:41] [Server thread/INFO] (Minecraft) Teleported Player0 to 11.500000, -60.000000, 2.500000
+[03:06:42] [Server thread/INFO] (Minecraft) Player0 has made the advancement [Best Friends Forever]
+[03:06:42] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Best Friends Forever]
+[03:06:42] [Render thread/INFO] (Minecraft) Loaded 32 advancements
+[03:06:45] [Server thread/INFO] (Minecraft) Teleported Player0 to 8.500000, -60.000000, 15.500000
+[03:06:46] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[03:06:46] [Server thread/INFO] (Minecraft) Player0 left the game
+[03:06:46] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[03:06:46] [Server thread/INFO] (Minecraft) Stopping server
+[03:06:46] [Server thread/INFO] (Minecraft) Saving players
+[03:06:46] [Server thread/INFO] (Minecraft) Saving worlds
+[03:06:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:06:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:06:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:06:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (New World): All chunks are saved
+[03:06:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:06:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:06:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[03:06:47] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/shots-1798167924268.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanilla-plus/vanilla-plus/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 28s
+13 actionable tasks: 12 executed, 1 up-to-date
+Configuration cache entry stored.
