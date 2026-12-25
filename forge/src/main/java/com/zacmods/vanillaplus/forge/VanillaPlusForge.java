@@ -63,7 +63,7 @@ public final class VanillaPlusForge implements Platform {
 
 	static Channel<CustomPacketPayload> channel;
 
-	public VanillaPlusForge(FMLJavaModLoadingContext context) {
+	public VanillaPlusForge() {
 		VanillaPlus.init(this);
 		// Optional: players without the mod can still talk to the server, and the other way round.
 		channel = ChannelBuilder.named(VanillaPlus.id("main")).networkProtocolVersion(1).optional().payloadChannel()
@@ -78,7 +78,7 @@ public final class VanillaPlusForge implements Platform {
 				.addMain(StayPose.TYPE, StayPose.CODEC, (payload, from) -> onStayPose.accept(payload))
 				.build();
 
-		IEventBus modBus = context.getModEventBus();
+		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		modBus.addListener(VanillaPlusForge::register);
 		modBus.addListener(VanillaPlusForge::fillCreativeTab);
 
