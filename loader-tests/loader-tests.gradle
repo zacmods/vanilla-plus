@@ -4,7 +4,7 @@ sourceSets {
 	gametest {
 		java {
 			srcDirs '../src/gametest/java', '../loader-tests/java'
-			exclude '**/VanillaPlusClientGameTests.java' // needs Fabric's client test tools
+			exclude '**/FabricClientTest.java'
 		}
 		resources {
 			srcDir '../src/gametest/resources'

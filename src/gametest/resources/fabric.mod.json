@@ -8,8 +8,8 @@
 		"fabric-gametest": [
 			"com.zacmods.vanillaplus.test.AllTests"
 		],
-		"fabric-client-gametest": [
-			"com.zacmods.vanillaplus.test.VanillaPlusClientGameTests"
+		"client": [
+			"com.zacmods.vanillaplus.test.FabricClientTest"
 		]
 	},
 	"depends": {

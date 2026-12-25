@@ -8,7 +8,7 @@
 		"EntityRendererMixin",
 		"GameRendererMixin",
 		"PlayerScopingMixin",
-		"ShieldSpecialRendererMixin",
+		"ShieldRendererMixin",
 		"WolfModelMixin",
 		"WolfRenderStateMixin",
 		"WolfRendererMixin"

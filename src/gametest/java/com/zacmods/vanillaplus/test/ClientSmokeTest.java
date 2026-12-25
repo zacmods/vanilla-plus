@@ -24,6 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.animal.Wolf;
@@ -31,9 +32,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Plays a minute of the real game on NeoForge and Forge, to check what the server tests can't: the keys, the
- * mouse, the screens and the messages between the player's game and the server. (Fabric has its own version,
- * VanillaPlusClientGameTests.) It asks for key presses, clicks and screenshots by writing "CLIENTTEST ..."
+ * Plays a minute of the real game, to check what the server tests can't: the keys, the
+ * mouse, the screens and the messages between the player's game and the server. It asks for key presses, clicks and screenshots by writing "CLIENTTEST ..."
  * lines to the log, which client-test.sh reads and carries out like a person would.
  */
 public final class ClientSmokeTest {
@@ -107,11 +107,26 @@ public final class ClientSmokeTest {
 			player.connection.teleport(player.getX(), player.getY(), player.getZ(), 0.0F, 25.0F);
 			dog.moveTo(player.getX(), player.getY(), player.getZ() + 3.0, 90.0F, 0.0F);
 			dog.tame(player);
+			dog.setHealth(5.0F); // hurt, so its health bar shows
 			Pets.setStay(dog, true);
 			player.level().addFreshEntity(dog);
 		}), () -> dogLies(client), 20);
 		shot("hud_and_dog");
 		step("the dog gets up again", () -> server.execute(() -> Pets.setStay(dog, false)), () -> !dogLies(client), 10);
+
+		step("a shield goes up", () -> {
+			server.execute(() -> {
+				ServerPlayer player = player(server);
+				player.connection.teleport(player.getX(), player.getY(), player.getZ(), 180.0F, 0.0F); // away from the dog, or the click would be for it
+				player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+			});
+			client.options.keyUse.setDown(true);
+		}, () -> client.player.isUsingItem(), 20);
+		shot("shield");
+		step("the shield goes down", () -> {
+			client.options.keyUse.setDown(false);
+			server.execute(() -> player(server).setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY));
+		}, () -> !client.player.isUsingItem(), 5);
 
 		step("the Crawl key crawls", () -> ask("KEY v"), () -> pose(client, server, Pose.SWIMMING), 5);
 		step("the Crawl key stands up", () -> ask("KEY v"), () -> pose(client, server, Pose.STANDING), 5);

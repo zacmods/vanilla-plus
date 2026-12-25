@@ -1,4 +1,4 @@
-# Chocolate Box (Fabric, NeoForge and Forge, Minecraft 1.21.4)
+# Chocolate Box (Fabric, NeoForge and Forge, Minecraft 1.21.2 and 1.21.3; Forge: 1.21.3 only)
 
 An assortment of small quality-of-life treats. Nearly everything is a toggle: press **Esc** and click
 **Chocolate Box** (bottom left of the pause menu). Settings are grouped into Enchantments,
@@ -66,9 +66,9 @@ GitHub Actions builds the jar on every push (artifact `vanilla-plus-jar`) and ru
 
 - server game tests (`src/gametest`) for the enchantments, anvil, death box and pets,
 - a boot test that starts a real server and client,
-- a client test that takes screenshots of the on-screen parts.
+- a client test that plays the real game and takes screenshots of the on-screen parts.
 
-Short reports are pushed to the `ci/build-1.21.4`, `ci/server-1.21.4`, `ci/client-1.21.4` and `ci/screens-1.21.4` branches.
+Short reports are pushed to the `ci/build-1.21.3`, `ci/server-1.21.3`, `ci/client-1.21.3` and `ci/screens-1.21.3` branches.
 
 ### NeoForge and Forge
 
@@ -79,5 +79,5 @@ NeoForge and Forge versions are in `neoforge/` and `forge/`, each a Gradle build
     ./gradlew -p forge build
 
 GitHub Actions builds both on every push (artifacts `neoforge-jar` and `forge-jar`), starts each in a real
-server and client, and pushes a report to a branch such as `ci/neoforge-1.21.4`. The loader versions are in each
+server and client, and pushes a report to a branch such as `ci/neoforge-1.21.3`. The loader versions are in each
 folder's `gradle.properties`; the mod's own version comes from the main `gradle.properties`.
