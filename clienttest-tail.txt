@@ -1,0 +1,42 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: runClientGameTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/shots-1798311447965.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'vanilla-plus'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not download gson-2.14.0.jar (com.google.code.gson:gson:2.14.0)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar'.
+            > Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-metadata-jvm-2.4.10.jar (org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.10)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.10/kotlin-metadata-jvm-2.4.10.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.10/kotlin-metadata-jvm-2.4.10.jar'.
+            > Received status code 429 from server: Too Many Requests
+   > Could not download error_prone_annotations-2.48.0.jar (com.google.errorprone:error_prone_annotations:2.48.0)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar'.
+            > Received status code 429 from server: Too Many Requests
+   > Could not download at-0.1.0-rc1.jar (org.cadixdev:at:0.1.0-rc1)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/cadixdev/at/0.1.0-rc1/at-0.1.0-rc1.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/cadixdev/at/0.1.0-rc1/at-0.1.0-rc1.jar'.
+            > Received status code 429 from server: Too Many Requests
+   > Could not download lorenz-0.5.7.jar (org.cadixdev:lorenz:0.5.7)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/cadixdev/lorenz/0.5.7/lorenz-0.5.7.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/cadixdev/lorenz/0.5.7/lorenz-0.5.7.jar'.
+            > Received status code 429 from server: Too Many Requests
+   > Could not download bombe-0.3.4.jar (org.cadixdev:bombe:0.3.4)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/cadixdev/bombe/0.3.4/bombe-0.3.4.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/cadixdev/bombe/0.3.4/bombe-0.3.4.jar'.
+            > Received status code 429 from server: Too Many Requests
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 11s
+Configuration cache entry stored.
