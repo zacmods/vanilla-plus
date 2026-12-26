@@ -183,6 +183,10 @@ public final class VanillaPlusConfig {
 		if (instance.disabledEnchantments == null) {
 			instance.disabledEnchantments = new java.util.ArrayList<>();
 		}
+		// 1.0.1 and older had their own Pegasus; switching it off now means the shared one.
+		if (instance.disabledEnchantments.remove("zacs_vanillaplus:pegasus") && !instance.disabledEnchantments.contains("heros_toolkit:pegasus")) {
+			instance.disabledEnchantments.add("heros_toolkit:pegasus");
+		}
 		if (instance.mobHealth == null) {
 			instance.mobHealth = MobHealthDisplay.BOTH;
 		}

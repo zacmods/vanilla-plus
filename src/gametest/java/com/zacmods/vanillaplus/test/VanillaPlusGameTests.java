@@ -719,4 +719,48 @@ public class VanillaPlusGameTests {
 		check(helper, Math.abs(player.getHealth() - 12.0F) < 0.01F, "4 of 20 health should become 12, got " + player.getHealth());
 		helper.succeed();
 	}
+
+	@GameTest(structure = ARENA)
+	public void sharedPegasusIsHandedOutAndTheOldOneIsNot(GameTestHelper helper) {
+		var enchantments = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		var shared = enchantments.getOrThrow(ModEnchantments.PEGASUS);
+		var old = enchantments.getOrThrow(ModEnchantments.OLD_PEGASUS);
+		check(helper, shared.value().getMaxLevel() == 3, "the shared Pegasus should go up to III");
+		for (var tag : java.util.List.of(net.minecraft.tags.EnchantmentTags.IN_ENCHANTING_TABLE,
+				net.minecraft.tags.EnchantmentTags.ON_RANDOM_LOOT, net.minecraft.tags.EnchantmentTags.TRADEABLE)) {
+			check(helper, shared.is(tag), "the shared Pegasus should be in " + tag.location());
+			check(helper, !old.is(tag), "the old Chocolate Box Pegasus shouldn't be in " + tag.location());
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void oldPegasusIsSwappedForTheSharedOne(GameTestHelper helper) {
+		var registries = helper.getLevel().registryAccess();
+		var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+		var shared = enchantments.getOrThrow(ModEnchantments.PEGASUS);
+		var old = enchantments.getOrThrow(ModEnchantments.OLD_PEGASUS);
+
+		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+		book.set(DataComponents.STORED_ENCHANTMENTS, mutable(old, 2).toImmutable());
+		check(helper, com.zacmods.vanillaplus.feature.PegasusUpgrade.upgrade(book, registries), "an old Pegasus II book should be upgraded");
+		var stored = book.get(DataComponents.STORED_ENCHANTMENTS);
+		check(helper, stored.getLevel(shared) == 2 && stored.getLevel(old) == 0, "the book should now have the shared Pegasus II, got " + stored);
+
+		ItemStack boots = enchanted(helper, Items.IRON_BOOTS, ModEnchantments.OLD_PEGASUS, 3);
+		boots.enchant(shared, 1);
+		com.zacmods.vanillaplus.feature.PegasusUpgrade.upgrade(boots, registries);
+		var on = boots.get(DataComponents.ENCHANTMENTS);
+		check(helper, on.getLevel(shared) == 3 && on.getLevel(old) == 0, "boots with old Pegasus III and shared Pegasus I should end up with shared Pegasus III, got " + on);
+
+		ItemStack plain = enchanted(helper, Items.IRON_BOOTS, ModEnchantments.PEGASUS, 2);
+		check(helper, !com.zacmods.vanillaplus.feature.PegasusUpgrade.upgrade(plain, registries), "boots that already have the shared Pegasus shouldn't change");
+		helper.succeed();
+	}
+
+	private static net.minecraft.world.item.enchantment.ItemEnchantments.Mutable mutable(net.minecraft.core.Holder<Enchantment> enchantment, int level) {
+		var mutable = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+		mutable.set(enchantment, level);
+		return mutable;
+	}
 }

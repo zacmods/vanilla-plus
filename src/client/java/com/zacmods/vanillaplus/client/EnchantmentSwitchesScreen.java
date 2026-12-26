@@ -41,7 +41,11 @@ public class EnchantmentSwitchesScreen extends Screen {
 			return list;
 		}
 		minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(holder -> {
-			boolean ours = holder.key().identifier().getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID);
+			if (holder.is(com.zacmods.vanillaplus.ModEnchantments.OLD_PEGASUS)) {
+				return; // only there so old items load; switch the shared Pegasus instead
+			}
+			boolean ours = holder.key().identifier().getNamespace().equals(com.zacmods.vanillaplus.VanillaPlus.MOD_ID)
+					|| holder.is(com.zacmods.vanillaplus.ModEnchantments.PEGASUS);
 			Component name = ours ? holder.value().description().copy().withStyle(net.minecraft.ChatFormatting.GOLD) : holder.value().description();
 			list.add(new Entry(holder.key().identifier().toString(), name, ours));
 		});
