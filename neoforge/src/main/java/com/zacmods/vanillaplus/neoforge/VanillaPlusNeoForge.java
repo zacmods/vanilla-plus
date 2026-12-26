@@ -6,6 +6,7 @@ import java.util.Set;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
@@ -91,9 +92,11 @@ public final class VanillaPlusNeoForge implements Platform {
 		messages.playToServer(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, context) -> XpRepair.onRequest((ServerPlayer) context.player()));
 		messages.playToServer(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, context) -> TrashSlot.onClick((ServerPlayer) context.player()));
 		messages.playToServer(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, context) -> Crawling.onRequest((ServerPlayer) context.player(), payload.crawl()));
-		// What the player's game does with these two is set in VanillaPlusNeoForgeClient.
+		messages.playToServer(ArmorHiding.Request.TYPE, ArmorHiding.Request.CODEC, (payload, context) -> ArmorHiding.onRequest((ServerPlayer) context.player(), payload.choice()));
+		// What the player's game does with these is set in VanillaPlusNeoForgeClient.
 		messages.playToClient(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
 		messages.playToClient(Crawling.State.TYPE, Crawling.State.CODEC);
+		messages.playToClient(ArmorHiding.State.TYPE, ArmorHiding.State.CODEC);
 	}
 
 	private static void changeStackSizes(ModifyDefaultComponentsEvent event) {
@@ -110,6 +113,7 @@ public final class VanillaPlusNeoForge implements Platform {
 	private static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			Crawling.sendAll(player);
+			ArmorHiding.sendAll(player);
 		}
 	}
 
@@ -126,7 +130,7 @@ public final class VanillaPlusNeoForge implements Platform {
 	}
 
 	private static void onEntityClick(PlayerInteractEvent.EntityInteract event) {
-		InteractionResult result = Pets.onInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
+		InteractionResult result = VanillaPlus.onEntityInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
 		if (result != InteractionResult.PASS) {
 			event.setCancellationResult(result);
 			event.setCanceled(true);

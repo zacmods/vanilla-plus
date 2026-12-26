@@ -5,6 +5,7 @@ import com.zacmods.vanillaplus.client.ClientPlatform;
 import com.zacmods.vanillaplus.client.InfoHud;
 import com.zacmods.vanillaplus.client.TrashSlotWidget;
 import com.zacmods.vanillaplus.client.VanillaPlusClient;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 
@@ -32,6 +33,7 @@ public final class VanillaPlusNeoForgeClient implements ClientPlatform {
 		modBus.addListener((RegisterHudLayersEvent event) -> event.registerAboveAll(VanillaPlus.id("info"), InfoHud::extract));
 		modBus.addListener((RegisterClientPayloadHandlersEvent event) -> {
 			event.register(Crawling.State.TYPE, (payload, context) -> Crawling.apply(payload));
+			event.register(ArmorHiding.State.TYPE, (payload, context) -> ArmorHiding.apply(payload));
 			event.register(TrashSlot.Contents.TYPE, (payload, context) -> TrashSlotWidget.show(payload.stack()));
 		});
 

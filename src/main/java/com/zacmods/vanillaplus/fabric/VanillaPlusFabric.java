@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
@@ -67,8 +68,14 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		PayloadTypeRegistry.serverboundPlay().register(Crawling.Request.TYPE, Crawling.Request.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Crawling.State.TYPE, Crawling.State.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Crawling.Request.TYPE, (payload, context) -> Crawling.onRequest(context.player(), payload.crawl()));
+		PayloadTypeRegistry.serverboundPlay().register(ArmorHiding.Request.TYPE, ArmorHiding.Request.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(ArmorHiding.State.TYPE, ArmorHiding.State.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(ArmorHiding.Request.TYPE, (payload, context) -> ArmorHiding.onRequest(context.player(), payload.choice()));
 
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Crawling.sendAll(handler.getPlayer()));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			Crawling.sendAll(handler.getPlayer());
+			ArmorHiding.sendAll(handler.getPlayer());
+		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> VanillaPlus.onLeave(server, handler.getPlayer()));
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> VanillaPlus.onServerStarted());
 		ServerLifecycleEvents.SERVER_STOPPING.register(HelmetLight::removeAll);
@@ -89,7 +96,7 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 			}
 		});
 
-		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> Pets.onInteract(player, level, hand, entity));
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> VanillaPlus.onEntityInteract(player, level, hand, entity));
 		ServerEntityEvents.ENTITY_LOAD.register(Pets::onLoad);
 	}
 
