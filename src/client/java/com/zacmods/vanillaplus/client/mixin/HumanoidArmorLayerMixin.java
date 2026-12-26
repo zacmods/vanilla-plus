@@ -14,8 +14,9 @@ import net.minecraft.world.item.ItemStack;
 
 @Mixin(HumanoidArmorLayer.class)
 abstract class HumanoidArmorLayerMixin {
-	/** Hide My Armor: a hidden armor piece is drawn as if nothing were worn there. Only the drawing changes. */
-	@Redirect(method = "renderArmorPiece", at = @At(value = "INVOKE",
+	/** Hide My Armor: a hidden armor piece is drawn as if nothing were worn there. Only the drawing changes.
+	 * Every renderArmorPiece: NeoForge adds a second one that does the drawing. */
+	@Redirect(method = "renderArmorPiece*", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/LivingEntity;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"))
 	private ItemStack zacs_vanillaplus$hideArmor(LivingEntity entity, EquipmentSlot slot) {
 		ItemStack stack = entity.getItemBySlot(slot);
