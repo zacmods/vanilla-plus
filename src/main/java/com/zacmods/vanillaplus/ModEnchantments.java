@@ -14,7 +14,14 @@ import net.minecraft.world.level.Level;
  * live in data/zacs_vanillaplus/enchantment/*.json and the enchantment tags; the code reads their level.
  */
 public final class ModEnchantments {
-	public static final ResourceKey<Enchantment> PEGASUS = key("pegasus");
+	/**
+	 * Pegasus is shared with Hero's Toolkit: both mods ship the same data/heros_toolkit/enchantment/pegasus.json
+	 * (keep the two files identical), so it's one enchantment, and items keep it while either mod is installed.
+	 */
+	public static final ResourceKey<Enchantment> PEGASUS = ResourceKey.create(Registries.ENCHANTMENT,
+			net.minecraft.resources.Identifier.fromNamespaceAndPath("heros_toolkit", "pegasus"));
+	/** Chocolate Box 1.0.1 and older had its own Pegasus. Still loaded so old items aren't lost, never handed out, and swapped for {@link #PEGASUS}. */
+	public static final ResourceKey<Enchantment> OLD_PEGASUS = key("pegasus");
 	public static final ResourceKey<Enchantment> LUMEN = key("lumen");
 	public static final ResourceKey<Enchantment> BOOM_SHIELD = key("boom_shield");
 	public static final ResourceKey<Enchantment> VEIN_MINER = key("vein_miner");
