@@ -17,17 +17,17 @@ abstract class PlayerRendererMixin {
 	/** Hide My Armor: leave out the armor pieces this player chose to hide. Only the drawing changes. */
 	@Inject(method = "extractRenderState(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/client/renderer/entity/state/PlayerRenderState;F)V", at = @At("RETURN"))
 	private void zacs_vanillaplus$hideArmor(AbstractClientPlayer player, PlayerRenderState state, float partialTick, CallbackInfo ci) {
-		if (ArmorHiding.hides(player, state.headEquipment)) {
-			state.headEquipment = ItemStack.EMPTY;
+		if (ArmorHiding.hides(player, state.headItem)) {
+			state.headItem = ItemStack.EMPTY;
 		}
-		if (ArmorHiding.hides(player, state.chestEquipment)) {
-			state.chestEquipment = ItemStack.EMPTY;
+		if (ArmorHiding.hides(player, state.chestItem)) {
+			state.chestItem = ItemStack.EMPTY;
 		}
-		if (ArmorHiding.hides(player, state.legsEquipment)) {
-			state.legsEquipment = ItemStack.EMPTY;
+		if (ArmorHiding.hides(player, state.legsItem)) {
+			state.legsItem = ItemStack.EMPTY;
 		}
-		if (ArmorHiding.hides(player, state.feetEquipment)) {
-			state.feetEquipment = ItemStack.EMPTY;
+		if (ArmorHiding.hides(player, state.feetItem)) {
+			state.feetItem = ItemStack.EMPTY;
 		}
 	}
 }
