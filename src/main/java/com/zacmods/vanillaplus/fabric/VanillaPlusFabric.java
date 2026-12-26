@@ -8,6 +8,7 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.MiningEnchantments;
@@ -57,7 +58,10 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		Messages.TO_SERVER.forEach(VanillaPlusFabric::receive);
 		EntityTrackingEvents.START_TRACKING.register((entity, player) -> StayPose.onStartTracking(player, entity));
 
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Crawling.sendAll(handler.getPlayer()));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			Crawling.sendAll(handler.getPlayer());
+			ArmorHiding.sendAll(handler.getPlayer());
+		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> VanillaPlus.onLeave(server, handler.getPlayer()));
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> Stacking.apply()); // music discs from other mods
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> VanillaPlus.onServerStarted());
@@ -78,7 +82,7 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 			}
 		});
 
-		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> Pets.onInteract(player, level, hand, entity));
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> VanillaPlus.onEntityInteract(player, level, hand, entity));
 		ServerEntityEvents.ENTITY_LOAD.register(Pets::onLoad);
 	}
 

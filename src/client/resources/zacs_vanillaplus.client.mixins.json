@@ -7,9 +7,11 @@
 		"AbstractContainerScreenAccessor",
 		"EntityRendererMixin",
 		"GameRendererMixin",
+		"HumanoidArmorLayerMixin",
 		"PlayerScopingMixin",
 		"ShieldRendererMixin",
-		"WolfModelMixin"
+		"WolfModelMixin",
+		"ZoomFovMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
