@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
@@ -67,9 +68,11 @@ public final class VanillaPlusForge implements Platform {
 				.addMain(XpRepair.Request.TYPE, XpRepair.Request.CODEC, (payload, from) -> XpRepair.onRequest(from.getSender()))
 				.addMain(TrashSlot.Click.TYPE, TrashSlot.Click.CODEC, (payload, from) -> TrashSlot.onClick(from.getSender()))
 				.addMain(Crawling.Request.TYPE, Crawling.Request.CODEC, (payload, from) -> Crawling.onRequest(from.getSender(), payload.crawl()))
+				.addMain(ArmorHiding.Request.TYPE, ArmorHiding.Request.CODEC, (payload, from) -> ArmorHiding.onRequest(from.getSender(), payload.choice()))
 				.clientbound()
 				.addMain(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC, (payload, from) -> onTrashContents.accept(payload.stack()))
 				.addMain(Crawling.State.TYPE, Crawling.State.CODEC, (payload, from) -> Crawling.apply(payload))
+				.addMain(ArmorHiding.State.TYPE, ArmorHiding.State.CODEC, (payload, from) -> ArmorHiding.apply(payload))
 				.addMain(StayPose.TYPE, StayPose.CODEC, (payload, from) -> onStayPose.accept(payload))
 				.build();
 
@@ -93,7 +96,7 @@ public final class VanillaPlusForge implements Platform {
 			}
 		});
 		PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(event -> {
-			InteractionResult result = Pets.onInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
+			InteractionResult result = VanillaPlus.onEntityInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
 			event.setCancellationResult(result);
 			return result != InteractionResult.PASS; // true: the click was ours
 		});
@@ -128,6 +131,7 @@ public final class VanillaPlusForge implements Platform {
 	private static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			Crawling.sendAll(player);
+			ArmorHiding.sendAll(player);
 		}
 	}
 
