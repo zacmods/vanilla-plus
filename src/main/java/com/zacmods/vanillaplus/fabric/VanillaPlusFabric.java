@@ -7,6 +7,7 @@ import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.MiningEnchantments;
@@ -57,12 +58,18 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		PayloadTypeRegistry.playS2C().register(TrashSlot.Contents.TYPE, TrashSlot.Contents.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(TrashSlot.Click.TYPE, (payload, context) -> TrashSlot.onClick(context.player()));
 		PayloadTypeRegistry.playC2S().register(Crawling.Request.TYPE, Crawling.Request.CODEC);
+		PayloadTypeRegistry.playC2S().register(ArmorHiding.Request.TYPE, ArmorHiding.Request.CODEC);
 		PayloadTypeRegistry.playS2C().register(Crawling.State.TYPE, Crawling.State.CODEC);
+		PayloadTypeRegistry.playS2C().register(ArmorHiding.State.TYPE, ArmorHiding.State.CODEC);
 		PayloadTypeRegistry.playS2C().register(StayPose.TYPE, StayPose.CODEC);
 		EntityTrackingEvents.START_TRACKING.register((entity, player) -> StayPose.onStartTracking(player, entity));
 		ServerPlayNetworking.registerGlobalReceiver(Crawling.Request.TYPE, (payload, context) -> Crawling.onRequest(context.player(), payload.crawl()));
+		ServerPlayNetworking.registerGlobalReceiver(ArmorHiding.Request.TYPE, (payload, context) -> ArmorHiding.onRequest(context.player(), payload.choice()));
 
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Crawling.sendAll(handler.getPlayer()));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			Crawling.sendAll(handler.getPlayer());
+			ArmorHiding.sendAll(handler.getPlayer());
+		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> VanillaPlus.onLeave(server, handler.getPlayer()));
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> VanillaPlus.onServerStarted());
 		ServerLifecycleEvents.SERVER_STOPPING.register(HelmetLight::removeAll);
@@ -82,7 +89,7 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 			}
 		});
 
-		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> Pets.onInteract(player, level, hand, entity));
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> VanillaPlus.onEntityInteract(player, level, hand, entity));
 		ServerEntityEvents.ENTITY_LOAD.register(Pets::onLoad);
 	}
 
