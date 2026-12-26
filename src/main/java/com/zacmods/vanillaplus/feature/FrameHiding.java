@@ -38,7 +38,7 @@ public final class FrameHiding {
 			return InteractionResult.PASS;
 		}
 		if (frame.getItem().isEmpty() && !frame.isInvisible()) {
-			player.sendOverlayMessage(Component.translatable("message.zacs_vanillaplus.frame.empty"));
+			player.displayClientMessage(Component.translatable("message.zacs_vanillaplus.frame.empty"), true);
 			return InteractionResult.SUCCESS;
 		}
 		boolean hide = !frame.isInvisible();
