@@ -12,6 +12,7 @@
 		"DoorBlockMixin",
 		"EnchantmentHelperMixin",
 		"FarmBlockMixin",
+		"ItemFrameMixin",
 		"FurnaceFuelSlotMixin",
 		"LeavesBlockMixin",
 		"LivingEntityMixin",
