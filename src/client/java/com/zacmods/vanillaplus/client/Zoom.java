@@ -8,8 +8,8 @@ import net.minecraft.sounds.SoundEvents;
 
 /**
  * Zoom: hold the Zoom key (Z by default) to look through a spyglass without holding one. While it's held your
- * game treats you as using a spyglass (PlayerScopingMixin), so the zoom, the slower mouse and the scope
- * view are vanilla's own. Only your own game knows; nothing is sent to the server.
+ * game treats you as using a spyglass (PlayerScopingMixin: the scope view and slower mouse) and zooms in as far
+ * as a spyglass does (ZoomFovMixin). Only your own game knows; nothing is sent to the server.
  */
 public final class Zoom {
 	private static boolean active;

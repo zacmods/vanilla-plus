@@ -66,6 +66,19 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			if (!context.computeOnClient(client -> client.player.isScoping())) {
 				throw new AssertionError("Holding the Zoom key should look through a spyglass");
 			}
+			// And actually zoom in: the game eases its field of view toward the spyglass's 0.1.
+			float fovModifier = context.computeOnClient(client -> {
+				try {
+					java.lang.reflect.Field field = net.minecraft.client.renderer.GameRenderer.class.getDeclaredField("fovModifier");
+					field.setAccessible(true);
+					return field.getFloat(client.gameRenderer);
+				} catch (ReflectiveOperationException e) {
+					throw new AssertionError("Couldn't read the field of view", e);
+				}
+			});
+			if (fovModifier > 0.5F) {
+				throw new AssertionError("Holding the Zoom key should zoom in; the field of view is still at " + fovModifier + " of normal");
+			}
 			context.takeScreenshot("vanillaplus_zoom");
 			context.getInput().releaseKey(com.zacmods.vanillaplus.client.VanillaPlusClient.ZOOM);
 			context.waitTicks(5);
