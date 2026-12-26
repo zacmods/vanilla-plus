@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
@@ -30,6 +31,9 @@ public final class VanillaPlusClient {
 	/** For the loader to register. */
 	public static final List<KeyMapping> KEYS = List.of(XP_REPAIR, CRAWL, ZOOM);
 
+	/** Hide My Armor: the choice last sent to this server, or null if none yet. */
+	private static VanillaPlusConfig.ArmorHiding sentArmorChoice;
+
 	/** The death count on the pause menu that was opened last, kept up to date by the tick. */
 	private static StringWidget deaths;
 
@@ -49,6 +53,18 @@ public final class VanillaPlusClient {
 				network.send(new Crawling.Request(!Crawling.wantsToCrawl(client.player.getUUID())));
 			}
 		}
+		if (client.player != null) {
+			VanillaPlusConfig.ArmorHiding choice = VanillaPlusConfig.get().hideArmor;
+			if (network.canSend(ArmorHiding.Request.TYPE)) {
+				// The server tells everyone, us too.
+				if (choice != sentArmorChoice) {
+					network.send(new ArmorHiding.Request(choice.ordinal()));
+					sentArmorChoice = choice;
+				}
+			} else {
+				ArmorHiding.set(client.player.getUUID(), choice); // the server doesn't have the mod: you still see it yourself
+			}
+		}
 		Zoom.tick(client, ZOOM);
 		if (deaths != null) {
 			deaths.setMessage(deathText(client));
@@ -58,6 +74,8 @@ public final class VanillaPlusClient {
 	/** Left the world. */
 	public static void onDisconnect() {
 		Crawling.clear();
+		ArmorHiding.clear();
+		sentArmorChoice = null;
 		TrashSlotWidget.show(net.minecraft.world.item.ItemStack.EMPTY);
 		deaths = null;
 	}
