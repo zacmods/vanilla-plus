@@ -9,6 +9,7 @@
 		"EntityRendererMixin",
 		"GameRendererMixin",
 		"PlayerScopingMixin",
+		"ZoomFovMixin",
 		"ShieldSpecialRendererMixin",
 		"WolfModelMixin",
 		"WolfRenderStateMixin",
