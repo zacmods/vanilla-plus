@@ -8,7 +8,7 @@ import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.FrogLegs;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.NightVision;
-import com.zacmods.vanillaplus.feature.Pegasus;
+import com.zacmods.vanillaplus.feature.PegasusUpgrade;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.platform.Platform;
@@ -58,13 +58,13 @@ public final class VanillaPlus {
 	public static void onServerTick(MinecraftServer server) {
 		boolean lightTick = server.getTickCount() % 4 == 0;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			Pegasus.tick(player);
 			FrogLegs.tick(player);
 			if (lightTick) {
 				HelmetLight.tick(player);
 			}
 			if (server.getTickCount() % 20 == 0) {
 				NightVision.tick(player);
+				PegasusUpgrade.tick(player);
 			}
 		}
 	}
