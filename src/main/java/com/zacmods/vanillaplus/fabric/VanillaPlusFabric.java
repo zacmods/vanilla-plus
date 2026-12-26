@@ -68,8 +68,8 @@ public class VanillaPlusFabric implements ModInitializer, Platform {
 		PayloadTypeRegistry.playC2S().register(Crawling.Request.TYPE, Crawling.Request.CODEC);
 		PayloadTypeRegistry.playS2C().register(Crawling.State.TYPE, Crawling.State.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Crawling.Request.TYPE, (payload, context) -> Crawling.onRequest(context.player(), payload.crawl()));
-		PayloadTypeRegistry.serverboundPlay().register(ArmorHiding.Request.TYPE, ArmorHiding.Request.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(ArmorHiding.State.TYPE, ArmorHiding.State.CODEC);
+		PayloadTypeRegistry.playC2S().register(ArmorHiding.Request.TYPE, ArmorHiding.Request.CODEC);
+		PayloadTypeRegistry.playS2C().register(ArmorHiding.State.TYPE, ArmorHiding.State.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(ArmorHiding.Request.TYPE, (payload, context) -> ArmorHiding.onRequest(context.player(), payload.choice()));
 
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
