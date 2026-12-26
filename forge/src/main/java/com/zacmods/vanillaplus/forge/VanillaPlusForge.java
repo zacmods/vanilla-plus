@@ -7,6 +7,7 @@ import com.zacmods.vanillaplus.VanillaPlus;
 import com.zacmods.vanillaplus.deathbox.DeathBoxBlockEntity;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
 import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.Pets;
@@ -82,7 +83,7 @@ public final class VanillaPlusForge implements Platform {
 			}
 		});
 		game.addListener((PlayerInteractEvent.EntityInteractSpecific event) -> {
-			InteractionResult result = Pets.onInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
+			InteractionResult result = VanillaPlus.onEntityInteract(event.getEntity(), event.getLevel(), event.getHand(), event.getTarget());
 			if (result != InteractionResult.PASS) { // the click was ours
 				event.setCancellationResult(result);
 				event.setCanceled(true);
@@ -130,6 +131,7 @@ public final class VanillaPlusForge implements Platform {
 	private static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			Crawling.sendAll(player);
+			ArmorHiding.sendAll(player);
 		}
 	}
 
