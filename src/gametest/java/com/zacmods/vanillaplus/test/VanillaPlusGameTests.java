@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -762,5 +763,75 @@ public class VanillaPlusGameTests {
 		var mutable = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
 		mutable.set(enchantment, level);
 		return mutable;
+	}
+
+	@GameTest(structure = ARENA)
+	public void shearsHideAndShowItemFrames(GameTestHelper helper) {
+		floor(helper, 9);
+		ServerLevel level = helper.getLevel();
+		BlockPos wall = new BlockPos(4, 1, 4);
+		helper.setBlock(wall, Blocks.STONE);
+		ItemFrame frame = new ItemFrame(level, helper.absolutePos(wall.north()), Direction.NORTH);
+		level.addFreshEntity(frame);
+		ServerPlayer player = player(helper, "FrameTest");
+		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 1))));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
+
+		java.util.function.Supplier<InteractionResult> useShears = () -> com.zacmods.vanillaplus.VanillaPlus.onEntityInteract(player, level, InteractionHand.MAIN_HAND, frame);
+
+		check(helper, useShears.get() == InteractionResult.SUCCESS && !frame.isInvisible(), "an empty frame shouldn't be hidden");
+		check(helper, frame.getItem().isEmpty(), "shears shouldn't go into the frame unless sneaking");
+
+		frame.setItem(new ItemStack(Items.DIAMOND));
+		check(helper, useShears.get() == InteractionResult.SUCCESS && frame.isInvisible(), "shears should hide a frame that holds something");
+		check(helper, frame.getItem().is(Items.DIAMOND), "hiding the frame shouldn't touch its item");
+		check(helper, useShears.get() == InteractionResult.SUCCESS && !frame.isInvisible(), "shears again should show the frame");
+
+		useShears.get();
+		frame.setItem(ItemStack.EMPTY);
+		check(helper, !frame.isInvisible(), "a frame hidden with shears should show again once emptied");
+
+		frame.setItem(new ItemStack(Items.DIAMOND));
+		player.setShiftKeyDown(true);
+		check(helper, com.zacmods.vanillaplus.feature.FrameHiding.onInteract(player, level, InteractionHand.MAIN_HAND, frame) == InteractionResult.PASS,
+				"sneaking with shears should leave the frame to vanilla");
+		player.setShiftKeyDown(false);
+
+		boolean wasOn = com.zacmods.vanillaplus.VanillaPlusConfig.get().shearsHideFrames;
+		com.zacmods.vanillaplus.VanillaPlusConfig.get().shearsHideFrames = false;
+		try {
+			check(helper, useShears.get() != InteractionResult.SUCCESS || !frame.isInvisible(), "with the setting off, shears shouldn't hide frames");
+		} finally {
+			com.zacmods.vanillaplus.VanillaPlusConfig.get().shearsHideFrames = wasOn;
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void hideMyArmorChoices(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "ArmorTest");
+		ItemStack chestplate = new ItemStack(Items.IRON_CHESTPLATE);
+		ItemStack elytra = new ItemStack(Items.ELYTRA);
+		ItemStack pumpkin = new ItemStack(Items.CARVED_PUMPKIN);
+		try {
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "armor should show by default");
+
+			com.zacmods.vanillaplus.feature.ArmorHiding.onRequest(player, com.zacmods.vanillaplus.VanillaPlusConfig.ArmorHiding.WHILE_INVISIBLE.ordinal());
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "While Invisible: armor should show while visible");
+			player.setInvisible(true);
+			check(helper, com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "While Invisible: armor should hide while invisible");
+			player.setInvisible(false);
+
+			com.zacmods.vanillaplus.feature.ArmorHiding.onRequest(player, com.zacmods.vanillaplus.VanillaPlusConfig.ArmorHiding.ALWAYS.ordinal());
+			check(helper, com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "Always: armor should hide");
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, elytra), "an elytra should still show");
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, pumpkin), "a carved pumpkin should still show");
+
+			com.zacmods.vanillaplus.feature.ArmorHiding.onRequest(player, 99);
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "a bad choice from a player's game should count as Off");
+		} finally {
+			com.zacmods.vanillaplus.feature.ArmorHiding.set(player.getUUID(), com.zacmods.vanillaplus.VanillaPlusConfig.ArmorHiding.OFF);
+		}
+		helper.succeed();
 	}
 }
