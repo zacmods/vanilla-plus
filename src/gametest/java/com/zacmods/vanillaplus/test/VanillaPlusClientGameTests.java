@@ -66,6 +66,12 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 			if (!context.computeOnClient(client -> client.player.isScoping())) {
 				throw new AssertionError("Holding the Zoom key should look through a spyglass");
 			}
+			// And actually zoom in: the game eases its field of view toward the spyglass's 0.1. Where it keeps that
+			// moves between versions (the renderer, then the camera), so look for a field-of-view number in both.
+			String fovModifiers = context.computeOnClient(client -> fovModifiers(client.gameRenderer));
+			if (!fovModifiers.matches(".*=0\\.[0-4].*")) {
+				throw new AssertionError("Holding the Zoom key should zoom in; field of view: " + fovModifiers);
+			}
 			context.takeScreenshot("vanillaplus_zoom");
 			context.getInput().releaseKey(com.zacmods.vanillaplus.client.VanillaPlusClient.ZOOM);
 			context.waitTicks(5);
@@ -189,5 +195,35 @@ public class VanillaPlusClientGameTests implements FabricClientGameTest {
 		if (stay) {
 			Pets.setStay(pet, true);
 		}
+	}
+
+	/** Every field-of-view number ("fov" in its name) on the renderer and its camera, as name=value. */
+	private static String fovModifiers(Object renderer) {
+		StringBuilder found = new StringBuilder();
+		java.util.List<Object> places = new java.util.ArrayList<>(java.util.List.of(renderer));
+		for (java.lang.reflect.Field field : renderer.getClass().getDeclaredFields()) {
+			if (field.getType() == net.minecraft.client.Camera.class) {
+				try {
+					field.setAccessible(true);
+					places.add(field.get(renderer));
+				} catch (ReflectiveOperationException e) {
+					throw new AssertionError("Couldn't read the camera", e);
+				}
+			}
+		}
+		for (Object place : places) {
+			for (java.lang.reflect.Field field : place.getClass().getDeclaredFields()) {
+				if (field.getType() == float.class && field.getName().toLowerCase(java.util.Locale.ROOT).contains("fov")
+						&& !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+					try {
+						field.setAccessible(true);
+						found.append(place.getClass().getSimpleName()).append('.').append(field.getName()).append('=').append(field.getFloat(place)).append(' ');
+					} catch (ReflectiveOperationException e) {
+						throw new AssertionError("Couldn't read the field of view", e);
+					}
+				}
+			}
+		}
+		return found.toString().trim();
 	}
 }
