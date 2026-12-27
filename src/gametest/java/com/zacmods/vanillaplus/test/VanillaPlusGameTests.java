@@ -498,16 +498,34 @@ public class VanillaPlusGameTests {
 
 	@GameTest(structure = ARENA)
 	public void someSheepSpawnRainbow(GameTestHelper helper) {
+		var config = com.zacmods.vanillaplus.VanillaPlusConfig.get();
+		int usual = config.rainbowSheepPercent;
+		check(helper, usual == 1, "1 in 100 sheep should be rainbow by default, not " + usual);
+		try {
+			// At the usual 1%, 400 sheep have none at all about once in 56 tries. At 10% luck can't fail this.
+			config.rainbowSheepPercent = 10;
+			int rainbow = countRainbowSheep(helper);
+			check(helper, rainbow >= 10 && rainbow <= 90, "about 40 of 400 sheep should be rainbow at 10%; got " + rainbow);
+			config.rainbowSheepPercent = 0;
+			rainbow = countRainbowSheep(helper);
+			check(helper, rainbow == 0, "no sheep should be rainbow when it's off; got " + rainbow);
+		} finally {
+			config.rainbowSheepPercent = usual;
+		}
+		helper.succeed();
+	}
+
+	/** Spawns 400 sheep, counts the rainbow ones and takes them all away again. */
+	private static int countRainbowSheep(GameTestHelper helper) {
 		int rainbow = 0;
 		for (int i = 0; i < 400; i++) {
 			var sheep = EntityType.SHEEP.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1 + i % 10, 1, 1 + i / 40)), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
 			if (sheep.hasCustomName() && "jeb_".equals(sheep.getCustomName().getString())) {
 				rainbow++;
 			}
+			sheep.discard();
 		}
-		check(helper, rainbow > 0 && rainbow < 25, "about 1 in 100 sheep should be rainbow; got " + rainbow + " of 400");
-		helper.killAllEntities();
-		helper.succeed();
+		return rainbow;
 	}
 
 	@GameTest(structure = ARENA, maxTicks = 600)
@@ -540,6 +558,123 @@ public class VanillaPlusGameTests {
 		double start = creeper.position().distanceTo(homeAbs);
 		helper.succeedWhen(() -> check(helper, creeper.position().distanceTo(homeAbs) > start + 4.0,
 				"the creeper should be driven away from the cats' spot (started " + start + " away, now " + creeper.position().distanceTo(homeAbs) + ")"));
+	}
+
+	private static Wolf sittingDog(GameTestHelper helper, String owner) {
+		floor(helper, 11);
+		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
+		dog.tame(player(helper, owner));
+		dog.setOrderedToSit(true);
+		dog.setInSittingPose(true);
+		return dog;
+	}
+
+	@GameTest(structure = ARENA)
+	public void standingUpEndsStay(GameTestHelper helper) {
+		Wolf dog = sittingDog(helper, "StayHitTest");
+		Pets.setStay(dog, true);
+		dog.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1.0F);
+		check(helper, !dog.isOrderedToSit(), "vanilla should stand a dog up when it's hit");
+		check(helper, !Pets.isStaying(dog) && !Pets.isStayingForDisplay(dog), "a dog that was hit should no longer be on Stay");
+		Cat cat = helper.spawn(EntityType.CAT, new BlockPos(5, 1, 5));
+		cat.tame(player(helper, "StayCatTest"));
+		Pets.setStay(cat, true);
+		cat.setOrderedToSit(false);
+		check(helper, !Pets.isStaying(cat) && !cat.isLying(), "a cat told to stand should no longer be on Stay");
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void petsLoadingAgainGetNoExtraGoals(GameTestHelper helper) {
+		Wolf dog = sittingDog(helper, "ReloadTest");
+		Cat cat = helper.spawn(EntityType.CAT, new BlockPos(5, 1, 5));
+		for (var pet : java.util.List.of(dog, cat)) {
+			var goals = ((com.zacmods.vanillaplus.mixin.MobAccessor) pet).zacs_vanillaplus$goalSelector();
+			long ours = goals.getAvailableGoals().stream().filter(goal -> goal.getGoal().getClass().getName().startsWith("com.zacmods.vanillaplus.")).count();
+			check(helper, ours == 2, "a pet should have 2 of the mod's goals, has " + ours);
+			int before = goals.getAvailableGoals().size();
+			Pets.onLoad(pet, helper.getLevel());
+			check(helper, goals.getAvailableGoals().size() == before, "loading again shouldn't add goals");
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA, maxTicks = 500)
+	public void badlyHurtDogRestsInsteadOfGuarding(GameTestHelper helper) {
+		Wolf dog = sittingDog(helper, "WeakGuardTest");
+		dog.setInvulnerable(true); // mobs from the tests next door could get at it
+		dog.setHealth(4.0F);
+		Vec3 spot = dog.position();
+		Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(5, 1, 5));
+		helper.runAtTickTime(100, () -> {
+			check(helper, spider.getHealth() == spider.getMaxHealth(), "a badly hurt dog shouldn't attack");
+			check(helper, dog.isInSittingPose() && dog.position().distanceTo(spot) < 1.0, "a badly hurt dog should stay sitting");
+			dog.setHealth(dog.getMaxHealth());
+		});
+		helper.runAtTickTime(101, () -> helper.succeedWhen(() -> check(helper, spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(),
+				"the healed dog should guard again")));
+	}
+
+	@GameTest(structure = ARENA, maxTicks = 500)
+	public void dogHurtWhileGuardingGoesBackToItsSpot(GameTestHelper helper) {
+		Wolf dog = sittingDog(helper, "BreakOffTest");
+		dog.setInvulnerable(true);
+		Vec3 spot = dog.position();
+		Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(9, 1, 9));
+		helper.onEachTick(() -> spider.setHealth(spider.getMaxHealth())); // so the fight doesn't just end
+		boolean[] hurt = {false};
+		helper.onEachTick(() -> {
+			if (!hurt[0] && dog.position().distanceTo(spot) > 3.0) {
+				hurt[0] = true;
+				dog.setHealth(4.0F);
+				dog.setOrderedToSit(false); // what vanilla does when a dog is hit
+			}
+		});
+		helper.succeedWhen(() -> {
+			check(helper, hurt[0], "the dog hasn't left its spot yet");
+			check(helper, dog.isOrderedToSit() && dog.isInSittingPose() && dog.position().distanceTo(spot) < 2.0, "the hurt dog should be sitting at its spot again");
+		});
+	}
+
+	/** Stands in for Immortal Pet Collar, whose goal brings a badly hurt pet to its owner unless it's told to sit. */
+	@GameTest(structure = ARENA, maxTicks = 500)
+	public void moreImportantGoalCanCallADogOffGuard(GameTestHelper helper) {
+		Wolf dog = sittingDog(helper, "CallOffTest");
+		dog.setInvulnerable(true);
+		Vec3 spot = dog.position();
+		Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(9, 1, 9));
+		helper.onEachTick(() -> spider.setHealth(spider.getMaxHealth())); // so the fight doesn't just end
+		boolean[] hurt = {false};
+		int[] ranFor = {0};
+		var goal = new net.minecraft.world.entity.ai.goal.Goal() {
+			@Override
+			public boolean canUse() {
+				return hurt[0] && !dog.isOrderedToSit();
+			}
+
+			@Override
+			public boolean requiresUpdateEveryTick() {
+				return true;
+			}
+
+			@Override
+			public void tick() {
+				ranFor[0]++;
+			}
+		};
+		goal.setFlags(java.util.EnumSet.of(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE, net.minecraft.world.entity.ai.goal.Goal.Flag.LOOK));
+		((com.zacmods.vanillaplus.mixin.MobAccessor) dog).zacs_vanillaplus$goalSelector().addGoal(0, goal);
+		helper.onEachTick(() -> {
+			if (!hurt[0] && dog.position().distanceTo(spot) > 3.0) {
+				hurt[0] = true;
+				dog.setHealth(4.0F);
+				dog.setOrderedToSit(false); // what vanilla does when a dog is hit
+			}
+		});
+		helper.succeedWhen(() -> {
+			check(helper, ranFor[0] >= 60, "the other goal should keep running, ran for " + ranFor[0] + " ticks");
+			check(helper, !dog.isOrderedToSit() && Pets.getHome(dog) == null, "the dog should have forgotten its guard spot");
+		});
 	}
 
 	@GameTest(structure = ARENA, maxTicks = 300)
