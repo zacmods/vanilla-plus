@@ -50,7 +50,8 @@ All of them turn up in the enchanting table, in loot and from librarians.
   Died in lava or the void? The box goes to the nearest spot with ground under it. Chat tells you where.
 - **Blast furnaces smelt sand into glass**, twice as fast as a furnace.
 - **Pets** (cats and dogs): right-click switches Follow/Sit, sneak + right-click puts them on Stay (they lie down).
-  On Sit, a dog guards the area around its spot. Pets slowly heal on their own (faster on Stay). Tamed cats always chase creepers off, unless on Stay.
+  On Sit, a dog guards the area around its spot. A badly hurt dog goes back to its spot and rests until it's healed to
+  half health. A pet that's stood up (a hit does that to a dog) is no longer on Stay. Pets slowly heal on their own (faster on Stay). Tamed cats always chase creepers off, unless on Stay.
 - **Wandering Trader switch**: turn wandering traders off (on by default).
 - **The Warden drops a Nether Star**, or a Netherite Upgrade template, or nothing extra (your choice).
 - **Wither skulls**: wither skeletons you kill drop their skull at the regular rate, 50% of the time or every time.
