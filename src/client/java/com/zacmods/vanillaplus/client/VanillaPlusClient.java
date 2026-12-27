@@ -6,6 +6,7 @@ import java.util.function.Consumer;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.feature.Crawling;
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.XpRepair;
 
 import net.minecraft.client.KeyMapping;
@@ -22,6 +23,9 @@ import net.minecraft.stats.Stats;
 /** The player's side of the mod, the same on every mod loader. Each loader's client entry point calls these. */
 public final class VanillaPlusClient {
 	/** Repair with XP: fixes Mending items in hand and worn. M by default; change it in Controls. */
+	/** Hide My Armor: the choice last sent to this server, or null if none yet. */
+	private static VanillaPlusConfig.ArmorHiding sentArmorChoice;
+
 	private static final KeyMapping XP_REPAIR = new KeyMapping("key.zacs_vanillaplus.xp_repair", InputConstants.KEY_M, KeyMapping.CATEGORY_MISC);
 	/** Crawl: press to crawl, press again to stand up. V by default. */
 	public static final KeyMapping CRAWL = new KeyMapping("key.zacs_vanillaplus.crawl", InputConstants.KEY_V, KeyMapping.CATEGORY_MISC);
@@ -49,6 +53,18 @@ public final class VanillaPlusClient {
 				network.send(new Crawling.Request(!Crawling.wantsToCrawl(client.player.getUUID())));
 			}
 		}
+		if (client.player != null) {
+			VanillaPlusConfig.ArmorHiding choice = VanillaPlusConfig.get().hideArmor;
+			if (network.canSend(ArmorHiding.Request.TYPE)) {
+				// The server tells everyone, us too.
+				if (choice != sentArmorChoice) {
+					network.send(new ArmorHiding.Request(choice.ordinal()));
+					sentArmorChoice = choice;
+				}
+			} else {
+				ArmorHiding.set(client.player.getUUID(), choice); // the server doesn't have the mod: you still see it yourself
+			}
+		}
 		Zoom.tick(client, ZOOM);
 		if (deaths != null) {
 			deaths.setMessage(deathText(client));
@@ -58,6 +74,8 @@ public final class VanillaPlusClient {
 	/** Left the world. */
 	public static void onDisconnect() {
 		Crawling.clear();
+		ArmorHiding.clear();
+		sentArmorChoice = null;
 		TrashSlotWidget.show(net.minecraft.world.item.ItemStack.EMPTY);
 		deaths = null;
 	}
