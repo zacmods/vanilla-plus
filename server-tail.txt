@@ -1,0 +1,83 @@
+Calculating task graph as no cached configuration is available for tasks: runServer
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :processResources UP-TO-DATE
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 127 artifacts from /home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 29
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/8506eefcca7fa2cb44c4b5cb34f9ddb32611df6a/29.json
+Downloaded 66 files with a total size of 13 MiB
+
+> Task :prepareServerRun
+
+> Task :runServer
+2026-12-27T23:47:54.141427641Z main WARN Advanced terminal features are not available in this environment
+[23:47:54] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 84ms
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 10.0.36 (DEDICATED_SERVER in DEV)
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/vanilla-plus/vanilla-plus/neoforge/run
+[23:47:54] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 90) in 15ms
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/10.0.36/dbd0e11d545443f602addede111c39d9639708f9/earlydisplay-10.0.36.jar
+[23:47:54] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[23:47:54] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[23:47:54] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates zacs_vanillaplus%%/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/classes/java/main:zacs_vanillaplus%%/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/resources/main from env
+[23:47:54] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[23:47:54] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Chocolate Box 1.1.1+1.21.11 (zacs_vanillaplus)
+		Minecraft 1.21.11 (minecraft)
+		NeoForge 21.11.48 (neoforge)
+[23:47:54] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/80fc3a9f592673cea87f4cd702f87991c6c9fe4d/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - minecraft (composite(filtered(jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.11.48-client-extra-aka-minecraft-resources.jar)), filtered(jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - mixinextras.neoforge (jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar))
+ - neoforge (composite(filtered(jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - zacs_vanillaplus (composite(folder(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/classes/java/main), folder(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/resources/main)))
+[23:47:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 32ms
+[23:47:56] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[23:48:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[23:48:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[23:48:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[23:48:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[23:48:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[23:48:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [waypoint, modify, waypoint, color, reset] and [waypoint, modify, waypoint, color, color] with inputs: [reset]
+[23:48:00] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.11.48, for MC 1.21.11
+[23:48:01] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[23:48:02] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[23:48:03] [main/INFO] [minecraft/RecipeManager]: Loaded 1492 recipes
+[23:48:03] [main/INFO] [minecraft/AdvancementTree]: Loaded 1584 advancements
+[23:48:03] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[23:48:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.11
+[23:48:03] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[23:48:03] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[23:48:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[23:48:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[23:48:03] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[23:48:03] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[23:48:03] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[23:48:03] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[23:48:03] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[23:48:03] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[23:48:08] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[23:48:08] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[23:48:08] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 4200 ms
+[23:48:08] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.540s)! For help, type "help"
+[23:48:08] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[23:48:08] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.CompoundContainer
+[23:48:08] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[23:48:08] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers
+[23:48:08] [Server thread/INFO] [zacs_vanillaplus/]: Mixin audit finished
+BOOT-TEST EXIT 143
