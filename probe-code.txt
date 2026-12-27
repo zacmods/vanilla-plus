@@ -1,0 +1,63 @@
+=== net.minecraft.world.level.block.BaseEntityBlock getRenderShape
+  public net.minecraft.world.level.block.RenderShape getRenderShape(net.minecraft.world.level.block.state.BlockState);
+    Code:
+         0: getstatic     #29                 // Field net/minecraft/world/level/block/RenderShape.INVISIBLE:Lnet/minecraft/world/level/block/RenderShape;
+         3: areturn
+
+=== net.minecraft.world.item.SuspiciousStewItem finishUsingItem
+  public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokespecial #182                // Method net/minecraft/world/item/Item.finishUsingItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;
+         7: astore        4
+         9: aload         4
+        11: aload_3
+        12: dup
+        13: invokestatic  #146                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: pop
+        17: invokedynamic #192,  0            // InvokeDynamic #1:accept:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer;
+        22: invokestatic  #165                // Method listPotionEffects:(Lnet/minecraft/world/item/ItemStack;Ljava/util/function/Consumer;)V
+        25: aload_3
+        26: instanceof    #194                // class net/minecraft/world/entity/player/Player
+        29: ifeq          48
+        32: aload_3
+        33: checkcast     #194                // class net/minecraft/world/entity/player/Player
+        36: invokevirtual #198                // Method net/minecraft/world/entity/player/Player.getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+        39: getfield      #204                // Field net/minecraft/world/entity/player/Abilities.instabuild:Z
+        42: ifeq          48
+        45: aload         4
+        47: areturn
+        48: new           #41                 // class net/minecraft/world/item/ItemStack
+        51: dup
+        52: getstatic     #210                // Field net/minecraft/world/item/Items.BOWL:Lnet/minecraft/world/item/Item;
+        55: invokespecial #213                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+        58: areturn
+}
+=== net.minecraft.world.item.BowlFoodItem finishUsingItem
+  public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokespecial #23                 // Method net/minecraft/world/item/Item.finishUsingItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;
+         7: astore        4
+         9: aload_3
+        10: instanceof    #25                 // class net/minecraft/world/entity/player/Player
+        13: ifeq          32
+        16: aload_3
+        17: checkcast     #25                 // class net/minecraft/world/entity/player/Player
+        20: invokevirtual #29                 // Method net/minecraft/world/entity/player/Player.getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+        23: getfield      #35                 // Field net/minecraft/world/entity/player/Abilities.instabuild:Z
+        26: ifeq          32
+        29: aload         4
+        31: areturn
+        32: new           #37                 // class net/minecraft/world/item/ItemStack
+        35: dup
+        36: getstatic     #43                 // Field net/minecraft/world/item/Items.BOWL:Lnet/minecraft/world/item/Item;
+        39: invokespecial #46                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+        42: areturn
+}
