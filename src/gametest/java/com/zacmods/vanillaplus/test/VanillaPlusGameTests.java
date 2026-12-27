@@ -630,7 +630,6 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA, maxTicks = 500)
 	public void badlyHurtDogRestsInsteadOfGuarding(GameTestHelper helper) {
 		Wolf dog = sittingDog(helper, "WeakGuardTest");
-		dog.setInvulnerable(true); // mobs from the tests next door could get at it
 		dog.setHealth(4.0F);
 		Vec3 spot = dog.position();
 		Spider spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(5, 1, 5));
@@ -646,10 +645,9 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA, maxTicks = 500)
 	public void dogHurtWhileGuardingGoesBackToItsSpot(GameTestHelper helper) {
 		Wolf dog = sittingDog(helper, "BreakOffTest");
-		dog.setInvulnerable(true);
 		Vec3 spot = dog.position();
 		Spider spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(9, 1, 9));
-		spider.setInvulnerable(true); // so the fight doesn't just end
+		helper.onEachTick(() -> spider.setHealth(spider.getMaxHealth())); // so the fight doesn't just end
 		boolean[] hurt = {false};
 		helper.onEachTick(() -> {
 			if (!hurt[0] && dog.position().distanceTo(spot) > 3.0) {
@@ -668,10 +666,9 @@ public class VanillaPlusGameTests {
 	@GameTest(structure = ARENA, maxTicks = 500)
 	public void moreImportantGoalCanCallADogOffGuard(GameTestHelper helper) {
 		Wolf dog = sittingDog(helper, "CallOffTest");
-		dog.setInvulnerable(true);
 		Vec3 spot = dog.position();
 		Spider spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(9, 1, 9));
-		spider.setInvulnerable(true);
+		helper.onEachTick(() -> spider.setHealth(spider.getMaxHealth())); // so the fight doesn't just end
 		boolean[] hurt = {false};
 		int[] ranFor = {0};
 		var goal = new net.minecraft.world.entity.ai.goal.Goal() {
