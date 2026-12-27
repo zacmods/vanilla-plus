@@ -2,13 +2,15 @@ package com.zacmods.vanillaplus;
 
 import java.util.List;
 
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.DeathDrops;
 import com.zacmods.vanillaplus.feature.EnchantmentSwitches;
+import com.zacmods.vanillaplus.feature.FrameHiding;
 import com.zacmods.vanillaplus.feature.FrogLegs;
 import com.zacmods.vanillaplus.feature.HelmetLight;
 import com.zacmods.vanillaplus.feature.NightVision;
-import com.zacmods.vanillaplus.feature.Pegasus;
+import com.zacmods.vanillaplus.feature.PegasusUpgrade;
 import com.zacmods.vanillaplus.feature.TrashSlot;
 import com.zacmods.vanillaplus.feature.XpRepair;
 import com.zacmods.vanillaplus.platform.Platform;
@@ -58,15 +60,22 @@ public final class VanillaPlus {
 	public static void onServerTick(MinecraftServer server) {
 		boolean lightTick = server.getTickCount() % 4 == 0;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			Pegasus.tick(player);
 			FrogLegs.tick(player);
 			if (lightTick) {
 				HelmetLight.tick(player);
 			}
 			if (server.getTickCount() % 20 == 0) {
 				NightVision.tick(player);
+				PegasusUpgrade.tick(player);
 			}
 		}
+	}
+
+	/** A player right-clicked an entity. PASS lets vanilla (and other mods) handle it. */
+	public static net.minecraft.world.InteractionResult onEntityInteract(net.minecraft.world.entity.player.Player player,
+			net.minecraft.world.level.Level level, net.minecraft.world.InteractionHand hand, net.minecraft.world.entity.Entity entity) {
+		net.minecraft.world.InteractionResult result = FrameHiding.onInteract(player, level, hand, entity);
+		return result != net.minecraft.world.InteractionResult.PASS ? result : com.zacmods.vanillaplus.feature.Pets.onInteract(player, level, hand, entity);
 	}
 
 	public static void onLeave(MinecraftServer server, ServerPlayer player) {
@@ -75,6 +84,7 @@ public final class VanillaPlus {
 		NightVision.forget(player.getUUID());
 		TrashSlot.forget(player.getUUID());
 		Crawling.forget(server, player.getUUID());
+		ArmorHiding.forget(server, player.getUUID());
 	}
 
 	public static void onDeath(LivingEntity entity, DamageSource source) {
