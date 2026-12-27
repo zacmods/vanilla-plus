@@ -63,6 +63,8 @@ public final class VanillaPlusConfig {
 	public boolean fastLeafDecay = true;
 	/** Press the Crawl key (V by default) to crawl, and again to stand up. */
 	public boolean crawl = true;
+	/** Use shears on an item frame to hide or show the frame (the item in it stays visible). */
+	public boolean shearsHideFrames = true;
 
 	// --- Smelting ---
 	/** Blast furnaces smelt sand into glass. Takes effect after /reload or reopening the world. */
@@ -111,6 +113,8 @@ public final class VanillaPlusConfig {
 	public boolean pauseMenuDeathCount = true;
 	/** Hold the Zoom key (Z by default) to look through a spyglass without holding one. */
 	public boolean zoom = true;
+	/** Hide your own armor: never, while you have the Invisibility effect, or always. Other players with the mod see it too. */
+	public ArmorHiding hideArmor = ArmorHiding.OFF;
 
 	public enum BloodLevel {
 		OFF(0), LOW(1), MEDIUM(2), HIGH(4);
@@ -133,6 +137,10 @@ public final class VanillaPlusConfig {
 		public boolean above() {
 			return this == ABOVE || this == BOTH;
 		}
+	}
+
+	public enum ArmorHiding {
+		OFF, WHILE_INVISIBLE, ALWAYS
 	}
 
 	public enum WardenDrop {
@@ -178,6 +186,9 @@ public final class VanillaPlusConfig {
 		}
 		if (instance.disabledEnchantments == null) {
 			instance.disabledEnchantments = new java.util.ArrayList<>();
+		}
+		if (instance.hideArmor == null) {
+			instance.hideArmor = ArmorHiding.OFF;
 		}
 		if (instance.mobHealth == null) {
 			instance.mobHealth = MobHealthDisplay.BOTH;
