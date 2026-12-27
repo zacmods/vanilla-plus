@@ -19,6 +19,7 @@
 		"MobAccessor",
 		"PlayerMixin",
 		"SheepMixin",
+		"TamableAnimalMixin",
 		"TransportItemsBetweenContainersMixin",
 		"WanderingTraderSpawnerMixin",
 		"DoorBlockAccessor",
