@@ -67,7 +67,8 @@ public class SettingsScreen extends Screen {
 						toggle("double_doors", true, () -> c.doubleDoors, v -> c.doubleDoors = v),
 						toggle("sleep_heals", true, () -> c.sleepHeals, v -> c.sleepHeals = v),
 						toggle("no_crop_trampling", true, () -> c.noCropTrampling, v -> c.noCropTrampling = v),
-						toggle("crawl", true, () -> c.crawl, v -> c.crawl = v))),
+						toggle("crawl", true, () -> c.crawl, v -> c.crawl = v),
+						toggle("shears_hide_frames", true, () -> c.shearsHideFrames, v -> c.shearsHideFrames = v))),
 				new Category("display", List.of(
 						toggle("show_clock", false, () -> c.showClock, v -> c.showClock = v),
 						toggle("clock_24_hour", false, () -> c.clock24Hour, v -> c.clock24Hour = v),
@@ -75,6 +76,7 @@ public class SettingsScreen extends Screen {
 						toggle("show_coordinates", false, () -> c.showCoordinates, v -> c.showCoordinates = v),
 						new Setting<>("mob_health", false, MobHealthDisplay.values(), () -> c.mobHealth, v -> c.mobHealth = v),
 						toggle("see_through_shield", false, () -> c.seeThroughShield, v -> c.seeThroughShield = v),
+						new Setting<>("hide_armor", false, VanillaPlusConfig.ArmorHiding.values(), () -> c.hideArmor, v -> c.hideArmor = v),
 						toggle("zoom", false, () -> c.zoom, v -> c.zoom = v))));
 	}
 

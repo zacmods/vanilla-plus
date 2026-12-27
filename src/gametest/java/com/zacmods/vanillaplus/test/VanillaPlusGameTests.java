@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -717,6 +718,120 @@ public class VanillaPlusGameTests {
 		player.setHealth(4.0F);
 		com.zacmods.vanillaplus.feature.SleepHealing.onNightSkipped(player);
 		check(helper, Math.abs(player.getHealth() - 12.0F) < 0.01F, "4 of 20 health should become 12, got " + player.getHealth());
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void sharedPegasusIsHandedOutAndTheOldOneIsNot(GameTestHelper helper) {
+		var enchantments = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		var shared = enchantments.getOrThrow(ModEnchantments.PEGASUS);
+		var old = enchantments.getOrThrow(ModEnchantments.OLD_PEGASUS);
+		check(helper, shared.value().getMaxLevel() == 3, "the shared Pegasus should go up to III");
+		for (var tag : java.util.List.of(net.minecraft.tags.EnchantmentTags.IN_ENCHANTING_TABLE,
+				net.minecraft.tags.EnchantmentTags.ON_RANDOM_LOOT, net.minecraft.tags.EnchantmentTags.TRADEABLE)) {
+			check(helper, shared.is(tag), "the shared Pegasus should be in " + tag.location());
+			check(helper, !old.is(tag), "the old Chocolate Box Pegasus shouldn't be in " + tag.location());
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void oldPegasusIsSwappedForTheSharedOne(GameTestHelper helper) {
+		var registries = helper.getLevel().registryAccess();
+		var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+		var shared = enchantments.getOrThrow(ModEnchantments.PEGASUS);
+		var old = enchantments.getOrThrow(ModEnchantments.OLD_PEGASUS);
+
+		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+		book.set(DataComponents.STORED_ENCHANTMENTS, mutable(old, 2).toImmutable());
+		check(helper, com.zacmods.vanillaplus.feature.PegasusUpgrade.upgrade(book, registries), "an old Pegasus II book should be upgraded");
+		var stored = book.get(DataComponents.STORED_ENCHANTMENTS);
+		check(helper, stored.getLevel(shared) == 2 && stored.getLevel(old) == 0, "the book should now have the shared Pegasus II, got " + stored);
+
+		ItemStack boots = enchanted(helper, Items.IRON_BOOTS, ModEnchantments.OLD_PEGASUS, 3);
+		boots.enchant(shared, 1);
+		com.zacmods.vanillaplus.feature.PegasusUpgrade.upgrade(boots, registries);
+		var on = boots.get(DataComponents.ENCHANTMENTS);
+		check(helper, on.getLevel(shared) == 3 && on.getLevel(old) == 0, "boots with old Pegasus III and shared Pegasus I should end up with shared Pegasus III, got " + on);
+
+		ItemStack plain = enchanted(helper, Items.IRON_BOOTS, ModEnchantments.PEGASUS, 2);
+		check(helper, !com.zacmods.vanillaplus.feature.PegasusUpgrade.upgrade(plain, registries), "boots that already have the shared Pegasus shouldn't change");
+		helper.succeed();
+	}
+
+	private static net.minecraft.world.item.enchantment.ItemEnchantments.Mutable mutable(net.minecraft.core.Holder<Enchantment> enchantment, int level) {
+		var mutable = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+		mutable.set(enchantment, level);
+		return mutable;
+	}
+
+	@GameTest(structure = ARENA)
+	public void shearsHideAndShowItemFrames(GameTestHelper helper) {
+		floor(helper, 9);
+		ServerLevel level = helper.getLevel();
+		BlockPos wall = new BlockPos(4, 1, 4);
+		helper.setBlock(wall, Blocks.STONE);
+		ItemFrame frame = new ItemFrame(level, helper.absolutePos(wall.north()), Direction.NORTH);
+		level.addFreshEntity(frame);
+		ServerPlayer player = player(helper, "FrameTest");
+		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 1))));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
+
+		java.util.function.Supplier<InteractionResult> useShears = () -> com.zacmods.vanillaplus.VanillaPlus.onEntityInteract(player, level, InteractionHand.MAIN_HAND, frame);
+
+		check(helper, useShears.get() == InteractionResult.SUCCESS && !frame.isInvisible(), "an empty frame shouldn't be hidden");
+		check(helper, frame.getItem().isEmpty(), "shears shouldn't go into the frame unless sneaking");
+
+		frame.setItem(new ItemStack(Items.DIAMOND));
+		check(helper, useShears.get() == InteractionResult.SUCCESS && frame.isInvisible(), "shears should hide a frame that holds something");
+		check(helper, frame.getItem().is(Items.DIAMOND), "hiding the frame shouldn't touch its item");
+		check(helper, useShears.get() == InteractionResult.SUCCESS && !frame.isInvisible(), "shears again should show the frame");
+
+		useShears.get();
+		frame.setItem(ItemStack.EMPTY);
+		check(helper, !frame.isInvisible(), "a frame hidden with shears should show again once emptied");
+
+		frame.setItem(new ItemStack(Items.DIAMOND));
+		player.setShiftKeyDown(true);
+		check(helper, com.zacmods.vanillaplus.feature.FrameHiding.onInteract(player, level, InteractionHand.MAIN_HAND, frame) == InteractionResult.PASS,
+				"sneaking with shears should leave the frame to vanilla");
+		player.setShiftKeyDown(false);
+
+		boolean wasOn = com.zacmods.vanillaplus.VanillaPlusConfig.get().shearsHideFrames;
+		com.zacmods.vanillaplus.VanillaPlusConfig.get().shearsHideFrames = false;
+		try {
+			check(helper, useShears.get() != InteractionResult.SUCCESS || !frame.isInvisible(), "with the setting off, shears shouldn't hide frames");
+		} finally {
+			com.zacmods.vanillaplus.VanillaPlusConfig.get().shearsHideFrames = wasOn;
+		}
+		helper.succeed();
+	}
+
+	@GameTest(structure = ARENA)
+	public void hideMyArmorChoices(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "ArmorTest");
+		ItemStack chestplate = new ItemStack(Items.IRON_CHESTPLATE);
+		ItemStack elytra = new ItemStack(Items.ELYTRA);
+		ItemStack pumpkin = new ItemStack(Items.CARVED_PUMPKIN);
+		try {
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "armor should show by default");
+
+			com.zacmods.vanillaplus.feature.ArmorHiding.onRequest(player, com.zacmods.vanillaplus.VanillaPlusConfig.ArmorHiding.WHILE_INVISIBLE.ordinal());
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "While Invisible: armor should show while visible");
+			player.setInvisible(true);
+			check(helper, com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "While Invisible: armor should hide while invisible");
+			player.setInvisible(false);
+
+			com.zacmods.vanillaplus.feature.ArmorHiding.onRequest(player, com.zacmods.vanillaplus.VanillaPlusConfig.ArmorHiding.ALWAYS.ordinal());
+			check(helper, com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "Always: armor should hide");
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, elytra), "an elytra should still show");
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, pumpkin), "a carved pumpkin should still show");
+
+			com.zacmods.vanillaplus.feature.ArmorHiding.onRequest(player, 99);
+			check(helper, !com.zacmods.vanillaplus.feature.ArmorHiding.hides(player, chestplate), "a bad choice from a player's game should count as Off");
+		} finally {
+			com.zacmods.vanillaplus.feature.ArmorHiding.set(player.getUUID(), com.zacmods.vanillaplus.VanillaPlusConfig.ArmorHiding.OFF);
+		}
 		helper.succeed();
 	}
 }

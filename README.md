@@ -11,7 +11,7 @@ The mod ID, `zacs_vanillaplus`, comes from its earlier name, Zac's Vanilla+.
 
 | Enchantment | Goes on | What it does |
 |---|---|---|
-| Pegasus I–III | Boots | Sprint 15% faster per level. |
+| Pegasus I–III | Boots | Sprint 15% faster per level. Shared with Hero's Toolkit (see below). |
 | Frog Legs I–II | Leggings | Built-in Jump Boost, with the potion's softer landings. |
 | Night Vision | Helmets | See in the dark while wearing it. |
 | Lumen | Helmets | You glow like a torch (an invisible light block follows your head). |
@@ -22,6 +22,11 @@ The mod ID, `zacs_vanillaplus`, comes from its earlier name, Zac's Vanilla+.
 
 Sneak to mine a single block with Vein Miner, Lumberjack or Area Miner. Vein Miner and Area Miner can't go on the same pickaxe.
 All five turn up in the enchanting table, in loot and from librarians.
+
+Pegasus is the same enchantment as Hero's Toolkit's Pegasus: install either mod or both and there's
+one Pegasus, books combine as usual, and boots and books keep it if you later remove one of the two.
+Pegasus from Chocolate Box 1.0.1 or older is swapped for it automatically, at the same level, when it
+turns up in your inventory, your ender chest, a chest you open or a villager's trades.
 
 ## Everything else
 
@@ -57,6 +62,11 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Wither skulls**: wither skeletons you kill drop their skull at the regular rate, 50% of the time or every time.
 - **Blood particles** when mobs die: Off, Low, Medium or High.
 - **See-through shield**: your own shield is half see-through while you block.
+- **Hide My Armor**: Off, While Invisible (the Invisibility potion hides your armor too) or Always (your armor
+  is never shown, but still protects you). Elytras, carved pumpkins and mob heads still show. Other players
+  see it too if they have the mod and so does the server.
+- **Shears hide item frames**: use shears on an item frame to hide or show the frame; the item in it stays
+  visible. Sneak to put shears in a frame instead. A frame hidden this way shows again when it's emptied.
 - **On screen**: a real-world clock, the in-game day and time, your Overworld and Nether
   coordinates, and mob health (a side panel, a bar
   above hurt mobs, or both). Your death count is on the pause menu.
