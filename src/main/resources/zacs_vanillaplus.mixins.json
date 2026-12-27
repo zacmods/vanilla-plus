@@ -4,6 +4,7 @@
 	"package": "com.zacmods.vanillaplus.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"ServerLevelDeathDropsMixin",
 		"AbstractFurnaceBlockEntityMixin",
 		"AbstractVillagerMixin",
 		"AnvilMenuMixin",
