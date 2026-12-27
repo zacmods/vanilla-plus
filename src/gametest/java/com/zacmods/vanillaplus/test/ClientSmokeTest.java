@@ -133,6 +133,12 @@ public final class ClientSmokeTest {
 		step("the Crawl key crawls", () -> ask("KEY v"), () -> pose(client, server, Pose.SWIMMING), 5);
 		step("the Crawl key stands up", () -> ask("KEY v"), () -> pose(client, server, Pose.STANDING), 5);
 
+		// Zoom: hold the key (from inside the game: the driver script can only tap keys) and check the view zooms in.
+		step("holding the Zoom key zooms in", () -> com.zacmods.vanillaplus.client.VanillaPlusClient.ZOOM.setDown(true),
+				() -> client.player.isScoping() && zoomedIn(client), 10);
+		step("letting go of the Zoom key", () -> com.zacmods.vanillaplus.client.VanillaPlusClient.ZOOM.setDown(false),
+				() -> !client.player.isScoping(), 5);
+
 		step("an item in hand on the inventory screen", () -> {
 			inventory = new InventoryScreen(client.player);
 			client.setScreen(inventory);
@@ -189,5 +195,23 @@ public final class ClientSmokeTest {
 	private static void click(Minecraft client, double x, double y) {
 		double scale = client.getWindow().getGuiScale();
 		ask("CLICK " + (int) (x * scale) + " " + (int) (y * scale));
+	}
+
+	/** Whether the game's field of view has eased toward the spyglass's 0.1 (any "fov" number on the renderer under 0.5). */
+	private static boolean zoomedIn(Minecraft client) {
+		for (java.lang.reflect.Field field : client.gameRenderer.getClass().getDeclaredFields()) {
+			if (field.getType() == float.class && field.getName().toLowerCase(java.util.Locale.ROOT).contains("fov")
+					&& !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+				try {
+					field.setAccessible(true);
+					if (field.getFloat(client.gameRenderer) < 0.5F) {
+						return true;
+					}
+				} catch (ReflectiveOperationException e) {
+					throw new AssertionError("Couldn't read the field of view", e);
+				}
+			}
+		}
+		return false;
 	}
 }
