@@ -10,7 +10,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +26,8 @@ import net.minecraft.world.level.Level;
  * Cats and dogs get three commands: Follow, Sit and Stay.
  * <ul>
  * <li>Right-click switches between Follow and Sit, as in vanilla.</li>
- * <li>Sneak + right-click puts the pet on Stay: it lies down and stays put no matter what.</li>
+ * <li>Sneak + right-click puts the pet on Stay: it lies down and leaves mobs alone. Anything that stands it up
+ * (being hit, or another mod) ends Stay ({@link #onStoodUp}).</li>
  * <li>On Sit, a dog guards the area around its spot ({@link PetGuardGoal}).</li>
  * <li>A tamed cat chases nearby creepers off and comes back, unless it's on Stay ({@link CatCreeperGoal}).</li>
  * </ul>
@@ -42,16 +47,38 @@ public final class Pets {
 
 	/** Adds the mod's AI goals to a cat or dog when it loads into the world. */
 	public static void onLoad(Entity entity, ServerLevel level) {
-		if (entity instanceof net.minecraft.world.entity.Mob mob && entity instanceof net.minecraft.world.entity.OwnableEntity) {
-			((MobAccessor) mob).zacs_vanillaplus$goalSelector().addGoal(0, new PetRegenGoal(mob));
+		if (entity instanceof Mob mob && entity instanceof OwnableEntity) {
+			addGoal(mob, 0, new PetRegenGoal(mob));
 		}
 		if (entity instanceof TamableAnimal pet && isPet(pet) && isStaying(pet)) {
-			Platform.get().setStayPose(pet, true);
+			if (pet.isOrderedToSit()) {
+				Platform.get().setStayPose(pet, true);
+			} else {
+				setStay(pet, false); // stood up while on Stay, which older versions didn't notice
+			}
 		}
 		if (entity instanceof Wolf wolf) {
-			((MobAccessor) wolf).zacs_vanillaplus$goalSelector().addGoal(1, new PetGuardGoal(wolf));
+			addGoal(wolf, 1, new PetGuardGoal(wolf));
 		} else if (entity instanceof Cat cat) {
-			((MobAccessor) cat).zacs_vanillaplus$goalSelector().addGoal(1, new CatCreeperGoal(cat));
+			addGoal(cat, 1, new CatCreeperGoal(cat));
+		}
+	}
+
+	/** The same animal can load more than once. A second copy of a goal would, for one, make it heal twice as fast. */
+	private static void addGoal(Mob mob, int priority, Goal goal) {
+		GoalSelector goals = ((MobAccessor) mob).zacs_vanillaplus$goalSelector();
+		if (goals.getAvailableGoals().stream().noneMatch(added -> added.getGoal().getClass() == goal.getClass())) {
+			goals.addGoal(priority, goal);
+		}
+	}
+
+	/**
+	 * Something told the pet to stand: vanilla does when a dog is hit, and so can other mods. That ends Stay,
+	 * or the pet would walk around while still drawn lying down.
+	 */
+	public static void onStoodUp(TamableAnimal pet) {
+		if (!pet.level().isClientSide() && isPet(pet) && isStaying(pet)) {
+			setStay(pet, false);
 		}
 	}
 
@@ -95,7 +122,7 @@ public final class Pets {
 		return Platform.get().hasStayPose(pet);
 	}
 
-	/** Stay on: lie down and don't move. Stay off: back to Sit (guarding). */
+	/** Stay on: lie down and don't move. Stay off: back to Sit (guarding), if the pet is still sitting. */
 	public static void setStay(TamableAnimal pet, boolean stay) {
 		if (stay) {
 			Platform.get().setStayPose(pet, true);
