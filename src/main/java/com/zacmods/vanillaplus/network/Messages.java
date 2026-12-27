@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import com.zacmods.vanillaplus.feature.ArmorHiding;
 import com.zacmods.vanillaplus.feature.Crawling;
 import com.zacmods.vanillaplus.feature.StayPose;
 import com.zacmods.vanillaplus.feature.TrashSlot;
@@ -26,10 +27,12 @@ public final class Messages {
 	public static final List<ToServer<?>> TO_SERVER = List.of(
 			new ToServer<>(XpRepair.Request.TYPE, (message, player) -> XpRepair.onRequest(player)),
 			new ToServer<>(TrashSlot.Click.TYPE, (message, player) -> TrashSlot.onClick(player)),
-			new ToServer<>(Crawling.Request.TYPE, (message, player) -> Crawling.onRequest(player, message.crawl())));
+			new ToServer<>(Crawling.Request.TYPE, (message, player) -> Crawling.onRequest(player, message.crawl())),
+			new ToServer<>(ArmorHiding.Request.TYPE, (message, player) -> ArmorHiding.onRequest(player, message.choice())));
 	public static final List<ToPlayer<?>> TO_PLAYER = List.of(
 			new ToPlayer<>(TrashSlot.Contents.TYPE, message -> onTrashContents.accept(message)),
 			new ToPlayer<>(Crawling.State.TYPE, Crawling::apply),
+			new ToPlayer<>(ArmorHiding.State.TYPE, ArmorHiding::apply),
 			new ToPlayer<>(StayPose.TYPE, message -> onStayPose.accept(message)));
 
 	private Messages() {
