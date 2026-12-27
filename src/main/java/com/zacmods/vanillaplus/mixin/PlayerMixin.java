@@ -1,6 +1,10 @@
 package com.zacmods.vanillaplus.mixin;
 
+import java.util.List;
+
+import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.deathbox.DeathBoxes;
+import com.zacmods.vanillaplus.deathbox.DeathDrops;
 import com.zacmods.vanillaplus.feature.Crawling;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,15 +17,34 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 @Mixin(Player.class)
 abstract class PlayerMixin {
-	/** Death box: just before vanilla spills the inventory on the ground, pack it into a box instead. */
+	/** Death box: from here on, items other mods drop for this player (Trinkets slots and the like) are held back. */
+	@Inject(method = "dropEquipment", at = @At("HEAD"))
+	private void zacs_vanillaplus$holdOtherDrops(ServerLevel level, CallbackInfo ci) {
+		if ((Object) this instanceof ServerPlayer player && VanillaPlusConfig.get().deathBox) {
+			DeathDrops.begin(player);
+		}
+	}
+
+	/** Death box: just before vanilla spills the inventory on the ground, pack it (and the held-back items) into a box instead. */
 	@Inject(method = "dropEquipment", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;dropAll()V"), cancellable = true)
 	private void zacs_vanillaplus$deathBox(ServerLevel level, CallbackInfo ci) {
-		if ((Object) this instanceof ServerPlayer player && DeathBoxes.store(player)) {
+		List<ItemStack> others = DeathDrops.finish();
+		if ((Object) this instanceof ServerPlayer player && DeathBoxes.store(player, others)) {
+			DeathDrops.stored();
 			ci.cancel();
+		} else {
+			DeathDrops.release();
 		}
+	}
+
+	/** Death box: anything still held back (no box this time, or Keep Inventory is on) goes back into the world. */
+	@Inject(method = "dropEquipment", at = @At("TAIL"))
+	private void zacs_vanillaplus$releaseOtherDrops(ServerLevel level, CallbackInfo ci) {
+		DeathDrops.release();
 	}
 
 	/** Death box: the experience went into the box, so no orbs drop. */

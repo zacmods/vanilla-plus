@@ -25,6 +25,9 @@ public final class InfoHud {
 	private static final int BAR_BACK = 0xFF3A1010;
 	private static final int BAR_FRONT = 0xFFE03030;
 	private static final int BAR_WIDTH = 90;
+	private static final java.util.function.Predicate<Minecraft> POWER_UPS_COUNTER_SHOWN = mc ->
+			!mc.player.isSpectator() && net.minecraft.core.registries.BuiltInRegistries.ITEM
+					.containsKey(net.minecraft.resources.Identifier.fromNamespaceAndPath("pipesandpowerups", "one_up"));
 
 	private InfoHud() {
 	}
@@ -64,7 +67,8 @@ public final class InfoHud {
 				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.here", x, yPos, z).getString());
 			}
 		}
-		int y = 4;
+		// Pipes & Power-Ups keeps its emerald and 1-Up counter in the top left corner (two rows); start below it.
+		int y = POWER_UPS_COUNTER_SHOWN.test(mc) ? 44 : 4;
 		for (String line : lines) {
 			graphics.fill(2, y - 2, 6 + font.width(line), y + 9, BACKGROUND);
 			graphics.text(font, line, 4, y, WHITE);

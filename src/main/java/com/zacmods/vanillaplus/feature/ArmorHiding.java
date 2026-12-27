@@ -9,6 +9,10 @@ import com.zacmods.vanillaplus.VanillaPlusConfig;
 import com.zacmods.vanillaplus.platform.Platform;
 
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Hide My Armor (Display settings): each player picks Off, While Invisible (the Invisibility effect hides their
@@ -27,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
  * mod sees the same thing. Players without the mod see armor as usual. In single player both sides share this map.
  */
 public final class ArmorHiding {
+	private static final Identifier BRACKET_ARMOR = Identifier.fromNamespaceAndPath("armorbrackets", "stored_armor");
 	private static final Map<UUID, VanillaPlusConfig.ArmorHiding> CHOICES = new ConcurrentHashMap<>();
 
 	/** Sent by the player's game when they join or change the setting. */
@@ -63,14 +69,46 @@ public final class ArmorHiding {
 
 	/** Client side: whether this player's worn armor piece should be left out when drawing them. */
 	public static boolean hides(Player player, ItemStack stack) {
+		// Only real armor: elytras, carved pumpkins and mob heads still show.
+		return hiding(player) && (stack.is(ItemTags.HEAD_ARMOR) || stack.is(ItemTags.CHEST_ARMOR) || stack.is(ItemTags.LEG_ARMOR) || stack.is(ItemTags.FOOT_ARMOR));
+	}
+
+	/**
+	 * Client side: what to draw in place of this worn piece. Usually the piece itself, or nothing if it's
+	 * hidden. Armor Brackets keep a real armor piece inside them: a bracket holding one is hidden too,
+	 * except an Elytra Bracket, which is drawn as a plain elytra so the wings still show.
+	 */
+	public static ItemStack shownInstead(Player player, ItemStack stack) {
+		if (!hiding(player)) {
+			return stack;
+		}
+		if (hides(player, stack)) {
+			return ItemStack.EMPTY;
+		}
+		if (holdsBracketArmor(stack)) {
+			if (!stack.has(DataComponents.GLIDER)) {
+				return ItemStack.EMPTY;
+			}
+			ItemStack wings = new ItemStack(Items.ELYTRA);
+			wings.set(DataComponents.ENCHANTMENTS, stack.get(DataComponents.ENCHANTMENTS)); // keeps the glint
+			return wings;
+		}
+		return stack;
+	}
+
+	private static boolean hiding(Player player) {
 		VanillaPlusConfig.ArmorHiding choice = CHOICES.getOrDefault(player.getUUID(), VanillaPlusConfig.ArmorHiding.OFF);
-		boolean hide = switch (choice) {
+		return switch (choice) {
 			case OFF -> false;
 			case WHILE_INVISIBLE -> player.isInvisible();
 			case ALWAYS -> true;
 		};
-		// Only real armor: elytras, carved pumpkins and mob heads still show.
-		return hide && (stack.is(ItemTags.HEAD_ARMOR) || stack.is(ItemTags.CHEST_ARMOR) || stack.is(ItemTags.LEG_ARMOR) || stack.is(ItemTags.FOOT_ARMOR));
+	}
+
+	/** Armor fitted in an Armor Brackets bracket (looked up by name, so that mod isn't needed). */
+	private static boolean holdsBracketArmor(ItemStack stack) {
+		DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(BRACKET_ARMOR);
+		return type != null && stack.has(type);
 	}
 
 	/** A player's game sent their choice (it only sends when it changes). Everyone is told, the sender too. */

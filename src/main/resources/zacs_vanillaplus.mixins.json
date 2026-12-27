@@ -26,7 +26,8 @@
 		"TrapDoorBlockAccessor",
 		"TrapDoorBlockMixin",
 		"FenceGateBlockMixin",
-		"ServerLevelSleepMixin"
+		"ServerLevelSleepMixin",
+		"ServerLevelDeathDropsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
