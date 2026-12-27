@@ -22,6 +22,7 @@
 		"PlayerMixin",
 		"ServerLevelSleepMixin",
 		"SheepMixin",
+		"TamableAnimalMixin",
 		"StewMixin",
 		"TrapDoorBlockAccessor",
 		"TrapDoorBlockMixin",
