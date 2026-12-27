@@ -16,12 +16,30 @@ import net.minecraft.world.entity.player.Player;
 
 @Mixin(Player.class)
 abstract class PlayerMixin {
-	/** Death box: just before vanilla spills the inventory on the ground, pack it into a box instead. */
+	/** Death box: from here on, items other mods drop for this player (Trinkets slots and the like) are held back. */
+	@Inject(method = "dropEquipment", at = @At("HEAD"))
+	private void zacs_vanillaplus$holdOtherDrops(ServerLevel level, CallbackInfo ci) {
+		if ((Object) this instanceof ServerPlayer player && com.zacmods.vanillaplus.VanillaPlusConfig.get().deathBox) {
+			com.zacmods.vanillaplus.deathbox.DeathDrops.begin(player);
+		}
+	}
+
+	/** Death box: just before vanilla spills the inventory on the ground, pack it (and the held-back items) into a box instead. */
 	@Inject(method = "dropEquipment", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;dropAll()V"), cancellable = true)
 	private void zacs_vanillaplus$deathBox(ServerLevel level, CallbackInfo ci) {
-		if ((Object) this instanceof ServerPlayer player && DeathBoxes.store(player)) {
+		java.util.List<net.minecraft.world.item.ItemStack> others = com.zacmods.vanillaplus.deathbox.DeathDrops.finish();
+		if ((Object) this instanceof ServerPlayer player && DeathBoxes.store(player, others)) {
+			com.zacmods.vanillaplus.deathbox.DeathDrops.stored();
 			ci.cancel();
+		} else {
+			com.zacmods.vanillaplus.deathbox.DeathDrops.release();
 		}
+	}
+
+	/** Death box: anything still held back (no box this time, or Keep Inventory is on) goes back into the world. */
+	@Inject(method = "dropEquipment", at = @At("TAIL"))
+	private void zacs_vanillaplus$releaseOtherDrops(ServerLevel level, CallbackInfo ci) {
+		com.zacmods.vanillaplus.deathbox.DeathDrops.release();
 	}
 
 	/** Death box: the experience went into the box, so no orbs drop. */

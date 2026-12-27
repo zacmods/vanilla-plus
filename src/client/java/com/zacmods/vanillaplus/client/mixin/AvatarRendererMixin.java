@@ -21,17 +21,9 @@ abstract class AvatarRendererMixin {
 		if (!(avatar instanceof Player player)) {
 			return;
 		}
-		if (ArmorHiding.hides(player, state.headEquipment)) {
-			state.headEquipment = ItemStack.EMPTY;
-		}
-		if (ArmorHiding.hides(player, state.chestEquipment)) {
-			state.chestEquipment = ItemStack.EMPTY;
-		}
-		if (ArmorHiding.hides(player, state.legsEquipment)) {
-			state.legsEquipment = ItemStack.EMPTY;
-		}
-		if (ArmorHiding.hides(player, state.feetEquipment)) {
-			state.feetEquipment = ItemStack.EMPTY;
-		}
+		state.headEquipment = ArmorHiding.shownInstead(player, state.headEquipment);
+		state.chestEquipment = ArmorHiding.shownInstead(player, state.chestEquipment);
+		state.legsEquipment = ArmorHiding.shownInstead(player, state.legsEquipment);
+		state.feetEquipment = ArmorHiding.shownInstead(player, state.feetEquipment);
 	}
 }
