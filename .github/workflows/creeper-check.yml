@@ -10,10 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cats: [1, 3]
-        part: [1, 2, 3]
+        cats: [3]
+        loaded: ['false', 'true']
+        part: [1, 2, 3, 4, 5]
     env:
       CATS: ${{ matrix.cats }}
+      LOADED: ${{ matrix.loaded }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5

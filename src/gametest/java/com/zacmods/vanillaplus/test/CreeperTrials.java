@@ -47,6 +47,14 @@ public class CreeperTrials {
 			}
 		}
 		System.out.println("WALLS removed " + walls);
+		if ("true".equals(System.getenv("LOADED"))) {
+			BlockPos middle = helper.absolutePos(new BlockPos(6, 1, 6));
+			for (int x = -4; x <= 4; x++) {
+				for (int z = -4; z <= 4; z++) {
+					helper.getLevel().setChunkForced((middle.getX() >> 4) + x, (middle.getZ() >> 4) + z, true);
+				}
+			}
+		}
 		begin(helper);
 		helper.onEachTick(() -> {
 			if (trial >= TRIALS) {
@@ -63,6 +71,10 @@ public class CreeperTrials {
 			if (away || tick >= LONGEST || !creeper.isAlive()) {
 				System.out.println("TRIAL " + trial + " cats " + catCount + " away " + away + " tick " + tick + " closest " + f(closest) + " last " + f(distance)
 						+ " alive " + creeper.isAlive());
+				if (!away) {
+					System.out.println("STUCK trial " + trial + " lived " + tick + " ticks, creeper ran " + creeper.tickCount + ", area running "
+							+ helper.getLevel().isPositionEntityTicking(creeper.blockPosition()));
+				}
 				if (tick > 200) {
 					System.out.println(trace);
 				}
