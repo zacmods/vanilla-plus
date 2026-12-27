@@ -990,7 +990,7 @@ public class VanillaPlusGameTests {
 		dog.setInSittingPose(true);
 		Vec3 spot = dog.position();
 		Spider spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(9, 1, 4));
-		spider.setInvulnerable(true);
+		helper.onEachTick(() -> spider.setHealth(spider.getMaxHealth())); // so the fight doesn't just end
 		boolean[] hurt = {false};
 		helper.onEachTick(() -> {
 			if (!hurt[0] && dog.position().distanceTo(spot) > 3.0) {
