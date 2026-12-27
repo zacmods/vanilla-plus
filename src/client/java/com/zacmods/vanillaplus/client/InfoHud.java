@@ -64,7 +64,8 @@ public final class InfoHud {
 				lines.add(Component.translatable("hud.zacs_vanillaplus.coords.here", x, yPos, z).getString());
 			}
 		}
-		int y = 4;
+		// Pipes & Power-Ups keeps its emerald and 1-Up counter in the top left corner (two rows); start below it.
+		int y = !mc.player.isSpectator() && powerUpsInstalled() ? 44 : 4;
 		for (String line : lines) {
 			graphics.fill(2, y - 2, 6 + font.width(line), y + 9, BACKGROUND);
 			graphics.text(font, line, 4, y, WHITE);
@@ -97,5 +98,15 @@ public final class InfoHud {
 		}
 		int h = hour % 12 == 0 ? 12 : hour % 12;
 		return String.format("%d:%02d %s", h, minute, hour < 12 ? "AM" : "PM");
+	}
+
+	private static Boolean powerUpsInstalled;
+
+	private static boolean powerUpsInstalled() {
+		if (powerUpsInstalled == null) {
+			powerUpsInstalled = net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream()
+					.anyMatch(id -> id.getNamespace().equals("pipesandpowerups"));
+		}
+		return powerUpsInstalled;
 	}
 }
