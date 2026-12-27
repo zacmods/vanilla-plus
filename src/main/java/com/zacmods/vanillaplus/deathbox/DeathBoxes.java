@@ -64,6 +64,11 @@ public final class DeathBoxes {
 	 * there's nothing to keep, or no spot was found; vanilla then drops everything as usual.
 	 */
 	public static boolean store(ServerPlayer player) {
+		return store(player, List.of());
+	}
+
+	/** As {@link #store(ServerPlayer)}, with {@code others} (items other mods dropped for the player) in the box too. */
+	public static boolean store(ServerPlayer player, List<ItemStack> others) {
 		XP_STORED.remove(player.getUUID()); // never carry an old "XP is in a box" over to this death
 		VanillaPlusConfig config = VanillaPlusConfig.get();
 		if (!config.deathBox || player.isSpectator()) {
@@ -77,6 +82,7 @@ public final class DeathBoxes {
 				items.add(stack.copy());
 			}
 		}
+		items.addAll(others);
 		int vanillaXp = Math.min(player.experienceLevel * 7, 100);
 		int xp = Math.max(vanillaXp, (int) ((long) Experience.total(player) * config.deathBoxXpPercent / 100));
 		if (items.isEmpty() && xp == 0) {
