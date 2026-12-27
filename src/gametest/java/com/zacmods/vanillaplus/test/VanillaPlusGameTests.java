@@ -185,6 +185,51 @@ public class VanillaPlusGameTests {
 		helper.succeedWhen(() -> helper.assertItemEntityPresent(Items.WITHER_SKELETON_SKULL));
 	}
 
+	/** Items another mod drops for the dying player (Trinkets slots, say) go into the box too. */
+	@GameTest(structure = ARENA, maxTicks = 100)
+	public void deathBoxTakesItemsOtherModsDrop(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "BoxOthersTest");
+		BlockPos spot = new BlockPos(1, 1, 1);
+		BlockPos abs = helper.absolutePos(spot);
+		player.setPos(Vec3.atBottomCenterOf(abs));
+		player.getInventory().add(new ItemStack(Items.DIAMOND, 5));
+
+		com.zacmods.vanillaplus.deathbox.DeathDrops.begin(player);
+		net.minecraft.world.entity.item.ItemEntity amulet = new net.minecraft.world.entity.item.ItemEntity(
+				helper.getLevel(), abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 0.5, new ItemStack(Items.EMERALD));
+		check(helper, helper.getLevel().addFreshEntity(amulet), "spawning a held-back item should still report success");
+		java.util.List<ItemStack> others = com.zacmods.vanillaplus.deathbox.DeathDrops.finish();
+		check(helper, others.size() == 1 && others.get(0).is(Items.EMERALD), "the emerald should have been held back, got " + others);
+		check(helper, DeathBoxes.store(player, others), "the box should be made");
+		com.zacmods.vanillaplus.deathbox.DeathDrops.stored();
+
+		helper.runAfterDelay(5, () -> {
+			helper.assertBlockPresent(DeathBoxes.BLOCK, spot);
+			check(helper, emeraldsNear(helper, abs) == 0, "the emerald should be in the box, not on the ground");
+			helper.succeed();
+		});
+	}
+
+	/** With no box (the feature off, Keep Inventory...), held-back items come back as the other mod dropped them. */
+	@GameTest(structure = ARENA, maxTicks = 40)
+	public void heldBackDeathDropsAreReleased(GameTestHelper helper) {
+		ServerPlayer player = player(helper, "ReleaseTest");
+		BlockPos abs = helper.absolutePos(new BlockPos(1, 1, 1));
+		player.setPos(Vec3.atBottomCenterOf(abs));
+		com.zacmods.vanillaplus.deathbox.DeathDrops.begin(player);
+		helper.getLevel().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
+				helper.getLevel(), abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 0.5, new ItemStack(Items.EMERALD)));
+		com.zacmods.vanillaplus.deathbox.DeathDrops.finish();
+		com.zacmods.vanillaplus.deathbox.DeathDrops.release();
+		check(helper, emeraldsNear(helper, abs) == 1, "the held-back emerald should be back in the world");
+		helper.succeed();
+	}
+
+	private static int emeraldsNear(GameTestHelper helper, BlockPos abs) {
+		return helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+				new net.minecraft.world.phys.AABB(abs).inflate(8), e -> e.getItem().is(Items.EMERALD)).size();
+	}
+
 	@GameTest(structure = ARENA, maxTicks = 100)
 	public void deathBoxKeepsItemsUntilTheOwnerOpensIt(GameTestHelper helper) {
 		floor(helper, 3);
