@@ -1,18 +1,15 @@
 {
-	"schemaVersion": 1,
-	"id": "zacs_vanillaplus_test",
-	"version": "1.0.0",
-	"name": "Chocolate Box Game Tests",
-	"environment": "*",
-	"entrypoints": {
-		"fabric-gametest": [
-			"com.zacmods.vanillaplus.test.VanillaPlusGameTests"
-		],
-		"fabric-client-gametest": [
-			"com.zacmods.vanillaplus.test.VanillaPlusClientGameTests"
-		]
-	},
-	"depends": {
-		"zacs_vanillaplus": "*"
-	}
+  "schemaVersion": 1,
+  "id": "zacs_vanillaplus_test",
+  "version": "1.0.0",
+  "name": "Chocolate Box Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.zacmods.vanillaplus.test.CreeperTrials"
+    ]
+  },
+  "depends": {
+    "zacs_vanillaplus": "*"
+  }
 }
