@@ -34,6 +34,19 @@ public class CreeperTrials {
 
 	@GameTest(structure = "zacs_vanillaplus_test:arena", maxTicks = TRIALS * (LONGEST + 5))
 	public void trials(GameTestHelper helper) {
+		int walls = 0;
+		for (int x = -3; x <= 14; x++) {
+			for (int y = -2; y <= 12; y++) {
+				for (int z = -3; z <= 14; z++) {
+					BlockPos pos = helper.absolutePos(new BlockPos(x, y, z));
+					if (helper.getLevel().getBlockState(pos).is(net.minecraft.world.level.block.Blocks.BARRIER)) {
+						helper.getLevel().setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+						walls++;
+					}
+				}
+			}
+		}
+		System.out.println("WALLS removed " + walls);
 		begin(helper);
 		helper.onEachTick(() -> {
 			if (trial >= TRIALS) {
