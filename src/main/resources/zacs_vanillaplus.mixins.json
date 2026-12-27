@@ -8,21 +8,22 @@
 		"AbstractVillagerMixin",
 		"AnvilMenuMixin",
 		"BucketItemMixin",
+		"DoorBlockAccessor",
 		"DoorBlockMixin",
 		"EnchantmentHelperMixin",
 		"FarmBlockMixin",
+		"FenceGateBlockMixin",
 		"FurnaceFuelSlotMixin",
+		"ItemFrameMixin",
 		"LeavesBlockMixin",
 		"LivingEntityMixin",
 		"MobAccessor",
 		"PlayerMixin",
+		"ServerLevelSleepMixin",
 		"SheepMixin",
-		"WanderingTraderSpawnerMixin",
-		"DoorBlockAccessor",
 		"TrapDoorBlockAccessor",
 		"TrapDoorBlockMixin",
-		"FenceGateBlockMixin",
-		"ServerLevelSleepMixin"
+		"WanderingTraderSpawnerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
