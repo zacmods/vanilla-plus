@@ -45,8 +45,8 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Double doors, trapdoors and fence gates** open and close together when they make a proper pair (sneak to move one):
   doors side by side with their hinges on the outside, trapdoors that meet in the middle, and fence gates in a line.
 - **Sleep heals**: sleeping through the night heals half of the health you're missing.
-- **Death box**: when you die, your items and half your experience go into a wrapped box with your
-  name above it. It never despawns, nobody can break it, and only you can open it (click it).
+- **Death box**: when you die, your items (including ones other mods drop for you, such as Trinkets slots)
+  and half your experience go into a wrapped box with your name above it. It never despawns, nobody can break it, and only you can open it (click it).
   Died in lava or the void? The box goes to the nearest spot with ground under it. Chat tells you where.
 - **Blast furnaces smelt sand into glass**, twice as fast as a furnace.
 - **Pets** (cats and dogs): right-click switches Follow/Sit, sneak + right-click puts them on Stay (they lie down).
@@ -58,12 +58,13 @@ All five turn up in the enchanting table, in loot and from librarians.
 - **Blood particles** when mobs die: Off, Low, Medium or High.
 - **See-through shield**: your own shield is half see-through while you block.
 - **Hide My Armor**: Off, While Invisible (the Invisibility potion hides your armor too) or Always (your armor
-  is never shown, but still protects you). Elytras, carved pumpkins and mob heads still show. Other players
+  is never shown, but still protects you). Elytras, carved pumpkins and mob heads still show. Armor fitted inside Armor Brackets is hidden too
+  (an Elytra Bracket still shows its wings). Other players
   see it too if they have the mod and so does the server.
 - **Shears hide item frames**: use shears on an item frame to hide or show the frame; the item in it stays
   visible. Sneak to put shears in a frame instead. A frame hidden this way shows again when it's emptied.
 - **On screen**: a real-world clock, the in-game day and time, your Overworld and Nether
-  coordinates, and mob health (a side panel, a bar
+  coordinates (top left, below Pipes & Power-Ups' counter if that mod is installed), and mob health (a side panel, a bar
   above hurt mobs, or both). Your death count is on the pause menu.
 
 ## Building

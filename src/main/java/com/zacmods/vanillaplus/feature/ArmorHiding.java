@@ -64,14 +64,51 @@ public final class ArmorHiding {
 
 	/** Client side: whether this player's worn armor piece should be left out when drawing them. */
 	public static boolean hides(Player player, ItemStack stack) {
+		// Only real armor: elytras, carved pumpkins and mob heads still show.
+		return hiding(player) && !stack.isEmpty() && !stack.is(Items.ELYTRA) && !(stack.getItem() instanceof BlockItem);
+	}
+
+	/**
+	 * Client side: what to draw in place of this worn piece. Usually the piece itself, or nothing if it's
+	 * hidden. Armor Brackets keep a real armor piece inside them: a bracket holding one is hidden too,
+	 * except an Elytra Bracket, which is drawn as a plain elytra so the wings still show.
+	 */
+	public static ItemStack shownInstead(Player player, ItemStack stack) {
+		if (!hiding(player)) {
+			return stack;
+		}
+		if (holdsBracketArmor(stack)) {
+			if (!stack.has(net.minecraft.core.component.DataComponents.GLIDER)) {
+				return ItemStack.EMPTY;
+			}
+			ItemStack wings = new ItemStack(net.minecraft.world.item.Items.ELYTRA);
+			wings.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, stack.get(net.minecraft.core.component.DataComponents.ENCHANTMENTS)); // keeps the glint
+			return wings;
+		}
+		if (stack.has(net.minecraft.core.component.DataComponents.GLIDER)) {
+			return stack; // an empty Elytra Bracket, or another mod's wings: they show, like an elytra
+		}
+		return hides(player, stack) ? ItemStack.EMPTY : stack;
+	}
+
+	private static boolean hiding(Player player) {
 		VanillaPlusConfig.ArmorHiding choice = CHOICES.getOrDefault(player.getUUID(), VanillaPlusConfig.ArmorHiding.OFF);
-		boolean hide = switch (choice) {
+		return switch (choice) {
 			case OFF -> false;
 			case WHILE_INVISIBLE -> player.isInvisible();
 			case ALWAYS -> true;
 		};
-		// Only real armor: elytras, carved pumpkins and mob heads still show.
-		return hide && !stack.isEmpty() && !stack.is(Items.ELYTRA) && !(stack.getItem() instanceof BlockItem);
+	}
+
+	/** Armor fitted in an Armor Brackets bracket (looked up by name, so that mod isn't needed). */
+	private static boolean holdsBracketArmor(ItemStack stack) {
+		for (net.minecraft.core.component.TypedDataComponent<?> component : stack.getComponents()) {
+			var name = net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(component.type());
+			if (name != null && name.getNamespace().equals("armorbrackets") && name.getPath().equals("stored_armor")) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** A player's game sent their choice (it only sends when it changes). Everyone is told, the sender too. */
