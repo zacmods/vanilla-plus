@@ -5,9 +5,11 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"AbstractContainerScreenAccessor",
+		"AvatarRendererMixin",
 		"EntityRendererMixin",
 		"GameRendererMixin",
 		"PlayerScopingMixin",
+		"ZoomFovMixin",
 		"ShieldSpecialRendererMixin",
 		"WolfModelMixin",
 		"WolfRenderStateMixin",
