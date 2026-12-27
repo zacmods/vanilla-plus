@@ -1,0 +1,80 @@
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.RegistryDataCollector
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.ConnectScreen
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.CompoundContainer
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketEncoder
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagsProvider
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerEntity
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.SectionCompiler
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
+[23:46:44] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagBuilder
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.Options$3
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientSuggestionProvider
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.Main
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen$RuleList
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.RenderChunkRegion
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.ServerWatchdog
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.GiveGiftToHero
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.BlockLootSubProvider
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.HangingSignEditScreen
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.npc.VillagerTrades$EmeraldsForVillagerTypeItem
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.WorkAtComposter
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.registries.RegistryPatchGenerator
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientLevel$EntityCallbacks
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap$TrackedEntity
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.PlayerChunkSender
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.DimensionSpecialEffects
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.DedicatedServerProperties
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.PathfindingContext
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.codec.IdDispatchCodec
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.DataProvider
+[23:46:45] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ClientboundCustomQueryPacket
+[23:46:45] [Server thread/INFO] (zacs_vanillaplus) Mixin audit finished
+[23:46:45] [Server thread/INFO] (Minecraft) Changing view distance to 12, from 10
+[23:46:45] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[23:46:46] [Server thread/INFO] (Minecraft) Player76[local:E:acc6af0e] logged in with entity id 11 at (22.5, 72.0, -49.5)
+[23:46:46] [Server thread/INFO] (Minecraft) Player76 joined the game
+[23:46:46] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[23:46:52] [Render thread/INFO] (clienttest) CLIENTTEST PASS the world loads
+[23:46:52] [Server thread/INFO] (Minecraft) Set the time to 1000
+[23:46:52] [Server thread/INFO] (Minecraft) Successfully filled 182 block(s)
+[23:46:52] [Server thread/INFO] (Minecraft) Successfully filled 28 block(s)
+[23:46:52] [Server thread/INFO] (Minecraft) Player76 has made the advancement [Best Friends Forever]
+[23:46:52] [Render thread/INFO] (Minecraft) [System] [CHAT] Player76 has made the advancement [Best Friends Forever]
+[23:46:52] [Render thread/INFO] (Minecraft) Loaded 8 advancements
+[23:46:53] [Render thread/INFO] (clienttest) CLIENTTEST PASS a dog on Stay is shown lying down
+[23:46:53] [Render thread/INFO] (clienttest) CLIENTTEST SHOT hud_and_dog
+[23:46:57] [Render thread/INFO] (clienttest) CLIENTTEST PASS screenshot hud_and_dog
+[23:46:58] [Render thread/INFO] (clienttest) CLIENTTEST PASS the dog gets up again
+[23:46:59] [Render thread/INFO] (clienttest) CLIENTTEST PASS a shield goes up
+[23:46:59] [Render thread/INFO] (clienttest) CLIENTTEST SHOT shield
+[23:47:03] [Render thread/INFO] (clienttest) CLIENTTEST PASS screenshot shield
+[23:47:03] [Render thread/INFO] (clienttest) CLIENTTEST PASS the shield goes down
+[23:47:03] [Render thread/INFO] (clienttest) CLIENTTEST KEY v
+[23:47:05] [Render thread/INFO] (clienttest) CLIENTTEST PASS the Crawl key crawls
+[23:47:05] [Render thread/INFO] (clienttest) CLIENTTEST KEY v
+[23:47:07] [Render thread/INFO] (clienttest) CLIENTTEST PASS the Crawl key stands up
+[23:47:07] [Render thread/INFO] (clienttest) CLIENTTEST PASS holding the Zoom key zooms in
+[23:47:08] [Render thread/INFO] (clienttest) CLIENTTEST PASS letting go of the Zoom key
+[23:47:09] [Render thread/INFO] (clienttest) CLIENTTEST PASS an item in hand on the inventory screen
+[23:47:09] [Render thread/INFO] (clienttest) CLIENTTEST CLICK 624 374
+[23:47:12] [Render thread/INFO] (clienttest) CLIENTTEST PASS clicking the trash slot deletes it
+[23:47:12] [Render thread/INFO] (clienttest) CLIENTTEST SHOT trash_slot
+[23:47:16] [Render thread/INFO] (clienttest) CLIENTTEST PASS screenshot trash_slot
+[23:47:16] [Render thread/INFO] (clienttest) CLIENTTEST CLICK 624 374
+[23:47:18] [Render thread/INFO] (clienttest) CLIENTTEST PASS clicking the trash slot gives it back
+[23:47:19] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[23:47:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[23:47:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[23:47:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[23:47:19] [Render thread/INFO] (clienttest) CLIENTTEST PASS the pause menu opens
+[23:47:19] [Render thread/INFO] (clienttest) CLIENTTEST SHOT pause_menu
+[23:47:23] [Render thread/INFO] (clienttest) CLIENTTEST PASS screenshot pause_menu
+[23:47:24] [Render thread/INFO] (clienttest) CLIENTTEST PASS the settings open
+[23:47:24] [Render thread/INFO] (clienttest) CLIENTTEST SHOT settings
+[23:47:28] [Render thread/INFO] (clienttest) CLIENTTEST PASS screenshot settings
+[23:47:28] [Render thread/INFO] (clienttest) CLIENTTEST DONE
+BOOT-TEST EXIT 143
