@@ -1,0 +1,16 @@
+commit 886e7b9887bdc08156067ba951875b2c8cc30abc on mc/1.21.3: build success, installed servers success
+PASS chocolate-box-1.1.1+1.21.3.jar on fabric 0.106.1+1.21.2
+PASS chocolate-box-1.1.1+1.21.3.jar on fabric 0.114.1+1.21.3
+---- game tests ----
+> Task :processGametestResources
+> Task :compileGametestJava
+> Task :gametestClasses
+> Task :runGameTest
+	- fabric-gametest-api-v1 2.0.15+fd37071f40
+	- zacs_vanillaplus_test 1.0.0
+[00:06:49] [main/INFO] (FabricGameTestHelper) Starting test server
+[00:06:52] [Server thread/INFO] (Minecraft) Started game test server
+[00:06:52] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.TestCommand
+[00:06:54] [Server thread/INFO] (Minecraft) ========= 46 GAME TESTS COMPLETE IN 2.181 s ======================
+[00:06:54] [Server thread/INFO] (Minecraft) All 46 required tests passed :)
+[00:06:56] [Server thread/INFO] (Minecraft) Game test server shutting down
