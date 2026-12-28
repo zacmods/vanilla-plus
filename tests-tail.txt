@@ -1,0 +1,136 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: gameTests
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :processResources UP-TO-DATE
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :prepareGameTestServerRun
+
+> Task :generateTestInstances
+Found 48 game tests
+
+> Task :processGametestResources
+
+> Task :compileGametestJava
+Note: /home/runner/work/vanilla-plus/vanilla-plus/src/gametest/java/com/zacmods/vanillaplus/test/VanillaPlusGameTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :gametestClasses
+
+> Task :runGameTestServer
+2026-12-28T00:23:16.492211165Z main WARN Advanced terminal features are not available in this environment
+[00:23:16] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 88ms
+[00:23:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 10.0.32 (DEDICATED_SERVER in DEV)
+[00:23:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/vanilla-plus/vanilla-plus/neoforge/run
+[00:23:16] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 101) in 19ms
+[00:23:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[00:23:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.32/ef0364b1413d96932ddf4b4dc4a5660a4d861b5b/loader-10.0.32.jar
+[00:23:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/10.0.32/1ca2e62504996c417c19e740513f8d09b880359e/earlydisplay-10.0.32.jar
+[00:23:16] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[00:23:16] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[00:23:16] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates zacs_vanillaplus%%/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/classes/java/main:zacs_vanillaplus%%/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/resources/main:zacs_vanillaplus_test%%/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/classes/java/gametest:zacs_vanillaplus_test%%/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/resources/gametest from env
+[00:23:16] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[00:23:16] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Chocolate Box 1.1.1+1.21.10 (zacs_vanillaplus)
+		Chocolate Box Game Tests 1.0.0 (zacs_vanillaplus_test)
+		Minecraft 1.21.10 (minecraft)
+		NeoForge 21.10.64 (neoforge)
+[00:23:17] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/80fc3a9f592673cea87f4cd702f87991c6c9fe4d/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[00:23:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[00:23:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.10.64.jar > net.neoforged.neoforge-coremods-21.10.64.jar
+[00:23:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - minecraft (composite(filtered(jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.10.64-client-extra-aka-minecraft-resources.jar)), filtered(jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.10.64.jar))))
+ - mixinextras.neoforge (jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.10.64.jar > mixinextras-neoforge-0.5.0.jar))
+ - neoforge (composite(filtered(jar(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/moddev/artifacts/neoforge-21.10.64.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - zacs_vanillaplus (composite(folder(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/classes/java/main), folder(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/resources/main)))
+ - zacs_vanillaplus_test (composite(folder(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/classes/java/gametest), folder(/home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/resources/gametest)))
+[00:23:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 19ms
+[00:23:17] [main/INFO] [minecraft/GameTestMainUtil]: Running GameTestMain with cwd '/home/runner/work/vanilla-plus/vanilla-plus/neoforge/run', universe path 'gametestserver'
+[00:23:17] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[00:23:22] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.10.64, for MC 1.21.10
+[00:23:24] [main/INFO] [minecraft/RecipeManager]: Loaded 1483 recipes
+[00:23:24] [main/INFO] [minecraft/AdvancementTree]: Loaded 1574 advancements
+[00:23:24] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[00:23:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[00:23:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[00:23:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[00:23:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 364 ms
+[00:23:25] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[00:23:25] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[00:23:25] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.CompoundContainer
+[00:23:25] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[00:23:25] [Server thread/INFO] [mi.audit/]: Force-loading class net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers
+[00:23:25] [Server thread/INFO] [zacs_vanillaplus/]: Mixin audit finished
+[00:23:25] [Server thread/INFO] [minecraft/GameTestServer]: 49 tests are now running at position 3312372, -59, -821697!
+[00:23:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test environment 'minecraft:default' batch 0 (49 tests)...
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: WeakGuardTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: CatTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: CatReturnTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: CatsTest0 has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: CatsTest1 has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: CatsTest2 has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: BoxTest died
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: BreakOffTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: CallOffTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: RegenTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: ReloadTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: GuardTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: PetTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: StayHitTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: StayCatTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: StaySyncTest has made the advancement [Best Friends Forever]
+[00:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: SkullTest has made the advancement [Monster Hunter]
+[00:23:27] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2037ms or 40 ticks behind
+[00:23:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++_++++___++_+++++++_+_++++_+++++++++++++++++++]
+[00:23:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++_++++___++++++++++_+_++++_+++++++++++++++++++]
+[00:23:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++_++++__+++++++++++_+_++++_+++++++++++++++++++]
+[00:23:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++_++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++_++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:32] [Server thread/INFO] [minecraft/GameTestServer]: [++++_++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:32] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++_+++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++__++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++_+++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++_+++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++_+++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++]
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: ========= 49 GAME TESTS COMPLETE IN 9.054 s ======================
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: All 49 required tests passed :)
+[00:23:34] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[00:23:34] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:23:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:23:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (gametestworld): All chunks are saved
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[00:23:35] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+> Task :gameTests
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/tests-1798417390836.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanilla-plus/vanilla-plus/neoforge/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 28s
+9 actionable tasks: 5 executed, 4 up-to-date
+Configuration cache entry stored.
