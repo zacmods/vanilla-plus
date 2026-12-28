@@ -1,0 +1,5 @@
+total 404
+drwxr-xr-x 2 runner runner   4096 Dec 28 00:08 .
+drwxr-xr-x 9 runner runner   4096 Dec 28 00:08 ..
+-rw-r--r-- 1 runner runner 199131 Dec 28 00:08 chocolate-box-forge-1.1.1+1.20.4-unobfuscated.jar
+-rw-r--r-- 1 runner runner 202534 Dec 28 00:08 chocolate-box-forge-1.1.1+1.20.4.jar
