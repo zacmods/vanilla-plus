@@ -1,0 +1,19 @@
+click 586 274 in Minecraft* Forge 26.2
+key v to Minecraft* Forge 26.2 - Singleplayer
+key v to Minecraft* Forge 26.2 - Singleplayer
+click 624 374 in Minecraft* Forge 26.2 - Singleplayer
+click 624 374 in Minecraft* Forge 26.2 - Singleplayer
+CLIENTTEST PASS the world loads
+CLIENTTEST PASS a dog on Stay is shown lying down
+CLIENTTEST PASS screenshot hud_and_dog
+CLIENTTEST PASS the dog gets up again
+CLIENTTEST PASS the Crawl key crawls
+CLIENTTEST PASS the Crawl key stands up
+CLIENTTEST PASS an item in hand on the inventory screen
+CLIENTTEST PASS clicking the trash slot deletes it
+CLIENTTEST PASS screenshot trash_slot
+CLIENTTEST PASS clicking the trash slot gives it back
+CLIENTTEST PASS the pause menu opens
+CLIENTTEST PASS screenshot pause_menu
+CLIENTTEST PASS the settings open
+CLIENTTEST PASS screenshot settings
